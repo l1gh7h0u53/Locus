@@ -564,7 +564,9 @@ private fun TabletCulturalBreakdownCard(
                         style = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp),
                         color = MaterialTheme.colorScheme.onTertiaryContainer,
                         fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier
+                            .weight(1f)
+                            .animateRtlDirectionSlide()
                     )
                 }
             }
@@ -1120,7 +1122,9 @@ private fun TabletBillInputAndKeypadCard(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.Backspace,
                             contentDescription = backspaceDesc,
-                            modifier = Modifier.size(20.dp)
+                            modifier = Modifier
+                                .size(20.dp)
+                                .animateRtlMirror()
                         )
                     }
                 }

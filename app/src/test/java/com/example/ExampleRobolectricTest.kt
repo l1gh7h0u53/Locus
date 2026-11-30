@@ -2,11 +2,17 @@ package com.example
 
 import android.content.Context
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.createComposeRule
+import com.example.ui.components.animateRtlDirectionSlide
+import com.example.ui.components.animateRtlMirror
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -2223,5 +2229,346 @@ class ExampleRobolectricTest {
     composeTestRule.onNodeWithTag("language_option_en").assertDoesNotExist()
     composeTestRule.onNodeWithText("No matching language found").assertExists()
     composeTestRule.onNodeWithText("injection", substring = true, ignoreCase = true).assertDoesNotExist()
+  }
+
+  @Test
+  @Config(qualifiers = "w411dp-h915dp-night-420dpi", sdk = [36])
+  fun `verify switching to Light Mode works when system is in Dark Mode`() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    com.example.preferences.ThemePreferences(context).setThemeModeOverride(null)
+
+    val viewModel = TippyViewModel()
+    var observedBgLuminance = -1f
+    var observedSurfaceLuminance = -1f
+    var observedNightMask = -1
+    var observedLocalDarkTheme = true
+
+    composeTestRule.setContent {
+      val uiState by viewModel.uiState.collectAsState()
+      val baseContext = androidx.compose.ui.platform.LocalContext.current
+      val systemConfig = androidx.compose.ui.platform.LocalConfiguration.current
+      val systemIsDark =
+        (systemConfig.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
+          android.content.res.Configuration.UI_MODE_NIGHT_YES
+      val isDarkTheme = uiState.isDarkMode ?: systemIsDark
+
+      val wrappedContext = androidx.compose.runtime.remember(
+        uiState.currentLanguage,
+        uiState.isForceRtl,
+        isDarkTheme,
+        systemConfig.uiMode,
+        baseContext
+      ) {
+        com.example.i18n.LocaleContextWrapper.wrap(
+          context = baseContext,
+          languageCode = uiState.currentLanguage,
+          forceRtl = uiState.isForceRtl,
+          darkThemeOverride = isDarkTheme
+        )
+      }
+
+      androidx.compose.runtime.CompositionLocalProvider(
+        androidx.compose.ui.platform.LocalContext provides wrappedContext,
+        androidx.compose.ui.platform.LocalConfiguration provides wrappedContext.resources.configuration
+      ) {
+        TippyTheme(darkTheme = isDarkTheme, isSeniorMode = uiState.isSeniorMode, dynamicColor = true) {
+          observedBgLuminance = androidx.compose.material3.MaterialTheme.colorScheme.background.let { c ->
+            0.2126f * c.red + 0.7152f * c.green + 0.0722f * c.blue
+          }
+          observedSurfaceLuminance = androidx.compose.material3.MaterialTheme.colorScheme.surface.let { c ->
+            0.2126f * c.red + 0.7152f * c.green + 0.0722f * c.blue
+          }
+          observedNightMask = androidx.compose.ui.platform.LocalConfiguration.current.uiMode and
+            android.content.res.Configuration.UI_MODE_NIGHT_MASK
+          observedLocalDarkTheme = com.example.ui.theme.LocalDarkTheme.current
+
+          androidx.compose.material3.Surface(
+            color = androidx.compose.material3.MaterialTheme.colorScheme.background
+          ) {
+            TippyMainHost(
+              uiState = uiState,
+              viewModel = viewModel,
+              currentDarkTheme = isDarkTheme
+            )
+          }
+        }
+      }
+    }
+
+    composeTestRule.waitForIdle()
+
+    // 1. Starts in System Dark Mode
+    assertEquals(null, viewModel.uiState.value.isDarkMode)
+    assertTrue("Expected dark background in system night mode", observedBgLuminance < 0.5f)
+    assertEquals(android.content.res.Configuration.UI_MODE_NIGHT_YES, observedNightMask)
+    assertTrue(observedLocalDarkTheme)
+
+    // 2. Open Settings and switch to Light Mode
+    composeTestRule.onNodeWithTag("settings_button").performClick()
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("theme_light_button").performClick()
+    composeTestRule.waitForIdle()
+
+    // Verify Light Mode takes full effect despite OS night mode
+    assertEquals(false, viewModel.uiState.value.isDarkMode)
+    assertEquals(false, com.example.preferences.ThemePreferences(context).getThemeModeOverride())
+    assertTrue("Expected light background after selecting Light Mode", observedBgLuminance > 0.5f)
+    assertTrue("Expected light surface after selecting Light Mode", observedSurfaceLuminance > 0.5f)
+    assertEquals(android.content.res.Configuration.UI_MODE_NIGHT_NO, observedNightMask)
+    assertFalse(observedLocalDarkTheme)
+
+    // 3. Verify fresh ViewModel restores persisted Light Mode on startup
+    val restoredViewModel = TippyViewModel()
+    restoredViewModel.initTheme(context)
+    assertEquals(false, restoredViewModel.uiState.value.isDarkMode)
+
+    // 4. Switch back to System Mode -> restores OS Dark Mode from unwrapped base config
+    composeTestRule.onNodeWithTag("theme_system_button").performClick()
+    composeTestRule.waitForIdle()
+
+    assertEquals(null, viewModel.uiState.value.isDarkMode)
+    assertEquals(null, com.example.preferences.ThemePreferences(context).getThemeModeOverride())
+    assertTrue("Expected dark background restored on System Mode", observedBgLuminance < 0.5f)
+    assertEquals(android.content.res.Configuration.UI_MODE_NIGHT_YES, observedNightMask)
+    assertTrue(observedLocalDarkTheme)
+  }
+
+  @Test
+  @Config(qualifiers = "w411dp-h915dp-night-420dpi", sdk = [36])
+  fun `verify MainActivity launches cleanly in night mode with persisted Light Mode override`() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    com.example.preferences.ThemePreferences(context).setThemeModeOverride(false)
+
+    val controller = org.robolectric.Robolectric.buildActivity(MainActivity::class.java).setup()
+    val activity = controller.get()
+    assertNotNull(activity)
+    val bgDrawable = activity.window.decorView.background
+    assertNotNull(bgDrawable)
+    controller.pause().stop().destroy()
+
+    // Reset preference so other tests remain isolated
+    com.example.preferences.ThemePreferences(context).setThemeModeOverride(null)
+  }
+
+  @Test
+  fun `verify RTL mirror math, alignment bias, and directional slide offsets`() {
+    // AutoMirrored back arrow scaleX compensation:
+    // In LTR steady state (isRtl = false, progress = 0f): scaleX = +1f
+    assertEquals(1f, com.example.ui.components.computeRtlMirrorScaleX(0f, isRtl = false), 0.001f)
+    // Right as RTL flips (isRtl = true, progress = 0f): scaleX = -1f cancels AutoMirrored's -1f snap
+    assertEquals(-1f, com.example.ui.components.computeRtlMirrorScaleX(0f, isRtl = true), 0.001f)
+    // Midpoint (progress = 0.5f): visual width collapses to 0f for crisp flip
+    assertEquals(0f, com.example.ui.components.computeRtlMirrorScaleX(0.5f, isRtl = true), 0.001f)
+    assertEquals(0f, com.example.ui.components.computeRtlMirrorScaleX(0.5f, isRtl = false), 0.001f)
+    // In RTL steady state (isRtl = true, progress = 1f): scaleX = +1f lets AutoMirrored render -1f
+    assertEquals(1f, com.example.ui.components.computeRtlMirrorScaleX(1f, isRtl = true), 0.001f)
+
+    // Non-autoMirrored vector flips explicitly from +1f -> -1f
+    assertEquals(1f, com.example.ui.components.computeRtlMirrorScaleX(0f, isRtl = false, isAutoMirroredVector = false), 0.001f)
+    assertEquals(-1f, com.example.ui.components.computeRtlMirrorScaleX(1f, isRtl = true, isAutoMirroredVector = false), 0.001f)
+
+    // Alignment bias glides linearly from physical Left (-1f) to physical Right (+1f)
+    assertEquals(-1f, com.example.ui.components.computeRtlAlignmentBias(0f), 0.001f)
+    assertEquals(0f, com.example.ui.components.computeRtlAlignmentBias(0.5f), 0.001f)
+    assertEquals(1f, com.example.ui.components.computeRtlAlignmentBias(1f), 0.001f)
+
+    // Directional slide offsets mirror cleanly between LTR and RTL
+    assertEquals(300, com.example.ui.components.rtlDirectionalEnterOffset(300, isRtl = false, forward = true))
+    assertEquals(-300, com.example.ui.components.rtlDirectionalEnterOffset(300, isRtl = true, forward = true))
+    assertEquals(-300, com.example.ui.components.rtlDirectionalEnterOffset(300, isRtl = false, forward = false))
+    assertEquals(300, com.example.ui.components.rtlDirectionalEnterOffset(300, isRtl = true, forward = false))
+
+    assertEquals(-300, com.example.ui.components.rtlDirectionalExitOffset(300, isRtl = false, forward = true))
+    assertEquals(300, com.example.ui.components.rtlDirectionalExitOffset(300, isRtl = true, forward = true))
+  }
+
+  @Test
+  fun `verify back arrow mirror and text alignment glide smoothly across frames on LTR to RTL switch`() {
+    val isRtlState = androidx.compose.runtime.mutableStateOf(false)
+    val observedProgress = mutableListOf<Float>()
+    val observedScaleX = mutableListOf<Float>()
+    val observedBias = mutableListOf<Float>()
+
+    composeTestRule.mainClock.autoAdvance = false
+    composeTestRule.setContent {
+      val layoutDir = if (isRtlState.value) {
+        androidx.compose.ui.unit.LayoutDirection.Rtl
+      } else {
+        androidx.compose.ui.unit.LayoutDirection.Ltr
+      }
+      androidx.compose.runtime.CompositionLocalProvider(
+        androidx.compose.ui.platform.LocalLayoutDirection provides layoutDir
+      ) {
+        TippyTheme(darkTheme = false, isSeniorMode = false) {
+          val progress by com.example.ui.components.rememberAnimatedRtlProgress(isRtlState.value)
+          val alignment = com.example.ui.components.rememberAnimatedRtlHorizontalAlignment(isRtlState.value)
+          val scaleX = com.example.ui.components.computeRtlMirrorScaleX(progress, isRtlState.value)
+          val bias = com.example.ui.components.computeRtlAlignmentBias(progress)
+
+          observedProgress.add(progress)
+          observedScaleX.add(scaleX)
+          observedBias.add(bias)
+
+          androidx.compose.foundation.layout.Column(
+            modifier = androidx.compose.ui.Modifier.fillMaxWidth()
+          ) {
+            androidx.compose.material3.Icon(
+              imageVector = androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack,
+              contentDescription = "Back",
+              modifier = androidx.compose.ui.Modifier
+                .animateRtlMirror(isRtlState.value)
+                .testTag("test_rtl_back_arrow")
+            )
+            androidx.compose.foundation.layout.Column(
+              modifier = androidx.compose.ui.Modifier.fillMaxWidth(),
+              horizontalAlignment = alignment
+            ) {
+              androidx.compose.material3.Text(
+                text = "Title",
+                modifier = androidx.compose.ui.Modifier
+                  .animateRtlDirectionSlide(isRtlState.value)
+                  .testTag("test_rtl_aligned_title")
+              )
+            }
+            com.example.ui.components.RtlAlignedTextBox(isRtl = isRtlState.value) {
+              androidx.compose.material3.Text(
+                text = "Section",
+                modifier = androidx.compose.ui.Modifier.testTag("test_rtl_section_label")
+              )
+            }
+          }
+        }
+      }
+    }
+
+    composeTestRule.mainClock.advanceTimeByFrame()
+    composeTestRule.waitForIdle()
+    val startBoundsLtr = composeTestRule.onNodeWithTag("test_rtl_section_label")
+      .fetchSemanticsNode().boundsInRoot
+    assertTrue("Expected initial progress recorded", observedProgress.isNotEmpty())
+    assertEquals(0f, observedProgress.last(), 0.001f)
+    assertEquals(1f, observedScaleX.last(), 0.001f)
+    assertEquals(-1f, observedBias.last(), 0.001f)
+
+    // Switch to RTL via withMutableSnapshot so Recomposer receives immediate apply notification
+    observedProgress.clear()
+    observedScaleX.clear()
+    observedBias.clear()
+    composeTestRule.runOnIdle {
+      androidx.compose.runtime.snapshots.Snapshot.withMutableSnapshot {
+        isRtlState.value = true
+      }
+    }
+    composeTestRule.waitForIdle()
+    composeTestRule.mainClock.advanceTimeByFrame()
+    composeTestRule.waitForIdle()
+
+    assertTrue("Expected RTL initial progress recorded", observedProgress.isNotEmpty())
+    assertTrue(
+      "Expected initial RTL frame progress near 0f before animation advances, got ${observedProgress.last()}",
+      observedProgress.last() < 0.25f
+    )
+    assertTrue(
+      "Expected scaleX to compensate for AutoMirrored flip initially (< 0f), got ${observedScaleX.last()}",
+      observedScaleX.last() < 0f
+    )
+
+    // Advance partway (~64ms) -> animation must be in-flight strictly between LTR and RTL bounds
+    composeTestRule.mainClock.advanceTimeBy(64)
+    composeTestRule.waitForIdle()
+    val midProgress = observedProgress.last()
+    val midBias = observedBias.last()
+    val midBounds = composeTestRule.onNodeWithTag("test_rtl_section_label")
+      .fetchSemanticsNode().boundsInRoot
+
+    assertTrue("Expected intermediate progress in (0.05f, 0.95f), got $midProgress", midProgress > 0.05f && midProgress < 0.95f)
+    assertTrue("Expected intermediate alignment bias in (-0.9f, 0.9f), got $midBias", midBias > -0.9f && midBias < 0.9f)
+    assertTrue(
+      "Expected section label left bound (${midBounds.left}) to glide right from LTR (${startBoundsLtr.left})",
+      midBounds.left > startBoundsLtr.left
+    )
+
+    // Advance until settled -> reaches full RTL (progress == 1f, scaleX == +1f, bias == +1f)
+    composeTestRule.mainClock.advanceTimeBy(800)
+    composeTestRule.waitForIdle()
+    val settledBoundsRtl = composeTestRule.onNodeWithTag("test_rtl_section_label")
+      .fetchSemanticsNode().boundsInRoot
+    assertEquals(1f, observedProgress.last(), 0.01f)
+    assertEquals(1f, observedScaleX.last(), 0.02f)
+    assertEquals(1f, observedBias.last(), 0.01f)
+    assertTrue(
+      "Expected settled RTL left bound (${settledBoundsRtl.left}) >= mid bound (${midBounds.left})",
+      settledBoundsRtl.left >= midBounds.left
+    )
+
+    // Switch back to LTR -> glides back smoothly to physical left
+    composeTestRule.runOnIdle {
+      androidx.compose.runtime.snapshots.Snapshot.withMutableSnapshot {
+        isRtlState.value = false
+      }
+    }
+    composeTestRule.waitForIdle()
+    composeTestRule.mainClock.advanceTimeBy(64)
+    composeTestRule.waitForIdle()
+    val returnMidProgress = observedProgress.last()
+    assertTrue(
+      "Expected reverse intermediate progress in (0.05f, 0.95f), got $returnMidProgress",
+      returnMidProgress > 0.05f && returnMidProgress < 0.95f
+    )
+    composeTestRule.mainClock.advanceTimeBy(800)
+    composeTestRule.waitForIdle()
+    assertEquals(0f, observedProgress.last(), 0.01f)
+    assertEquals(-1f, observedBias.last(), 0.01f)
+  }
+
+  @Test
+  fun `verify CountrySelectionView back arrow and Settings Force RTL transition smoothly`() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    com.example.i18n.LanguagePreferences(context).setForceRtlEnabled(false)
+
+    // 1. Verify CountrySelectionView renders back arrow cleanly across LTR <-> RTL switches
+    val isRtlOverride = androidx.compose.runtime.mutableStateOf(false)
+    var backClicked = false
+    composeTestRule.setContent {
+      val layoutDir = if (isRtlOverride.value) {
+        androidx.compose.ui.unit.LayoutDirection.Rtl
+      } else {
+        androidx.compose.ui.unit.LayoutDirection.Ltr
+      }
+      androidx.compose.runtime.CompositionLocalProvider(
+        androidx.compose.ui.platform.LocalLayoutDirection provides layoutDir
+      ) {
+        TippyTheme(darkTheme = false, isSeniorMode = false) {
+          CountrySelectionView(
+            allCountries = CountryDataRegistry.getAllCountries(),
+            currentCountry = CountryDataRegistry.getDefaultCountry(),
+            currentLanguage = if (isRtlOverride.value) "fa" else "en",
+            onBack = { backClicked = true },
+            onSelectCountry = {}
+          )
+        }
+      }
+    }
+
+    composeTestRule.waitForIdle()
+    composeTestRule.onNodeWithTag("country_view_back_arrow", useUnmergedTree = true).assertExists()
+
+    isRtlOverride.value = true
+    composeTestRule.waitForIdle()
+    assertEquals(
+      androidx.compose.ui.unit.LayoutDirection.Rtl,
+      composeTestRule.onNodeWithTag("country_view_back_arrow", useUnmergedTree = true)
+        .fetchSemanticsNode().layoutInfo.layoutDirection
+    )
+
+    isRtlOverride.value = false
+    composeTestRule.waitForIdle()
+    assertEquals(
+      androidx.compose.ui.unit.LayoutDirection.Ltr,
+      composeTestRule.onNodeWithTag("country_view_back_arrow", useUnmergedTree = true)
+        .fetchSemanticsNode().layoutInfo.layoutDirection
+    )
+    composeTestRule.onNodeWithTag("country_view_back_arrow", useUnmergedTree = true).performClick()
+    assertTrue(backClicked)
   }
 }

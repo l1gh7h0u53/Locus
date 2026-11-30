@@ -7,6 +7,8 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -61,8 +63,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -183,14 +187,20 @@ fun CoachMarkOverlay(
             .testTag("coach_mark_overlay")
     ) {
         // Main Coach Mark Card
+        val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
         AnimatedContent(
             targetState = currentStep,
             transitionSpec = {
-                (fadeIn(animationSpec = spring(stiffness = Spring.StiffnessMediumLow)) +
-                 scaleIn(initialScale = 0.92f, animationSpec = spring(stiffness = Spring.StiffnessMediumLow)))
+                val isForward = targetState.stepIndex >= initialState.stepIndex
+                (slideInHorizontally(animationSpec = RtlMotionSpecs.SpatialSpringIntOffset) { width ->
+                    rtlDirectionalEnterOffset(width / 3, isRtl = isRtl, forward = isForward)
+                } + fadeIn(animationSpec = RtlMotionSpecs.EffectsSpringFloat) +
+                 scaleIn(initialScale = 0.94f, animationSpec = spring(stiffness = Spring.StiffnessMediumLow)))
                     .togetherWith(
-                        fadeOut(animationSpec = spring(stiffness = Spring.StiffnessMediumLow)) +
-                        scaleOut(targetScale = 0.92f, animationSpec = spring(stiffness = Spring.StiffnessMediumLow))
+                        slideOutHorizontally(animationSpec = RtlMotionSpecs.SpatialSpringIntOffset) { width ->
+                            rtlDirectionalExitOffset(width / 3, isRtl = isRtl, forward = isForward)
+                        } + fadeOut(animationSpec = RtlMotionSpecs.EffectsSpringFloat) +
+                        scaleOut(targetScale = 0.94f, animationSpec = spring(stiffness = Spring.StiffnessMediumLow))
                     )
             },
             modifier = Modifier
@@ -563,7 +573,9 @@ fun CoachMarkOverlay(
                                     Icon(
                                         imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                         contentDescription = null,
-                                        modifier = Modifier.size(18.dp)
+                                        modifier = Modifier
+                                            .size(18.dp)
+                                            .animateRtlMirror()
                                     )
                                 }
                             }

@@ -33,12 +33,16 @@ class LocaleContextWrapper(base: Context) : ContextWrapper(base) {
          * @param languageCode Canonical language tag (e.g. `"en"`, `"zh-TW"`, `"fil"`, `"fa"`, `"ar"`).
          * @param forceRtl When `true`, forces the wrapped configuration's layout direction to RTL
          *   while retaining the requested language's strings and regional formatting.
+         * @param darkThemeOverride Optional explicit night-mode override (`false` sets
+         *   [Configuration.UI_MODE_NIGHT_NO], `true` sets [Configuration.UI_MODE_NIGHT_YES], `null`
+         *   preserves the base context's `uiMode`).
          * @return Wrapped [ContextWrapper] referencing the localized configuration.
          */
         fun wrap(
             context: Context,
             languageCode: String,
-            forceRtl: Boolean = false
+            forceRtl: Boolean = false,
+            darkThemeOverride: Boolean? = null
         ): ContextWrapper {
             val normalized = LanguageResolver.normalizeLanguageCode(languageCode)
             val locale = when (normalized) {
@@ -59,6 +63,16 @@ class LocaleContextWrapper(base: Context) : ContextWrapper(base) {
             } else {
                 @Suppress("DEPRECATION")
                 configuration.locale = locale
+            }
+
+            if (darkThemeOverride != null) {
+                val nightModeBit = if (darkThemeOverride) {
+                    Configuration.UI_MODE_NIGHT_YES
+                } else {
+                    Configuration.UI_MODE_NIGHT_NO
+                }
+                configuration.uiMode =
+                    (configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or nightModeBit
             }
 
             // Override layout direction with an RTL locale when Force RTL debug mode is active

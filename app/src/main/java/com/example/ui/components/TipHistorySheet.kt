@@ -163,7 +163,11 @@ fun TipHistorySheet(
                         }
                     }
 
-                    Column {
+                    val historyHeaderAlign = rememberAnimatedRtlHorizontalAlignment()
+                    Column(
+                        modifier = Modifier.animateRtlDirectionSlide(),
+                        horizontalAlignment = historyHeaderAlign
+                    ) {
                         Text(
                             text = stringResource(R.string.history_title),
                             style = if (isSeniorMode) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium,
@@ -474,7 +478,9 @@ private fun HistoryItemCard(
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.Input,
                         contentDescription = null,
-                        modifier = Modifier.size(16.dp)
+                        modifier = Modifier
+                            .size(16.dp)
+                            .animateRtlMirror()
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(

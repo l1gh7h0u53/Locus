@@ -1,5 +1,7 @@
 package com.example
 
+import android.content.res.Configuration
+import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
@@ -11,13 +13,20 @@ import com.example.ui.components.TipHistorySheet
 import com.example.ui.components.SettingsBottomSheet
 import com.example.ui.components.CountrySelectionBottomSheet
 import com.example.ui.components.CountryFlagHelper
+import com.example.ui.components.RtlAlignedTextBox
 import com.example.ui.components.TabletCalculatorDashboard
+import com.example.ui.components.animateRtlDirectionSlide
+import com.example.ui.components.animateRtlMirror
+import com.example.ui.components.rememberAnimatedRtlHorizontalAlignment
+import com.example.ui.components.rtlDirectionalEnterOffset
+import com.example.ui.components.rtlDirectionalExitOffset
 import com.example.history.TipHistoryDataStore
 import com.example.history.SavePromptMode
 import com.example.history.TipTransaction
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -158,6 +167,7 @@ import androidx.compose.material.icons.filled.Language
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -171,6 +181,7 @@ import com.example.i18n.getLocalizedCountry
 import com.example.i18n.getLocalizedMatrixName
 import com.example.i18n.getLocalizedLabel
 import com.example.shared.AdaptiveLayoutPolicy
+import com.example.ui.theme.LocalDarkTheme
 import com.example.ui.theme.TippyTheme
 import java.util.Locale
 
@@ -262,8 +273,15 @@ class MainActivity : ComponentActivity() {
             Log.d(TAG, "Phase 3: Mounting Compose setContent...")
             setContent {
                 val viewModel: TippyViewModel = viewModel()
-                val uiState by viewModel.uiState.collectAsState()
                 val context = LocalContext.current
+
+                // Synchronously restore persisted theme preference before first frame
+                remember(viewModel, context) {
+                    viewModel.initTheme(context)
+                    true
+                }
+
+                val uiState by viewModel.uiState.collectAsState()
 
                 // Auto-detect network country ISO and offline language on launch in background
                 LaunchedEffect(Unit) {
@@ -274,19 +292,31 @@ class MainActivity : ComponentActivity() {
                     }
                 }
 
+                // Read true OS night mode from the unwrapped base configuration BEFORE
+                // CompositionLocalProvider overrides LocalConfiguration with user theme polarity.
+                val systemConfiguration = LocalConfiguration.current
+                val systemIsDark = (systemConfiguration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+                    Configuration.UI_MODE_NIGHT_YES
                 val isDarkTheme = when (uiState.isDarkMode) {
                     true -> true
                     false -> false
-                    null -> isSystemInDarkTheme()
+                    null -> systemIsDark
                 }
 
-                // Create localized context dynamically for the active language and optional debug Force RTL override
-                val localizedContext = remember(uiState.currentLanguage, uiState.isForceRtl, context) {
+                // Create localized context dynamically for the active language, RTL override, and night mode
+                val localizedContext = remember(
+                    uiState.currentLanguage,
+                    uiState.isForceRtl,
+                    isDarkTheme,
+                    systemConfiguration.uiMode,
+                    context
+                ) {
                     try {
                         LocaleContextWrapper.wrap(
                             context = context,
                             languageCode = uiState.currentLanguage,
-                            forceRtl = uiState.isForceRtl
+                            forceRtl = uiState.isForceRtl,
+                            darkThemeOverride = isDarkTheme
                         )
                     } catch (e: Throwable) {
                         Log.e(TAG, "Failed to wrap locale context for ${uiState.currentLanguage}", e)
@@ -310,6 +340,33 @@ class MainActivity : ComponentActivity() {
                         isSeniorMode = uiState.isSeniorMode,
                         dynamicColor = true
                     ) {
+                        val backgroundColorArgb = MaterialTheme.colorScheme.background.toArgb()
+                        LaunchedEffect(isDarkTheme, backgroundColorArgb) {
+                            try {
+                                enableEdgeToEdge(
+                                    statusBarStyle = if (isDarkTheme) {
+                                        SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+                                    } else {
+                                        SystemBarStyle.light(
+                                            android.graphics.Color.TRANSPARENT,
+                                            android.graphics.Color.TRANSPARENT
+                                        )
+                                    },
+                                    navigationBarStyle = if (isDarkTheme) {
+                                        SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+                                    } else {
+                                        SystemBarStyle.light(
+                                            android.graphics.Color.TRANSPARENT,
+                                            android.graphics.Color.TRANSPARENT
+                                        )
+                                    }
+                                )
+                                window.setBackgroundDrawable(ColorDrawable(backgroundColorArgb))
+                            } catch (e: Throwable) {
+                                Log.w(TAG, "Failed to sync system bars or window background", e)
+                            }
+                        }
+
                         Surface(
                             modifier = Modifier.fillMaxSize(),
                             color = MaterialTheme.colorScheme.background
@@ -382,12 +439,19 @@ fun TippyMainHost(
     currentDarkTheme: Boolean
 ) {
     val baseContext = LocalContext.current
-    val localizedHostContext = remember(uiState.currentLanguage, uiState.isForceRtl, baseContext) {
+    val hostDarkTheme = uiState.isDarkMode ?: currentDarkTheme
+    val localizedHostContext = remember(
+        uiState.currentLanguage,
+        uiState.isForceRtl,
+        hostDarkTheme,
+        baseContext
+    ) {
         try {
             LocaleContextWrapper.wrap(
                 context = baseContext,
                 languageCode = uiState.currentLanguage,
-                forceRtl = uiState.isForceRtl
+                forceRtl = uiState.isForceRtl,
+                darkThemeOverride = hostDarkTheme
             )
         } catch (_: Throwable) {
             baseContext
@@ -489,31 +553,44 @@ fun TippyMainHost(
             label = "CalculatorBottomPadding"
         )
 
-        // Material 3 Expressive Container Transition Animation between Calculator and Country Menu
+        // Material 3 Expressive Container Transition Animation between Calculator and Country Menu (RTL-aware)
+        val isRtlLayout = LocalLayoutDirection.current == LayoutDirection.Rtl
         AnimatedContent(
             targetState = screenMode,
             transitionSpec = {
                 if (targetState == AppScreenMode.COUNTRY_SELECTOR) {
-                    (slideInVertically(
+                    (slideInHorizontally(
+                        animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessMediumLow),
+                        initialOffsetX = { fullWidth -> rtlDirectionalEnterOffset(fullWidth / 8, isRtlLayout, forward = true) }
+                    ) + slideInVertically(
                         animationSpec = spring(dampingRatio = Spring.DampingRatioLowBouncy, stiffness = Spring.StiffnessMediumLow),
                         initialOffsetY = { fullHeight -> fullHeight / 4 }
                     ) + fadeIn(animationSpec = tween(300, easing = FastOutSlowInEasing)) +
                      scaleIn(initialScale = 0.92f, animationSpec = spring(stiffness = Spring.StiffnessMediumLow)))
                     .togetherWith(
-                        slideOutVertically(
+                        slideOutHorizontally(
+                            animationSpec = tween(250, easing = FastOutSlowInEasing),
+                            targetOffsetX = { fullWidth -> rtlDirectionalExitOffset(fullWidth / 10, isRtlLayout, forward = true) }
+                        ) + slideOutVertically(
                             animationSpec = tween(250, easing = FastOutSlowInEasing),
                             targetOffsetY = { fullHeight -> -fullHeight / 8 }
                         ) + fadeOut(animationSpec = tween(200)) +
                         scaleOut(targetScale = 0.95f, animationSpec = tween(250))
                     )
                 } else {
-                    (slideInVertically(
+                    (slideInHorizontally(
+                        animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessMediumLow),
+                        initialOffsetX = { fullWidth -> rtlDirectionalEnterOffset(fullWidth / 10, isRtlLayout, forward = false) }
+                    ) + slideInVertically(
                         animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessMediumLow),
                         initialOffsetY = { fullHeight -> -fullHeight / 6 }
                     ) + fadeIn(animationSpec = tween(300, easing = FastOutSlowInEasing)) +
                      scaleIn(initialScale = 0.95f, animationSpec = spring(stiffness = Spring.StiffnessMediumLow)))
                     .togetherWith(
-                        slideOutVertically(
+                        slideOutHorizontally(
+                            animationSpec = tween(250, easing = FastOutSlowInEasing),
+                            targetOffsetX = { fullWidth -> rtlDirectionalExitOffset(fullWidth / 8, isRtlLayout, forward = false) }
+                        ) + slideOutVertically(
                             animationSpec = tween(250, easing = FastOutSlowInEasing),
                             targetOffsetY = { fullHeight -> fullHeight / 4 }
                         ) + fadeOut(animationSpec = tween(200)) +
@@ -552,7 +629,8 @@ fun TippyMainHost(
                                 onToggleSeniorMode = {
                                     triggerHaptic()
                                     viewModel.toggleSeniorMode()
-                                }
+                                },
+                                currentDarkTheme = currentDarkTheme
                             )
 
                             Spacer(modifier = Modifier.height(12.dp))
@@ -562,23 +640,19 @@ fun TippyMainHost(
                                 targetState = Pair(uiState.isSeniorMode, isTabletLayout),
                                 transitionSpec = {
                                     val enteringTwoPane = !targetState.first && targetState.second
-                                    val spatialSlide = if (enteringTwoPane) {
-                                        slideInHorizontally(
-                                            animationSpec = spring(
-                                                dampingRatio = Spring.DampingRatioNoBouncy,
-                                                stiffness = Spring.StiffnessMediumLow
-                                            ),
-                                            initialOffsetX = { fullWidth -> fullWidth / 12 }
-                                        )
-                                    } else {
-                                        slideInHorizontally(
-                                            animationSpec = spring(
-                                                dampingRatio = Spring.DampingRatioNoBouncy,
-                                                stiffness = Spring.StiffnessMediumLow
-                                            ),
-                                            initialOffsetX = { fullWidth -> -fullWidth / 12 }
-                                        )
-                                    }
+                                    val spatialSlide = slideInHorizontally(
+                                        animationSpec = spring(
+                                            dampingRatio = Spring.DampingRatioNoBouncy,
+                                            stiffness = Spring.StiffnessMediumLow
+                                        ),
+                                        initialOffsetX = { fullWidth ->
+                                            rtlDirectionalEnterOffset(
+                                                fullWidth = fullWidth / 12,
+                                                isRtl = isRtlLayout,
+                                                forward = enteringTwoPane
+                                            )
+                                        }
+                                    )
                                     (spatialSlide +
                                      fadeIn(animationSpec = spring(stiffness = Spring.StiffnessMediumLow)) +
                                      scaleIn(initialScale = 0.97f, animationSpec = spring(stiffness = Spring.StiffnessMediumLow)))
@@ -736,11 +810,11 @@ fun TippyMainHost(
         },
         onSelectThemeMode = { mode ->
             triggerHaptic()
-            viewModel.setDarkMode(mode)
+            viewModel.setDarkMode(context, mode)
         },
         onToggleTheme = {
             triggerHaptic()
-            viewModel.setDarkMode(!currentDarkTheme)
+            viewModel.setDarkMode(context, !currentDarkTheme)
         },
         onOpenHistory = {
             showSettingsSheet = false
@@ -846,7 +920,7 @@ private fun ExpressiveHeader(
         val isDark = when (uiState.isDarkMode) {
             true -> true
             false -> false
-            null -> isSystemInDarkTheme()
+            null -> LocalDarkTheme.current || currentDarkTheme
         }
         val appLogoTint = if (isDark) Color(0xFFFFFFFF) else Color(0xFF000000)
 
@@ -874,8 +948,13 @@ private fun ExpressiveHeader(
                 )
             }
             Spacer(modifier = Modifier.width(12.dp))
+            val headerAlign = rememberAnimatedRtlHorizontalAlignment()
             Column(
-                verticalArrangement = Arrangement.Center
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = headerAlign,
+                modifier = Modifier
+                    .weight(1f)
+                    .animateRtlDirectionSlide()
             ) {
                 Text(
                     text = stringResource(R.string.app_name),
@@ -1238,7 +1317,9 @@ internal fun HeroCalculationCard(
                                 imageVector = Icons.AutoMirrored.Filled.ReceiptLong,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(16.dp)
+                                modifier = Modifier
+                                    .size(16.dp)
+                                    .animateRtlMirror()
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
@@ -1483,14 +1564,16 @@ private fun BillAmountSection(
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
     ) {
         Column(modifier = Modifier.padding(20.dp)) {
-            Text(
-                text = stringResource(R.string.bill_amount).uppercase(),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontWeight = FontWeight.Black,
-                letterSpacing = 1.sp,
-                modifier = Modifier.padding(bottom = 10.dp)
-            )
+            RtlAlignedTextBox(modifier = Modifier.padding(bottom = 10.dp)) {
+                Text(
+                    text = stringResource(R.string.bill_amount).uppercase(),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = FontWeight.Black,
+                    letterSpacing = 1.sp,
+                    modifier = Modifier.animateRtlDirectionSlide()
+                )
+            }
 
             // Tactile Outlined Text Field
             OutlinedTextField(
@@ -1574,6 +1657,7 @@ private fun BillAmountSection(
                 shape = RoundedCornerShape(20.dp),
                 modifier = Modifier
                     .fillMaxWidth()
+                    .animateRtlDirectionSlide()
                     .testTag("bill_input_field"),
                 singleLine = true
             )
@@ -1645,17 +1729,19 @@ private fun ServiceSelectorSection(
             .fillMaxWidth()
             .animateContentSize(animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessMediumLow))
     ) {
-        Text(
-            text = stringResource(R.string.service_category).uppercase(),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            fontWeight = FontWeight.Black,
-            letterSpacing = 1.sp,
-            modifier = Modifier.padding(start = 4.dp, bottom = 8.dp),
-            maxLines = 1,
-            softWrap = true,
-            overflow = TextOverflow.Ellipsis
-        )
+        RtlAlignedTextBox(modifier = Modifier.padding(horizontal = 4.dp).padding(bottom = 8.dp)) {
+            Text(
+                text = stringResource(R.string.service_category).uppercase(),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontWeight = FontWeight.Black,
+                letterSpacing = 1.sp,
+                modifier = Modifier.animateRtlDirectionSlide(),
+                maxLines = 1,
+                softWrap = true,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
 
         val isLongText = LanguageResolver.isLongTextLanguage(uiState.currentLanguage)
         LazyRow(
@@ -1804,7 +1890,9 @@ internal fun TipPercentageSection(
         Column(modifier = Modifier.padding(20.dp)) {
             // Header Row
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .animateRtlDirectionSlide(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -2103,8 +2191,12 @@ internal fun SplitBillSection(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
+            val splitLabelAlign = rememberAnimatedRtlHorizontalAlignment()
             Column(
-                modifier = Modifier.weight(1f)
+                modifier = Modifier
+                    .weight(1f)
+                    .animateRtlDirectionSlide(),
+                horizontalAlignment = splitLabelAlign
             ) {
                 Text(
                     text = stringResource(R.string.split_bill).uppercase(),
@@ -2324,7 +2416,9 @@ private fun SeniorTippyLayout(
                                 imageVector = Icons.AutoMirrored.Filled.VolumeUp,
                                 contentDescription = ttsHint,
                                 tint = if (isSpeaking) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(16.dp)
+                                modifier = Modifier
+                                    .size(16.dp)
+                                    .animateRtlMirror()
                             )
                             Text(
                                 text = if (isSpeaking) stringResource(R.string.tts_speaking_now) else stringResource(R.string.tts_tap_to_speak_label),
@@ -2386,7 +2480,9 @@ private fun SeniorTippyLayout(
                                 imageVector = Icons.AutoMirrored.Filled.ReceiptLong,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(18.dp)
+                                modifier = Modifier
+                                    .size(18.dp)
+                                    .animateRtlMirror()
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
@@ -3184,13 +3280,22 @@ fun CountrySelectionView(
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = stringResource(R.string.back_to_calculator),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier
+                            .animateRtlMirror()
+                            .testTag("country_view_back_arrow")
                     )
                 }
 
                 Spacer(modifier = Modifier.width(16.dp))
 
-                Column(modifier = Modifier.weight(1f)) {
+                val titleAlign = rememberAnimatedRtlHorizontalAlignment()
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .animateRtlDirectionSlide(),
+                    horizontalAlignment = titleAlign
+                ) {
                     Text(
                         text = stringResource(R.string.select_country_title),
                         style = MaterialTheme.typography.headlineMedium,
@@ -3407,7 +3512,13 @@ private fun CountrySelectionCard(
                     )
                 }
 
-                Column(modifier = Modifier.weight(1f)) {
+                val countryAlign = rememberAnimatedRtlHorizontalAlignment()
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .animateRtlDirectionSlide(),
+                    horizontalAlignment = countryAlign
+                ) {
                     Text(
                         text = localizedCountry,
                         style = MaterialTheme.typography.titleMedium,

@@ -8,7 +8,16 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
+
+/**
+ * CompositionLocal exposing the resolved effective theme polarity (`true` = Dark, `false` = Light)
+ * regardless of the underlying Android system dark mode setting.
+ */
+val LocalDarkTheme = compositionLocalOf { false }
 
 // Standard light color scheme (Expressive)
 private val LightColorScheme = lightColorScheme(
@@ -159,7 +168,15 @@ fun TippyTheme(
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
             val baseScheme = if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-            if (darkTheme) {
+            // Guard against system/ROM palettes whose background luminance mismatches requested polarity
+            val polarityValid = if (darkTheme) {
+                baseScheme.background.luminance() < 0.5f
+            } else {
+                baseScheme.background.luminance() >= 0.5f
+            }
+            if (!polarityValid) {
+                if (darkTheme) DarkColorScheme else LightColorScheme
+            } else if (darkTheme) {
                 baseScheme.copy(
                     tertiary = TertiaryDark,
                     tertiaryContainer = TertiaryContainerDark,
@@ -202,10 +219,12 @@ fun TippyTheme(
         Typography
     }
 
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = chosenTypography,
-        content = content
-    )
+    CompositionLocalProvider(LocalDarkTheme provides darkTheme) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = chosenTypography,
+            content = content
+        )
+    }
 }
 

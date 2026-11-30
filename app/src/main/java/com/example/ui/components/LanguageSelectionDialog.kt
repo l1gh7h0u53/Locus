@@ -176,13 +176,15 @@ fun LanguageSelectionDialog(
                     Text(
                         text = stringResource(R.string.select_language_title),
                         style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.animateRtlDirectionSlide()
                     )
                     Text(
                         text = stringResource(R.string.languages_count_label, sortedLanguages.size),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.SemiBold
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.animateRtlDirectionSlide()
                     )
                 }
 
@@ -313,7 +315,13 @@ fun LanguageSelectionDialog(
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Column(modifier = Modifier.weight(1f)) {
+                                    val itemTextAlign = rememberAnimatedRtlHorizontalAlignment()
+                                    Column(
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .animateRtlDirectionSlide(),
+                                        horizontalAlignment = itemTextAlign
+                                    ) {
                                         Text(
                                             text = localizedName,
                                             style = MaterialTheme.typography.titleMedium,

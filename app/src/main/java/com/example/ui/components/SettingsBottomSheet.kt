@@ -50,6 +50,12 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -147,9 +153,15 @@ fun SettingsBottomSheet(
     var themeTapCount by remember { mutableIntStateOf(0) }
     val baseContext = LocalContext.current
     val effectiveRtl = isForceRtl || LanguageResolver.isRtl(currentLanguage)
-    val localizedContext = remember(currentLanguage, isForceRtl, baseContext) {
+    val effectiveDarkTheme = themeMode ?: currentDarkTheme
+    val localizedContext = remember(currentLanguage, isForceRtl, effectiveDarkTheme, baseContext) {
         try {
-            LocaleContextWrapper.wrap(baseContext, currentLanguage, forceRtl = isForceRtl)
+            LocaleContextWrapper.wrap(
+                context = baseContext,
+                languageCode = currentLanguage,
+                forceRtl = isForceRtl,
+                darkThemeOverride = effectiveDarkTheme
+            )
         } catch (_: Throwable) {
             baseContext
         }
@@ -213,7 +225,11 @@ fun SettingsBottomSheet(
                             modifier = Modifier.size(22.dp)
                         )
                     }
-                    Column {
+                    val titleAlign = rememberAnimatedRtlHorizontalAlignment()
+                    Column(
+                        horizontalAlignment = titleAlign,
+                        modifier = Modifier.animateRtlDirectionSlide()
+                    ) {
                         Text(
                             text = stringResource(R.string.settings_title),
                             style = MaterialTheme.typography.titleLarge,
@@ -298,7 +314,13 @@ fun SettingsBottomSheet(
                                 modifier = Modifier.size(22.dp)
                             )
                         }
-                        Column(modifier = Modifier.weight(1f)) {
+                        val themeTextAlign = rememberAnimatedRtlHorizontalAlignment()
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .animateRtlDirectionSlide(),
+                            horizontalAlignment = themeTextAlign
+                        ) {
                             Text(
                                 text = stringResource(R.string.settings_theme_title),
                                 style = MaterialTheme.typography.titleMedium,
@@ -459,7 +481,9 @@ fun SettingsBottomSheet(
                                     imageVector = Icons.AutoMirrored.Filled.ArrowForwardIos,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(16.dp)
+                                    modifier = Modifier
+                                        .size(16.dp)
+                                        .animateRtlMirror()
                                 )
                             }
                         }
@@ -704,6 +728,7 @@ fun SettingsBottomSheet(
                     }
                 },
                 testTag = "settings_restart_tutorial_button",
+                animateIconMirror = true,
                 onClick = onRestartTutorial
             )
 
@@ -736,17 +761,30 @@ fun SettingsBottomSheet(
                             },
                             modifier = Modifier.testTag("settings_layout_direction_badge")
                         ) {
-                            Text(
-                                text = if (effectiveRtl) "RTL" else "LTR",
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = if (isForceRtl) {
-                                    MaterialTheme.colorScheme.onTertiaryContainer
-                                } else {
-                                    MaterialTheme.colorScheme.onSurfaceVariant
+                            AnimatedContent(
+                                targetState = if (effectiveRtl) "RTL" else "LTR",
+                                transitionSpec = {
+                                    (fadeIn(animationSpec = RtlMotionSpecs.EffectsSpringFloat) +
+                                        scaleIn(initialScale = 0.88f, animationSpec = RtlMotionSpecs.IconMirrorSpring))
+                                        .togetherWith(
+                                            fadeOut(animationSpec = RtlMotionSpecs.EffectsSpringFloat) +
+                                                scaleOut(targetScale = 0.88f)
+                                        )
                                 },
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                            )
+                                label = "RtlBadgeTextTransition"
+                            ) { badgeText ->
+                                Text(
+                                    text = badgeText,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (isForceRtl) {
+                                        MaterialTheme.colorScheme.onTertiaryContainer
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                    },
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                                )
+                            }
                         }
                         Switch(
                             checked = isForceRtl,
@@ -760,6 +798,7 @@ fun SettingsBottomSheet(
                     }
                 },
                 testTag = "settings_force_rtl_card",
+                animateIconMirror = true,
                 onClick = onToggleForceRtl
             )
 
@@ -806,16 +845,14 @@ fun SettingsBottomSheet(
  */
 @Composable
 private fun SettingsSectionHeader(title: String) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
+    RtlAlignedTextBox(modifier = Modifier.fillMaxWidth()) {
         Text(
             text = title.uppercase(),
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary,
-            letterSpacing = 1.sp
+            letterSpacing = 1.sp,
+            modifier = Modifier.animateRtlDirectionSlide()
         )
     }
 }
@@ -831,6 +868,7 @@ private fun SettingsTileCard(
     subtitle: String,
     trailingContent: @Composable () -> Unit,
     testTag: String? = null,
+    animateIconMirror: Boolean = false,
     onClick: () -> Unit
 ) {
     Card(
@@ -867,10 +905,18 @@ private fun SettingsTileCard(
                         imageVector = icon,
                         contentDescription = null,
                         tint = iconTint,
-                        modifier = Modifier.size(22.dp)
+                        modifier = Modifier
+                            .size(22.dp)
+                            .then(if (animateIconMirror) Modifier.animateRtlMirror() else Modifier)
                     )
                 }
-                Column(modifier = Modifier.weight(1f)) {
+                val tileTextAlign = rememberAnimatedRtlHorizontalAlignment()
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .animateRtlDirectionSlide(),
+                    horizontalAlignment = tileTextAlign
+                ) {
                     Text(
                         text = title,
                         style = MaterialTheme.typography.titleMedium,

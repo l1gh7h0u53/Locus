@@ -196,7 +196,13 @@ fun CountrySelectionBottomSheet(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column(modifier = Modifier.weight(1f)) {
+                val headerAlign = rememberAnimatedRtlHorizontalAlignment()
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .animateRtlDirectionSlide(),
+                    horizontalAlignment = headerAlign
+                ) {
                     Text(
                         text = stringResource(R.string.select_country_title),
                         style = MaterialTheme.typography.titleLarge,
@@ -253,7 +259,13 @@ fun CountrySelectionBottomSheet(
                         text = CountryFlagHelper.getFlagEmoji(currentCountry.iso),
                         style = MaterialTheme.typography.titleLarge.copy(fontSize = 28.sp)
                     )
-                    Column(modifier = Modifier.weight(1f)) {
+                    val activeLocationAlign = rememberAnimatedRtlHorizontalAlignment()
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .animateRtlDirectionSlide(),
+                        horizontalAlignment = activeLocationAlign
+                    ) {
                         Text(
                             text = stringResource(R.string.active_location_label),
                             style = MaterialTheme.typography.labelSmall,
@@ -423,7 +435,11 @@ fun CountrySelectionBottomSheet(
                                         )
                                     }
 
-                                    Column {
+                                    val countryItemAlign = rememberAnimatedRtlHorizontalAlignment()
+                                    Column(
+                                        modifier = Modifier.animateRtlDirectionSlide(),
+                                        horizontalAlignment = countryItemAlign
+                                    ) {
                                         Row(
                                             verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.spacedBy(6.dp)

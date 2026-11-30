@@ -382,7 +382,8 @@ fun CurrencySelectorSection(
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.6.sp
+                    letterSpacing = 0.6.sp,
+                    modifier = Modifier.animateRtlDirectionSlide()
                 )
 
                 TextButton(

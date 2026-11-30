@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.i18n.LanguagePreferences
 import com.example.i18n.LanguageResolver
+import com.example.preferences.ThemePreferences
 import com.example.shared.CurrencyConverter
 import com.example.shared.TipCalculator
 import kotlinx.coroutines.Dispatchers
@@ -123,6 +124,9 @@ class TippyViewModel : ViewModel() {
     /** Cold/hot reactive [StateFlow] emitting immutable [TippyUiState] snapshots to the Compose UI. */
     val uiState: StateFlow<TippyUiState> = _uiState.asStateFlow()
 
+    private var appContext: Context? = null
+    private var hasExplicitThemeInMemory = false
+
     init {
         // Initialize with default country rates and home locale currency
         val defaultCountry = CountryDataRegistry.getDefaultCountry()
@@ -159,9 +163,10 @@ class TippyViewModel : ViewModel() {
      * @param context Application or Activity context.
      */
     fun initTelephonyCountry(context: Context) {
-        val appContext = context.applicationContext
+        val resolvedAppContext = context.applicationContext
+        initTheme(resolvedAppContext)
         viewModelScope.launch(Dispatchers.IO) {
-            val brainRepo = BrainRepository(appContext)
+            val brainRepo = BrainRepository(resolvedAppContext)
             val simIso = brainRepo.getSimCountryIso().ifEmpty {
                 Locale.getDefault().country
             }
@@ -184,7 +189,7 @@ class TippyViewModel : ViewModel() {
             }
 
             // Initialize language & debug RTL override
-            val prefs = LanguagePreferences(appContext)
+            val prefs = LanguagePreferences(resolvedAppContext)
             val forceRtl = prefs.isForceRtlEnabled()
             val override = prefs.getLanguageOverride()
             val (resolvedLang, isOverride) = if (override != null && LanguageResolver.SUPPORTED_LANGUAGES.contains(LanguageResolver.normalizeLanguageCode(override))) {
@@ -204,6 +209,23 @@ class TippyViewModel : ViewModel() {
     }
 
     /**
+     * Synchronously loads the persisted [ThemePreferences] override (`System`, `Light`, or `Dark`)
+     * so the initial Compose frame renders immediately in the user's chosen appearance without
+     * dark-to-light flicker, while respecting any theme override already applied in memory.
+     *
+     * @param context Android context used to access [ThemePreferences].
+     */
+    fun initTheme(context: Context) {
+        val resolvedAppContext = context.applicationContext
+        appContext = resolvedAppContext
+        if (hasExplicitThemeInMemory) return
+        val persisted = ThemePreferences(resolvedAppContext).getThemeModeOverride()
+        if (_uiState.value.isDarkMode != persisted) {
+            _uiState.value = _uiState.value.copy(isDarkMode = persisted)
+        }
+    }
+
+    /**
      * Resolves language offline checking:
      * 1. In-app manual override in SharedPreferences
      * 2. System Locale (if matching any of the 28 supported languages)
@@ -217,6 +239,7 @@ class TippyViewModel : ViewModel() {
      * @param countryIso Optional 2-letter ISO country code.
      */
     fun initLanguage(context: Context, countryIso: String?) {
+        initTheme(context)
         val prefs = LanguagePreferences(context.applicationContext)
         val forceRtl = prefs.isForceRtlEnabled()
         val override = prefs.getLanguageOverride()
@@ -440,11 +463,28 @@ class TippyViewModel : ViewModel() {
     }
 
     /**
-     * Sets explicit dark mode theme override (or null for system theme).
+     * Sets explicit dark mode theme override (or null for system theme), persisting the selection
+     * if an application context has been initialized.
      *
      * @param dark True for dark, False for light, null for system.
      */
     fun setDarkMode(dark: Boolean?) {
+        hasExplicitThemeInMemory = true
+        _uiState.value = _uiState.value.copy(isDarkMode = dark)
+        appContext?.let { ThemePreferences(it).setThemeModeOverride(dark) }
+    }
+
+    /**
+     * Sets explicit dark mode theme override (or null for system theme) and persists the choice
+     * in [ThemePreferences] using [context].
+     *
+     * @param context Android context used to persist the theme selection.
+     * @param dark True for dark, False for light, null for system.
+     */
+    fun setDarkMode(context: Context, dark: Boolean?) {
+        appContext = context.applicationContext
+        hasExplicitThemeInMemory = true
+        ThemePreferences(context.applicationContext).setThemeModeOverride(dark)
         _uiState.value = _uiState.value.copy(isDarkMode = dark)
     }
 
