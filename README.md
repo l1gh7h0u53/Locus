@@ -53,7 +53,7 @@ Locus is fully localized in **28 world languages**:
 * 🇩🇰 **Danish** (Dansk)
 * 🇳🇱 **Dutch** (Nederlands)
 * 🇬🇧 **English**
-* 🇵🇭 **Filipino (Tagalog)**
+* 🇵🇭 **Filipino** (Tagalog)
 * 🇫🇮 **Finnish** (Suomi)
 * 🇫🇷 **French** (Français)
 * 🇩🇪 **German** (Deutsch)
