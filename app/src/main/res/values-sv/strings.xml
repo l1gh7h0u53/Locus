@@ -1,0 +1,469 @@
+<resources>
+    <string name="app_name">Locus</string>
+    <string name="service_restaurant">Restaurang</string>
+    <string name="service_delivery">Hemkörning</string>
+    <string name="service_takeout">Avhämtning</string>
+    <string name="service_foodtruck">Foodtruck</string>
+    <string name="service_groceries">Matvaror</string>
+    <string name="service_bar">Bar</string>
+    <string name="bill_amount">Notabelopp</string>
+    <string name="enter_bill_amount">ANGE NOTABELOPP</string>
+    <string name="custom_percentage">Anpassad dricks %</string>
+    <string name="tip_percent">Dricksprocent</string>
+    <string name="senior_mode_title">Seniorläge</string>
+    <string name="senior_mode_desc">Stora knappar &amp; text med hög kontrast</string>
+    <string name="standard_tip">Standard</string>
+    <string name="generous_tip">Generös</string>
+    <string name="extremely_generous_tip">Extra generös</string>
+    <string name="legend_tip">Legend</string>
+    <string name="angel_tip">Ängladricks</string>
+    <string name="split_bill">Dela notan</string>
+    <string name="number_of_people">Antal personer</string>
+    <string name="calculated_tip">Dricksbelopp</string>
+    <string name="calculated_total">Total nota</string>
+    <string name="split_share">Per person</string>
+    <string name="total_bill_label">Total nota</string>
+    <string name="tip_amount_label">Dricksbelopp</string>
+    <string name="each_pays_label">Per person</string>
+    <string name="service_category">Servicekategori</string>
+    <string name="select_service_category">VÄLJ SERVICEKATEGORI</string>
+    <string name="haptic_state">Haptisk vibration</string>
+    <string name="clear_button">Rensa allt</string>
+    <string name="round_up">Avrunda uppåt</string>
+    <string name="round_down">Avrunda nedåt</string>
+    <string name="custom_slider">Anpassad dricksprocent</string>
+    <string name="calculated_totals">BERÄKNADE SUMMOR</string>
+    <string name="reset_calculator">ÅTERSTÄLL KALKYLATOR</string>
+    <string name="search_country_placeholder">Sök på namn eller ISO (t.ex. SE, Japan)...</string>
+    <string name="select_language_title">Välj språk</string>
+    <string name="search_language_placeholder">Sök språk eller ISO-kod...</string>
+    <string name="no_language_found">Inget matchande språk hittades</string>
+    <string name="languages_count_label">%d språk</string>
+    <string name="close_button">Stäng</string>
+    <string name="solo_person">1 person (ensam)</string>
+    <string name="people_sharing">%d personer delar</string>
+    <string name="tipping_tiers_header">DRICKSNIVÅER FÖR %s</string>
+    <string name="select_currency">VÄLJ VALUTA</string>
+    <string name="all_currencies">Alla (%d)</string>
+    <string name="more_currencies">+ Fler...</string>
+    <string name="global_currencies_title">Globala valutor</string>
+    <string name="currencies_count">%d valutor</string>
+    <string name="search_currency_placeholder">Sök valuta, kod eller land...</string>
+    <string name="no_currency_found">Ingen matchande valuta hittades</string>
+    <string name="select_country_title">Välj land</string>
+    <string name="regional_matrices_count">192 länder &amp; regionala riktlinjer</string>
+    <string name="culture_advice">Kulturellt råd</string>
+    <string name="iso_label">ISO: %1$s • Riktning: %2$s</string>
+    <string name="selected_toast">Valde %1$s (%2$s)</string>
+    <string name="toggle_senior_mode">Växla seniorläge med hög kontrast</string>
+    <string name="toggle_theme_mode">Växla temaläge</string>
+    <string name="app_description_semantic">Locus, den tillgängliga globala drickskalkylatorn</string>
+    <string name="passport_logo_desc">Pass-applogotyp</string>
+    <string name="decrease_people">Minska antal personer</string>
+    <string name="increase_people">Öka antal personer</string>
+    <string name="back_to_calculator">Tillbaka till kalkylatorn</string>
+    <string name="share_bill_summary">Dela sammanfattning</string>
+    <string name="share_bill_summary_title">Notasammanfattning</string>
+    <string name="tip_calculation_desc">Total nota: %1$s. Dricks är %2$s. Varje person betalar %3$s</string>
+
+    <string name="service_restaurants">Restauranger</string>
+    <string name="tier_standard">Standard</string>
+    <string name="tier_generous">Generös</string>
+    <string name="tier_legend">Legend</string>
+    <string name="tier_mvp">Ängladricks</string>
+
+    <!-- Matrix & Country Tipping Notes -->
+    <string name="note_default_guideline">Standardriktlinje för dricks gäller.</string>
+    <string name="note_matrix_a_restaurant">Dricks förväntas starkt; kontanter föredras.</string>
+    <string name="note_matrix_a_delivery">Ge kontanter direkt till budet.</string>
+    <string name="note_matrix_a_takeout">Förväntas inte vid avhämtning över disk.</string>
+    <string name="note_matrix_a_foodtruck">Valfria dricksburkar.</string>
+    <string name="note_matrix_a_groceries">Packare arbetar ofta enbart för dricks.</string>
+    <string name="note_matrix_a_bar">Ge dricks per drink eller på slutnotan.</string>
+
+    <string name="note_matrix_b_restaurant">Standardförväntan vid bordsservering.</string>
+    <string name="note_matrix_b_delivery">Bud uppskattar en liten dricks.</string>
+    <string name="note_matrix_b_takeout">Valfria dricksburkar.</string>
+    <string name="note_matrix_b_foodtruck">Avrundning uppåt är vanligt.</string>
+    <string name="note_matrix_b_groceries">Ingen drickstradition i butiker.</string>
+    <string name="note_matrix_b_bar">Lämna växel på bardisken.</string>
+
+    <string name="note_matrix_c_restaurant">Serviceavgift ingår; dricks är en bonus.</string>
+    <string name="note_matrix_c_delivery">Vanligt vid dåligt väder.</string>
+    <string name="note_matrix_c_takeout">Ingen förväntan vid avhämtning.</string>
+    <string name="note_matrix_c_foodtruck">Endast avrundning uppåt.</string>
+    <string name="note_matrix_c_groceries">Mycket ovanligt.</string>
+    <string name="note_matrix_c_bar">Växel lämnas vid bardisken.</string>
+
+    <string name="note_matrix_d_restaurant">Dricks är ovanligt eller uppfattas förvirrande; god service är standard.</string>
+    <string name="note_matrix_d_delivery">Ingen dricks förväntas.</string>
+    <string name="note_matrix_d_takeout">Ingen dricks förväntas.</string>
+    <string name="note_matrix_d_foodtruck">Ingen dricks förväntas.</string>
+    <string name="note_matrix_d_groceries">Ingen dricks förväntas.</string>
+    <string name="note_matrix_d_bar">Ingen dricks förväntas.</string>
+
+    <string name="note_matrix_e_restaurant">Bakschisch är sedvanligt; lämna kontanter på bordet.</string>
+    <string name="note_matrix_e_delivery">Bud förväntar sig kontanter i handen.</string>
+    <string name="note_matrix_e_takeout">Drickslåda vid kassan.</string>
+    <string name="note_matrix_e_foodtruck">Avrundning uppåt uppskattas.</string>
+    <string name="note_matrix_e_groceries">Hjälpredor lever på denna dricks.</string>
+    <string name="note_matrix_e_bar">Uppskattas i hotellounger.</string>
+
+    <!-- Custom Country Notes -->
+    <string name="note_al_restaurant" formatted="false">Dricks uppskattas mycket och blir standard i turistområden.</string>
+    <string name="note_al_delivery">Kontant dricks till förare tas gärna emot.</string>
+    <string name="note_al_takeout">Förväntas inte vid avhämtning.</string>
+    <string name="note_al_foodtruck">Dricksburkar är valfria.</string>
+    <string name="note_al_groceries">Ingen dricksstandard.</string>
+    <string name="note_al_bar">Lämna växeln eller avrunda uppåt.</string>
+
+    <string name="note_ar_restaurant" formatted="false">10% kontant dricks är sedvanligt; kontanter föredras på grund av inflation.</string>
+    <string name="note_ar_delivery" formatted="false">5% - 10% kontant till budet.</string>
+    <string name="note_ar_takeout">Förväntas inte.</string>
+    <string name="note_ar_foodtruck">Småväxel i dricksburken.</string>
+    <string name="note_ar_groceries">Små sedlar till packare.</string>
+    <string name="note_ar_bar" formatted="false">Avrunda uppåt eller lägg till 10% på notan.</string>
+
+    <string name="note_au_restaurant" formatted="false">Dricks är inte sedvanligt; lönerna är höga. 10% vid exceptionell service.</string>
+    <string name="note_au_delivery">Valfritt $2 - $5 vid leverans i dåligt väder.</string>
+    <string name="note_au_takeout">Ingen dricks förväntas.</string>
+    <string name="note_au_foodtruck">Valfri dricksburk.</string>
+    <string name="note_au_groceries">Ingen dricks.</string>
+    <string name="note_au_bar">Ingen dricks behövs; behåll växeln är okej.</string>
+
+    <string name="note_at_restaurant" formatted="false">Dricks förväntas; avrunda uppåt eller lägg till 5% - 10% på notan.</string>
+    <string name="note_at_delivery">Kontanter direkt till föraren föredras (1-2 €).</string>
+    <string name="note_at_takeout">Förväntas inte vid avhämtning.</string>
+    <string name="note_at_foodtruck">Avrunda småväxel.</string>
+    <string name="note_at_groceries">Ingen dricks.</string>
+    <string name="note_at_bar">Avrunda till närmaste euro.</string>
+
+    <string name="note_be_restaurant" formatted="false">Serviceavgift ingår enligt lag; 5% - 10% dricks vid enastående service.</string>
+    <string name="note_be_delivery">Uppskattas vid dåligt väder eller snabb leverans (1-2 €).</string>
+    <string name="note_be_takeout">Förväntas inte.</string>
+    <string name="note_be_foodtruck">Förväntas inte.</string>
+    <string name="note_be_groceries">Ingen dricks.</string>
+    <string name="note_be_bar">Liten extra växel uppskattas.</string>
+
+    <string name="note_br_restaurant" formatted="false">10% serviceavgift ingår vanligtvis på notan; extra är valfritt.</string>
+    <string name="note_br_delivery">R$2 - R$5 kontant eller via app.</string>
+    <string name="note_br_takeout">Ingen dricks.</string>
+    <string name="note_br_foodtruck">Lämna växeln.</string>
+    <string name="note_br_groceries">R$2 - R$5 till kundvagnshjälpare.</string>
+    <string name="note_br_bar" formatted="false">10% serviceavgift på notan är standard.</string>
+
+    <string name="note_ca_restaurant" formatted="false">15% - 20% är standard för bordsservering.</string>
+    <string name="note_ca_delivery" formatted="false">10% - 15% via app eller kontant.</string>
+    <string name="note_ca_takeout">Valfri dricksfråga på betalterminalen.</string>
+    <string name="note_ca_foodtruck" formatted="false">10%-val eller dricksburk.</string>
+    <string name="note_ca_groceries">Ingen dricks.</string>
+    <string name="note_ca_bar" formatted="false">$1 - $2 per drink eller 15% - 20% på notan.</string>
+
+    <string name="note_cn_restaurant" formatted="false">Dricks är inte sedvanligt; 10% serviceavgift på lyxhotell.</string>
+    <string name="note_cn_delivery">Ingen dricks förväntas.</string>
+    <string name="note_cn_takeout">Ingen dricks.</string>
+    <string name="note_cn_foodtruck">Ingen dricks.</string>
+    <string name="note_cn_groceries">Ingen dricks.</string>
+    <string name="note_cn_bar">Ingen dricks.</string>
+
+    <string name="note_co_restaurant" formatted="false">10% frivillig dricks anges vanligtvis på notan.</string>
+    <string name="note_co_delivery">2 000 - 5 000 COP kontant till budet.</string>
+    <string name="note_co_takeout">Inte sedvanligt.</string>
+    <string name="note_co_foodtruck">Endast för mycket god service.</string>
+    <string name="note_co_groceries">Småväxel till packare.</string>
+    <string name="note_co_bar" formatted="false">10% tillagt eller avrundat.</string>
+
+    <string name="note_dk_restaurant" formatted="false">Service ingår i notan enligt lag; dricks är sällsynt.</string>
+    <string name="note_dk_delivery">Förväntas sällan.</string>
+    <string name="note_dk_takeout">Ingen dricks.</string>
+    <string name="note_dk_foodtruck">Ingen dricks.</string>
+    <string name="note_dk_groceries">Ingen dricks.</string>
+    <string name="note_dk_bar">Ingen dricksstandard.</string>
+
+    <string name="note_eg_restaurant" formatted="false">Baksheesh (10% - 15%) är sedvanligt; lämna kontanter på bordet.</string>
+    <string name="note_eg_delivery">10 - 20 EGP kontant till budet.</string>
+    <string name="note_eg_takeout">Småväxel uppskattas.</string>
+    <string name="note_eg_foodtruck">Avrunda små belopp.</string>
+    <string name="note_eg_groceries">5 - 10 EGP till packare.</string>
+    <string name="note_eg_bar" formatted="false">10% - 15% i lounger.</string>
+
+    <string name="note_fr_restaurant" formatted="false">Service ingår (15% enligt lag); avrunda eller ge 1-2 € extra för utmärkt service.</string>
+    <string name="note_fr_delivery">1-2 € kontant till budet.</string>
+    <string name="note_fr_takeout">Ingen dricks.</string>
+    <string name="note_fr_foodtruck">Avrunda till nästa euro.</string>
+    <string name="note_fr_groceries">Ingen dricks.</string>
+    <string name="note_fr_bar">Avrunda småväxel.</string>
+
+    <string name="note_de_restaurant" formatted="false">Avrunda uppåt (5% - 10%) och säg totalsumman direkt till servitören innan betalning.</string>
+    <string name="note_de_delivery">1-2 € kontant direkt till budet.</string>
+    <string name="note_de_takeout">Småväxel i dricksburken är valfritt.</string>
+    <string name="note_de_foodtruck">Att avrunda till nästa euro är standard.</string>
+    <string name="note_de_groceries">Ingen dricks i matbutiker.</string>
+    <string name="note_de_bar">Avrunda till nästa euro eller lämna lite växel.</string>
+
+    <string name="note_in_restaurant" formatted="false">Kontrollera om serviceavgift (5% - 10%) ingår; annars 10% kontant dricks.</string>
+    <string name="note_in_delivery">₹20 - ₹50 i dricks till budet uppskattas.</string>
+    <string name="note_in_takeout">Liten dricks i burk är valfritt.</string>
+    <string name="note_in_foodtruck">Avrunda till närmaste ₹10 eller ₹50.</string>
+    <string name="note_in_groceries">₹20 - ₹50 till packare eller hjälpredor.</string>
+    <string name="note_in_bar" formatted="false">10% dricks på dryckesnotan om ingen serviceavgift finns.</string>
+
+    <string name="note_id_restaurant" formatted="false">Avrunda eller ge 5% - 10% i turistområden (Bali).</string>
+    <string name="note_id_delivery">5 000 - 10 000 IDR via app eller kontant.</string>
+    <string name="note_id_takeout">Förväntas inte.</string>
+    <string name="note_id_foodtruck">Avrunda på warungs.</string>
+    <string name="note_id_groceries">Småmynt till parkeringsvakter.</string>
+    <string name="note_id_bar">Avrunda på strandklubbar.</string>
+
+    <string name="note_ie_restaurant" formatted="false">Kontrollera serviceavgift först; 10% - 15% standard vid bordsservering.</string>
+    <string name="note_ie_delivery">Avrunda / €1-€2 för lokal matleverans.</string>
+    <string name="note_ie_takeout">Krävs inte.</string>
+    <string name="note_ie_foodtruck">Krävs inte.</string>
+    <string name="note_ie_groceries">Ingen dricks.</string>
+    <string name="note_ie_bar">Sällsynt på pubar om det inte är bordsservering.</string>
+
+    <string name="note_it_restaurant">Coperto (kuvertavgift) vanligt; avrunda eller 1-2 € per person för god service.</string>
+    <string name="note_it_delivery">1-2 € kontant.</string>
+    <string name="note_it_takeout">Ingen dricks.</string>
+    <string name="note_it_foodtruck">Avrunda uppåt.</string>
+    <string name="note_it_groceries">Ingen dricks.</string>
+    <string name="note_it_bar">Litet mynt på disken för stående espresso.</string>
+
+    <string name="note_jp_restaurant">Dricks uppfattas som förvirrande eller förolämpande; utmärkt service är standard.</string>
+    <string name="note_jp_delivery">Ingen dricks; en artig bugning är sedvanligt.</string>
+    <string name="note_jp_takeout">Ingen dricks.</string>
+    <string name="note_jp_foodtruck">Jämna pengar föredras; ingen dricks.</string>
+    <string name="note_jp_groceries">Ingen dricks.</string>
+    <string name="note_jp_bar">Ingen dricks; sittplatsavgift (Otoshi) kan tillkomma.</string>
+
+    <string name="note_mx_restaurant" formatted="false">10% - 15% propina är sedvanligt; kontant eller kort före stängning av nota.</string>
+    <string name="note_mx_delivery">20-50 MXN kontant till budet.</string>
+    <string name="note_mx_takeout">Valfri dricksburk.</string>
+    <string name="note_mx_foodtruck">Småväxel i drickslådan.</string>
+    <string name="note_mx_groceries">5-10 MXN till packare.</string>
+    <string name="note_mx_bar" formatted="false">10% - 15% per runda eller på slutnotan.</string>
+
+    <string name="note_nl_restaurant" formatted="false">Service ingår men avrundning (5% - 10%) är mycket vanligt.</string>
+    <string name="note_nl_delivery">Avrunda / 1-2 € uppskattas av matbud.</string>
+    <string name="note_nl_takeout">Inte standard.</string>
+    <string name="note_nl_foodtruck">Valfri växel.</string>
+    <string name="note_nl_groceries">Ingen dricks.</string>
+    <string name="note_nl_bar">Lämna växeln.</string>
+
+    <string name="note_nz_restaurant" formatted="false">Ingen dricksförväntan; lönerna är höga.</string>
+    <string name="note_nz_delivery">Valfritt i appar ($2 - $5).</string>
+    <string name="note_nz_takeout">Ingen dricks.</string>
+    <string name="note_nz_foodtruck">Ingen dricks.</string>
+    <string name="note_nz_groceries">Ingen dricks.</string>
+    <string name="note_nz_bar">Ingen dricksstandard.</string>
+
+    <string name="note_no_restaurant" formatted="false">Serviceavgift ingår enligt lag; dricks (5% - 10%) är valfritt.</string>
+    <string name="note_no_delivery">Valfritt via matappar.</string>
+    <string name="note_no_takeout">Ingen dricks förväntas.</string>
+    <string name="note_no_foodtruck">Ingen dricks.</string>
+    <string name="note_no_groceries">Ingen dricks.</string>
+    <string name="note_no_bar">Avrunda vid god service.</string>
+
+    <string name="note_sg_restaurant" formatted="false">10% serviceavgift och 9% GST ingår på notan.</string>
+    <string name="note_sg_delivery">Valfritt 2 - 5 SGD.</string>
+    <string name="note_sg_takeout">Ingen dricks.</string>
+    <string name="note_sg_foodtruck">Hawker-centra tar absolut inte emot dricks.</string>
+    <string name="note_sg_groceries">Ingen dricks.</string>
+    <string name="note_sg_bar">Serviceavgift ingår i notan.</string>
+
+    <string name="note_za_restaurant" formatted="false">10% är standardminimum för bra service.</string>
+    <string name="note_za_delivery">Avrunda / R10 - R20 uppskattas av bud.</string>
+    <string name="note_za_takeout">Inte sedvanligt.</string>
+    <string name="note_za_foodtruck">Inte sedvanligt.</string>
+    <string name="note_za_groceries">R5 - R10 till parkeringsvakter och packare.</string>
+    <string name="note_za_bar" formatted="false">Avrunda eller 10% på notan.</string>
+
+    <string name="note_kr_restaurant">Ingen drickskultur; hög servicekvalitet ingår.</string>
+    <string name="note_kr_delivery">Ingen dricks.</string>
+    <string name="note_kr_takeout">Ingen dricks.</string>
+    <string name="note_kr_foodtruck">Ingen dricks.</string>
+    <string name="note_kr_groceries">Ingen dricks.</string>
+    <string name="note_kr_bar">Ingen dricks.</string>
+
+    <string name="note_es_restaurant" formatted="false">Propina är frivillig; avrunda eller lämna 5% - 10% på restaurang.</string>
+    <string name="note_es_delivery">1 € kontant uppskattas.</string>
+    <string name="note_es_takeout">Ingen dricks.</string>
+    <string name="note_es_foodtruck">Avrunda uppåt.</string>
+    <string name="note_es_groceries">Ingen dricks.</string>
+    <string name="note_es_bar">Småväxel lämnas på fatet.</string>
+
+    <string name="note_se_restaurant" formatted="false">Service ingår; dricks är helt valfritt.</string>
+    <string name="note_se_delivery">Förväntas inte.</string>
+    <string name="note_se_takeout">Ingen dricks.</string>
+    <string name="note_se_foodtruck">Ingen dricks.</string>
+    <string name="note_se_groceries">Ingen dricks.</string>
+    <string name="note_se_bar">Förväntas inte.</string>
+
+    <string name="note_ch_restaurant" formatted="false">Service ingår enligt lag; avrundning (5% - 10%) är normalt.</string>
+    <string name="note_ch_delivery">Uppskattas av bud.</string>
+    <string name="note_ch_takeout">Inte standard.</string>
+    <string name="note_ch_foodtruck">Inte standard.</string>
+    <string name="note_ch_groceries">Ingen dricks.</string>
+    <string name="note_ch_bar">Avrunda till närmaste franc.</string>
+
+    <string name="note_th_restaurant" formatted="false">20-50 Baht eller 10% på finare ställen; växel på enklare ställen.</string>
+    <string name="note_th_delivery">20-40 Baht kontant till budet.</string>
+    <string name="note_th_takeout">Lämna småväxel.</string>
+    <string name="note_th_foodtruck">Småväxel i dricksburken.</string>
+    <string name="note_th_groceries">Ingen dricks förväntas.</string>
+    <string name="note_th_bar">20-50 Baht per runda eller lämna mynt.</string>
+
+    <string name="note_tr_restaurant" formatted="false">Bahşiş (5% - 10%) kontant på bordet (inte med kort).</string>
+    <string name="note_tr_delivery">20 - 50 TL kontant till budet.</string>
+    <string name="note_tr_takeout">Drickslåda vid kassan.</string>
+    <string name="note_tr_foodtruck">Avrundning räcker.</string>
+    <string name="note_tr_groceries">10 - 20 TL vid bärhjälp.</string>
+    <string name="note_tr_bar" formatted="false">Avrunda eller 10% per runda.</string>
+
+    <string name="note_ua_bar" formatted="false">10% dricks är standard på barer och pubar.</string>
+
+    <string name="note_us_restaurant" formatted="false">Dricks är praktiskt taget obligatoriskt (15% - 20%); personalen förlitar sig på dricks.</string>
+    <string name="note_us_delivery" formatted="false">Standard att ge bud 10% - 15% via app eller kontant.</string>
+    <string name="note_us_takeout">Skärmar frågar om dricks men det är helt valfritt.</string>
+    <string name="note_us_foodtruck">Dricksburkar eller skärmval är vanliga.</string>
+    <string name="note_us_groceries">Valfritt för packare eller avhämtning vid bil ($2 - $5).</string>
+    <string name="note_us_bar" formatted="false">$1 - $2 per drink eller 15% - 20% på notan.</string>
+
+    <string name="note_ae_restaurant" formatted="false">Serviceavgift ingår oftast; 10% - 15% extra är traditionellt för servitörer.</string>
+    <string name="note_ae_delivery">5 - 10 AED kontant eller via app.</string>
+    <string name="note_ae_takeout">Inte standard.</string>
+    <string name="note_ae_foodtruck">Inte standard.</string>
+    <string name="note_ae_groceries">5 - 10 AED för lastningshjälp.</string>
+    <string name="note_ae_bar" formatted="false">Avrunda eller 10% i lyxlounger.</string>
+
+    <string name="note_gb_restaurant" formatted="false">Kontrollera frivillig 12,5% serviceavgift på notan; lägg till 10% - 15% om den saknas.</string>
+    <string name="note_gb_delivery">£1 - £2 kontant eller appdricks är vanligt.</string>
+    <string name="note_gb_takeout">Valfri växelburk.</string>
+    <string name="note_gb_foodtruck">Valfria dricksburkar.</string>
+    <string name="note_gb_groceries">Ingen dricks.</string>
+    <string name="note_gb_bar">Förväntas sällan om det inte är bordsservering.</string>
+
+    <!-- Text-to-Speech (TTS) accessibility strings for Senior Mode -->
+    <string name="tts_tap_to_read">Tryck för att höra beräknade summor läsas upp</string>
+    <string name="tts_tap_to_speak_label">Tryck för att lyssna</string>
+    <string name="tts_speaking_now">Läser upp summor</string>
+
+    <!-- Cultural Tipping Tip FAB and Modal strings -->
+    <string name="cultural_tip_fab_desc">Kulturellt drickstips för %s</string>
+    <string name="cultural_tip_dialog_title">Dricksetikett</string>
+    <string name="cultural_tip_understood">Uppfattat</string>
+    <string name="cultural_tip_view_country_details">Utforska alla länder</string>
+    <string name="unlock_global_explorer_countdown">%d tryck kvar för att låsa upp Global Explorer</string>
+    <string name="unlock_global_explorer_countdown_one">1 tryck kvar för att låsa upp Global Explorer</string>
+    <string name="unlock_global_explorer_success">🎉 Hemlighet upptäckt! Global landsväljare upplåst</string>
+
+    <!-- General Labels -->
+    <string name="bill_input_label">Nota</string>
+    <string name="split_bill_label">Dela</string>
+
+    <!-- Coach marks & Onboarding -->
+    <string name="senior_mode_subtitle">Tillgänglighetsläge med hög kontrast</string>
+    <string name="senior_mode_explanation">Förstorar knappar, ökar kontrasten och läser upp beräkningar högt med talsyntes.</string>
+    <string name="quick_add_title">Snabbknappar för belopp</string>
+    <string name="quick_add_subtitle">Snabba upp inmatningen av notan</string>
+    <string name="quick_add_description">Tryck på beloppsbrickor som +$5, +$10 eller +$50 för att snabbt lägga till vanliga belopp utan att skriva.</string>
+    <string name="coach_step_history_title">Drickshistorik &amp; Inställningar</string>
+    <string name="coach_step_history_subtitle">Granska sparad dricks när som helst</string>
+    <string name="coach_step_history_desc">Kom åt tidigare beräkningar, anpassa spara-frågor och starta om denna guide när du vill.</string>
+
+    <!-- DataStore Tip History & Save Prompt Strings -->
+    <string name="save_tip_title">Vill du spara detta?</string>
+    <string name="save_tip_message">Spara denna dricksberäkning i din historik för att granska eller ladda den senare.</string>
+    <string name="save_button_confirm">Spara dricks</string>
+    <string name="save_button_dismiss">Spara inte</string>
+    <string name="tip_saved_snackbar">Dricksberäkning sparad i historiken</string>
+    <string name="history_button_label">Historik</string>
+    <string name="history_title">Drickshistorik</string>
+    <string name="history_empty_state">Inga sparade beräkningar ännu</string>
+    <string name="history_clear_all">Rensa allt</string>
+    <string name="history_load_action">Ladda</string>
+    <string name="history_delete_item">Ta bort</string>
+    <string name="save_prompt_setting_title">Spara-fråga</string>
+    <string name="save_prompt_toggle_label">Fråga om att spara:</string>
+    <string name="save_prompt_always_mode">Alltid</string>
+    <string name="save_prompt_never_mode">Aldrig</string>
+    <string name="tutorial_toggle_label">Guide vid start:</string>
+    <string name="tutorial_toggle_always">Alltid</string>
+    <string name="tutorial_toggle_never">Aldrig</string>
+    <string name="save_to_history_action">Spara i historik</string>
+
+    <!-- Settings Sheet Strings -->
+    <string name="settings_title">Inställningar</string>
+    <string name="settings_section_appearance">Utseende</string>
+    <string name="settings_theme_title">Tema</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Ljust</string>
+    <string name="settings_theme_dark">Mörkt</string>
+    <string name="settings_theme_system_desc">Följer enhetens systeminställningar</string>
+    <string name="settings_theme_light_desc">Använd alltid ljust tema</string>
+    <string name="settings_theme_dark_desc">Använd alltid mörkt tema</string>
+    <string name="settings_dark_mode_title">Mörkt tema</string>
+    <string name="settings_dark_mode_desc">Växla mellan ljust och mörkt visuellt tema</string>
+    <string name="settings_section_records">Poster &amp; Historik</string>
+    <string name="settings_history_title">Historik över dricksberäkningar</string>
+    <string name="settings_history_desc">Granska, ladda om eller rensa tidigare beräkningar</string>
+    <string name="settings_section_language">Språk &amp; Region</string>
+    <string name="settings_language_title">Välj språk</string>
+    <string name="settings_language_desc">Lokaliserad offlinetext och valutastandarder</string>
+    <string name="settings_section_accessibility">Tillgänglighet &amp; Guider</string>
+    <string name="settings_senior_mode_title">Seniorläge för tillgänglighet</string>
+    <string name="settings_senior_mode_desc">Förstorade knappar, hög kontrast och uppläsning</string>
+    <string name="settings_tutorial_title">Funktionsguide &amp; Handledning</string>
+    <string name="settings_tutorial_desc">Lär dig använda Seniorläge, Snabbval och Historik</string>
+    <string name="settings_restart_tutorial">Starta om guide</string>
+    <string name="settings_save_prompt_title">Fråga om att spara dricks</string>
+    <string name="settings_save_prompt_desc">Fråga om beräkningar ska sparas vid återställning eller delning</string>
+    <string name="settings_footer_info">Locus • 100% Offline &amp; Privat • Säker enhetslagring</string>
+
+    <!-- Coach Mark Navigation & Additional UI Strings -->
+    <string name="coach_step_counter">Steg %1$d av %2$d</string>
+    <string name="coach_skip">Hoppa över</string>
+    <string name="coach_back">Tillbaka</string>
+    <string name="coach_next">Nästa</string>
+    <string name="coach_got_it">Jag förstår!</string>
+    <string name="countries_count_label">%d länder</string>
+    <string name="active_location_label">AKTIV PLATS</string>
+    <string name="search_action">Sök</string>
+    <string name="clear_search_action">Rensa sökning</string>
+    <string name="selected_indicator">Vald</string>
+    <string name="history_entry_single">1 post</string>
+    <string name="history_entries_count">%d poster</string>
+    <string name="history_split_people_format">%1$s: %2$d personer</string>
+    <string name="per_person_amount_format">%s / person</string>
+    <string name="each_pays_amount_format">%s var</string>
+    <string name="loaded_calculation_toast">Laddade beräkning för %s</string>
+    <string name="quick_add_content_desc">Lägg till %s till notan</string>
+    <string name="total_calculation_desc">Totalberäkning</string>
+    <string name="active_language_mode_desc">Aktivt språkläge</string>
+    <string name="selected_language_desc">Valt språk</string>
+    <string name="senior_split_solo">1 person</string>
+    <string name="senior_split_people">%d personer</string>
+    <string name="country_matrix_rest_format">%1$s • %2$s: %3$s</string>
+
+    <!-- Localized Tip Badge Labels -->
+    <string name="tip_badge_round_up">Avrunda</string>
+    <string name="tip_badge_small_change">Småväxel</string>
+    <string name="tip_badge_change">Växel</string>
+    <string name="tip_badge_small_coins">Småmynt</string>
+    <string name="tip_badge_small_bill">Liten sedel</string>
+    <string name="tip_badge_large_bill">Stor sedel</string>
+    <string name="tip_badge_base_change">Basväxel</string>
+    <string name="tip_badge_per_drink">per drink</string>
+    <string name="tip_badge_drink">Drink</string>
+
+    <!-- Tablet Currency Converter Strings -->
+    <string name="tablet_currency_converter_label">Visa i %1$s</string>
+    <string name="tablet_currency_converter_rate">1 %1$s ≈ %2$s %3$s</string>
+    <string name="tablet_currency_converter_offline">Offline-referenskurs</string>
+    <string name="tablet_currency_swap_action">Byt %1$s ↔ %2$s</string>
+
+    <!-- Developer & Debug Tools -->
+    <string name="settings_section_debug">Utvecklar- och felsökningsverktyg</string>
+    <string name="settings_force_rtl_title">Tvinga RTL-layout</string>
+    <string name="settings_force_rtl_desc">Spegla gränssnittet höger-till-vänster för att testa arabiska och persiska</string>
+</resources>

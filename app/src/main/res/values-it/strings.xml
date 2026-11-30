@@ -1,0 +1,469 @@
+<resources>
+    <string name="app_name">Locus</string>
+    <string name="service_restaurant">Ristorante</string>
+    <string name="service_delivery">Consegna</string>
+    <string name="service_takeout">Asporto</string>
+    <string name="service_foodtruck">Food Truck</string>
+    <string name="service_groceries">Spesa</string>
+    <string name="service_bar">Bar</string>
+    <string name="bill_amount">Importo del conto</string>
+    <string name="enter_bill_amount">INSERISCI IMPORTO CONTO</string>
+    <string name="custom_percentage">Mancia personalizzata %</string>
+    <string name="tip_percent">Percentuale mancia</string>
+    <string name="senior_mode_title">Modalità Senior</string>
+    <string name="senior_mode_desc">Pulsanti grandi e testo ad alto contrasto</string>
+    <string name="standard_tip">Standard</string>
+    <string name="generous_tip">Generosa</string>
+    <string name="extremely_generous_tip">Molto generosa</string>
+    <string name="legend_tip">Leggenda</string>
+    <string name="angel_tip">Mancia Angelo</string>
+    <string name="split_bill">Dividi il conto</string>
+    <string name="number_of_people">Numero di persone</string>
+    <string name="calculated_tip">Importo mancia</string>
+    <string name="calculated_total">Totale conto</string>
+    <string name="split_share">A testa</string>
+    <string name="total_bill_label">Totale conto</string>
+    <string name="tip_amount_label">Importo mancia</string>
+    <string name="each_pays_label">A testa</string>
+    <string name="service_category">Categoria servizio</string>
+    <string name="select_service_category">SELEZIONA CATEGORIA SERVIZIO</string>
+    <string name="haptic_state">Vibrazione aptica</string>
+    <string name="clear_button">Cancella tutto</string>
+    <string name="round_up">Arrotonda per eccesso</string>
+    <string name="round_down">Arrotonda per difetto</string>
+    <string name="custom_slider">Percentuale mancia personalizzata</string>
+    <string name="calculated_totals">TOTALI CALCOLATI</string>
+    <string name="reset_calculator">AZZERA CALCOLATORE</string>
+    <string name="search_country_placeholder">Cerca per nome o ISO (es. IT, Giappone)...</string>
+    <string name="select_language_title">Seleziona lingua</string>
+    <string name="search_language_placeholder">Cerca lingua o codice ISO...</string>
+    <string name="no_language_found">Nessuna lingua trovata</string>
+    <string name="languages_count_label">%d lingue</string>
+    <string name="close_button">Chiudi</string>
+    <string name="solo_person">1 Persona (Singolo)</string>
+    <string name="people_sharing">%d Persone dividono</string>
+    <string name="tipping_tiers_header">LIVELLI MANCIA %s</string>
+    <string name="select_currency">SELEZIONA VALUTA</string>
+    <string name="all_currencies">Tutte (%d)</string>
+    <string name="more_currencies">+ Altre...</string>
+    <string name="global_currencies_title">Valute globali</string>
+    <string name="currencies_count">%d valute</string>
+    <string name="search_currency_placeholder">Cerca valuta, codice o paese...</string>
+    <string name="no_currency_found">Nessuna valuta corrispondente trovata</string>
+    <string name="select_country_title">Seleziona paese</string>
+    <string name="regional_matrices_count">192 Paesi e matrici regionali</string>
+    <string name="culture_advice">Consiglio culturale</string>
+    <string name="iso_label">ISO: %1$s • Direzione: %2$s</string>
+    <string name="selected_toast">Selezionato %1$s (%2$s)</string>
+    <string name="toggle_senior_mode">Attiva/disattiva modalità Senior ad alto contrasto</string>
+    <string name="toggle_theme_mode">Cambia tema</string>
+    <string name="app_description_semantic">Locus, il calcolatore di mance globale accessibile</string>
+    <string name="passport_logo_desc">Logo passaporto dell\'app</string>
+    <string name="decrease_people">Diminuisci numero di persone</string>
+    <string name="increase_people">Aumenta numero di persone</string>
+    <string name="back_to_calculator">Torna al calcolatore</string>
+    <string name="share_bill_summary">Condividi riepilogo</string>
+    <string name="share_bill_summary_title">Riepilogo conto</string>
+    <string name="tip_calculation_desc">Totale del conto: %1$s. La mancia è %2$s. Ciascuno paga %3$s</string>
+
+    <string name="service_restaurants">Ristoranti</string>
+    <string name="tier_standard">Standard</string>
+    <string name="tier_generous">Generosa</string>
+    <string name="tier_legend">Leggenda</string>
+    <string name="tier_mvp">Mancia Angelo</string>
+
+    <!-- Matrix & Country Tipping Notes -->
+    <string name="note_default_guideline">Si applica la linea guida standard per le mance.</string>
+    <string name="note_matrix_a_restaurant">La mancia è molto attesa; contanti preferiti.</string>
+    <string name="note_matrix_a_delivery">Consegna contanti direttamente al fattorino.</string>
+    <string name="note_matrix_a_takeout">Non attesa per il ritiro al banco.</string>
+    <string name="note_matrix_a_foodtruck">Barattoli per mance facoltativi.</string>
+    <string name="note_matrix_a_groceries">Gli imbustatori lavorano spesso solo per le mance.</string>
+    <string name="note_matrix_a_bar">Lascia la mancia a consumazione o sul conto finale.</string>
+
+    <string name="note_matrix_b_restaurant">Aspettativa standard per il servizio al tavolo.</string>
+    <string name="note_matrix_b_delivery">I fattorini apprezzano piccole mance.</string>
+    <string name="note_matrix_b_takeout">Barattoli per mance facoltativi.</string>
+    <string name="note_matrix_b_foodtruck">Arrotondare per eccesso è comune.</string>
+    <string name="note_matrix_b_groceries">Nessuna abitudine di mancia nei negozi.</string>
+    <string name="note_matrix_b_bar">Lascia il resto sul bancone.</string>
+
+    <string name="note_matrix_c_restaurant">Servizio incluso; la mancia è un gradito extra.</string>
+    <string name="note_matrix_c_delivery">Comune in caso di maltempo.</string>
+    <string name="note_matrix_c_takeout">Nessuna aspettativa per il ritiro.</string>
+    <string name="note_matrix_c_foodtruck">Solo arrotondamento.</string>
+    <string name="note_matrix_c_groceries">Decisamente insolito.</string>
+    <string name="note_matrix_c_bar">Resto lasciato sul bancone del bar.</string>
+
+    <string name="note_matrix_d_restaurant">La mancia è insolita o può confondere; l\'ottimo servizio è la norma.</string>
+    <string name="note_matrix_d_delivery">Nessuna mancia attesa.</string>
+    <string name="note_matrix_d_takeout">Nessuna mancia attesa.</string>
+    <string name="note_matrix_d_foodtruck">Nessuna mancia attesa.</string>
+    <string name="note_matrix_d_groceries">Nessuna mancia attesa.</string>
+    <string name="note_matrix_d_bar">Nessuna mancia attesa.</string>
+
+    <string name="note_matrix_e_restaurant">Il baksheesh è consueto; lascia contanti sul tavolo.</string>
+    <string name="note_matrix_e_delivery">I fattorini si aspettano contanti a mano.</string>
+    <string name="note_matrix_e_takeout">Cassetta per le mance alla cassa.</string>
+    <string name="note_matrix_e_foodtruck">Arrotondare è apprezzato.</string>
+    <string name="note_matrix_e_groceries">Gli aiutanti contano su queste mance.</string>
+    <string name="note_matrix_e_bar">Apprezzata nei lounge degli hotel.</string>
+
+    <!-- Custom Country Notes -->
+    <string name="note_al_restaurant" formatted="false">La mancia è molto apprezzata e sta diventando standard nelle zone turistiche.</string>
+    <string name="note_al_delivery">Le mance in contanti ai fattorini sono molto gradite.</string>
+    <string name="note_al_takeout">Non attesa per il ritiro.</string>
+    <string name="note_al_foodtruck">I barattoli per mance sono facoltativi.</string>
+    <string name="note_al_groceries">Nessuna usanza di mancia.</string>
+    <string name="note_al_bar">Lascia il resto o arrotonda.</string>
+
+    <string name="note_ar_restaurant" formatted="false">Una propina in contanti del 10% è consueta; contanti preferiti per l\'inflazione.</string>
+    <string name="note_ar_delivery" formatted="false">5% - 10% in contanti al fattorino.</string>
+    <string name="note_ar_takeout">Non attesa.</string>
+    <string name="note_ar_foodtruck">Piccolo resto nel barattolo.</string>
+    <string name="note_ar_groceries">Piccole banconote per gli imbustatori.</string>
+    <string name="note_ar_bar" formatted="false">Arrotonda o lascia il 10% sul conto.</string>
+
+    <string name="note_au_restaurant" formatted="false">La mancia non è consueta; i salari sono alti. 10% solo per servizio eccezionale.</string>
+    <string name="note_au_delivery">Facoltativi $2 - $5 per consegne con maltempo.</string>
+    <string name="note_au_takeout">Nessuna mancia attesa.</string>
+    <string name="note_au_foodtruck">Barattolo facoltativo.</string>
+    <string name="note_au_groceries">Nessuna mancia.</string>
+    <string name="note_au_bar">Nessuna mancia richiesta; lasciare il resto va bene.</string>
+
+    <string name="note_at_restaurant" formatted="false">La mancia è attesa; arrotonda o aggiungi il 5% - 10% al conto.</string>
+    <string name="note_at_delivery">Preferibile contante direttamente al fattorino (1-2 €).</string>
+    <string name="note_at_takeout">Non attesa al banco.</string>
+    <string name="note_at_foodtruck">Arrotonda gli spiccioli.</string>
+    <string name="note_at_groceries">Nessuna mancia.</string>
+    <string name="note_at_bar">Arrotonda all\'euro successivo.</string>
+
+    <string name="note_be_restaurant" formatted="false">Il servizio è incluso per legge; 5% - 10% solo per un servizio eccezionale.</string>
+    <string name="note_be_delivery">Apprezzata con maltempo o consegna rapida (1-2 €).</string>
+    <string name="note_be_takeout">Non attesa.</string>
+    <string name="note_be_foodtruck">Non attesa.</string>
+    <string name="note_be_groceries">Nessuna mancia.</string>
+    <string name="note_be_bar">Piccoli spiccioli graditi.</string>
+
+    <string name="note_br_restaurant" formatted="false">10% di servizio solitamente incluso nel conto; extra facoltativo.</string>
+    <string name="note_br_delivery">R$2 - R$5 in contanti o via app.</string>
+    <string name="note_br_takeout">Nessuna mancia.</string>
+    <string name="note_br_foodtruck">Tieni il resto.</string>
+    <string name="note_br_groceries">R$2 - R$5 per chi aiuta con il carrello.</string>
+    <string name="note_br_bar" formatted="false">Il 10% di servizio sul conto è standard.</string>
+
+    <string name="note_ca_restaurant" formatted="false">15% - 20% standard per il servizio al tavolo.</string>
+    <string name="note_ca_delivery" formatted="false">10% - 15% tramite app o contanti.</string>
+    <string name="note_ca_takeout">Richiesta facoltativa sul terminale.</string>
+    <string name="note_ca_foodtruck" formatted="false">Opzione 10% o barattolo mance.</string>
+    <string name="note_ca_groceries">Nessuna mancia.</string>
+    <string name="note_ca_bar" formatted="false">$1 - $2 a drink o 15% - 20% sul conto.</string>
+
+    <string name="note_cn_restaurant" formatted="false">La mancia non è consueta; 10% di servizio negli hotel di lusso.</string>
+    <string name="note_cn_delivery">Nessuna mancia attesa.</string>
+    <string name="note_cn_takeout">Nessuna mancia.</string>
+    <string name="note_cn_foodtruck">Nessuna mancia.</string>
+    <string name="note_cn_groceries">Nessuna mancia.</string>
+    <string name="note_cn_bar">Nessuna mancia.</string>
+
+    <string name="note_co_restaurant" formatted="false">10% di mancia volontaria solitamente indicato sul conto.</string>
+    <string name="note_co_delivery">2.000 - 5.000 COP in contanti al fattorino.</string>
+    <string name="note_co_takeout">Non abituale.</string>
+    <string name="note_co_foodtruck">Solo per un ottimo servizio.</string>
+    <string name="note_co_groceries">Piccolo resto per gli imbustatori.</string>
+    <string name="note_co_bar" formatted="false">10% aggiunto o arrotondato.</string>
+
+    <string name="note_dk_restaurant" formatted="false">Il servizio è incluso nel conto per legge; la mancia è rara.</string>
+    <string name="note_dk_delivery">Raramente attesa.</string>
+    <string name="note_dk_takeout">Nessuna mancia.</string>
+    <string name="note_dk_foodtruck">Nessuna mancia.</string>
+    <string name="note_dk_groceries">Nessuna mancia.</string>
+    <string name="note_dk_bar">Nessuna abitudine di mancia.</string>
+
+    <string name="note_eg_restaurant" formatted="false">Baksheesh (10% - 15%) è consueto; lascia contanti sul tavolo.</string>
+    <string name="note_eg_delivery">10 - 20 EGP in contanti al fattorino.</string>
+    <string name="note_eg_takeout">Piccoli spiccioli apprezzati.</string>
+    <string name="note_eg_foodtruck">Arrotonda gli spiccioli.</string>
+    <string name="note_eg_groceries">5 - 10 EGP per gli imbustatori.</string>
+    <string name="note_eg_bar" formatted="false">10% - 15% nei lounge.</string>
+
+    <string name="note_fr_restaurant" formatted="false">Servizio incluso (15% per legge); arrotonda o aggiungi 1-2€ per un ottimo servizio.</string>
+    <string name="note_fr_delivery">1-2€ in contanti al fattorino.</string>
+    <string name="note_fr_takeout">Nessuna mancia.</string>
+    <string name="note_fr_foodtruck">Arrotonda all\'euro successivo.</string>
+    <string name="note_fr_groceries">Nessuna mancia.</string>
+    <string name="note_fr_bar">Arrotonda gli spiccioli.</string>
+
+    <string name="note_de_restaurant" formatted="false">Arrotonda (5% - 10%) e comunica il totale direttamente al cameriere prima di pagare.</string>
+    <string name="note_de_delivery">1-2 € in contanti direttamente al fattorino.</string>
+    <string name="note_de_takeout">Spiccioli nel barattolo facoltativi.</string>
+    <string name="note_de_foodtruck">Arrotondare all\'euro successivo è standard.</string>
+    <string name="note_de_groceries">Nessuna mancia nei supermercati.</string>
+    <string name="note_de_bar">Arrotonda all\'euro successivo o aggiungi qualche spicciolo.</string>
+
+    <string name="note_in_restaurant" formatted="false">Controlla il servizio (5% - 10%) sul conto; altrimenti lascia il 10% in contanti.</string>
+    <string name="note_in_delivery">Mancia di ₹20 - ₹50 al fattorino molto apprezzata.</string>
+    <string name="note_in_takeout">Piccola mancia nel barattolo facoltativa.</string>
+    <string name="note_in_foodtruck">Arrotonda a ₹10 o ₹50.</string>
+    <string name="note_in_groceries">₹20 - ₹50 per imbustatori o aiutanti.</string>
+    <string name="note_in_bar" formatted="false">10% sui drink se non c\'è costo di servizio.</string>
+
+    <string name="note_id_restaurant" formatted="false">Arrotonda o lascia il 5% - 10% nelle aree turistiche (Bali).</string>
+    <string name="note_id_delivery">5.000 - 10.000 IDR via app o contanti.</string>
+    <string name="note_id_takeout">Non attesa.</string>
+    <string name="note_id_foodtruck">Arrotonda nei warung.</string>
+    <string name="note_id_groceries">Piccole monete per i parcheggiatori.</string>
+    <string name="note_id_bar">Arrotonda nei beach club.</string>
+
+    <string name="note_ie_restaurant" formatted="false">Controlla prima eventuali spese di servizio; 10% - 15% standard al tavolo.</string>
+    <string name="note_ie_delivery">Arrotonda / €1-€2 per consegne locali.</string>
+    <string name="note_ie_takeout">Non richiesta.</string>
+    <string name="note_ie_foodtruck">Non richiesta.</string>
+    <string name="note_ie_groceries">Nessuna mancia.</string>
+    <string name="note_ie_bar">Rara nei pub salvo servizio al tavolo.</string>
+
+    <string name="note_it_restaurant">Coperto comune; arrotonda o lascia 1-2€ a persona per un ottimo servizio.</string>
+    <string name="note_it_delivery">1-2€ in contanti.</string>
+    <string name="note_it_takeout">Nessuna mancia.</string>
+    <string name="note_it_foodtruck">Arrotonda.</string>
+    <string name="note_it_groceries">Nessuna mancia.</string>
+    <string name="note_it_bar">Piccola moneta sul bancone per il caffè al banco.</string>
+
+    <string name="note_jp_restaurant">La mancia è considerata insolita o offensiva; un servizio eccellente è standard.</string>
+    <string name="note_jp_delivery">Nessuna mancia; un cortese inchino è consuetudine.</string>
+    <string name="note_jp_takeout">Nessuna mancia.</string>
+    <string name="note_jp_foodtruck">Importo esatto preferito; nessuna mancia.</string>
+    <string name="note_jp_groceries">Nessuna mancia.</string>
+    <string name="note_jp_bar">Nessuna mancia; può applicarsi il costo di seduta (Otoshi).</string>
+
+    <string name="note_mx_restaurant" formatted="false">10% - 15% di propina è consueto; contanti o carta prima di chiudere il conto.</string>
+    <string name="note_mx_delivery">20-50 MXN in contanti al fattorino.</string>
+    <string name="note_mx_takeout">Barattolo mance facoltativo.</string>
+    <string name="note_mx_foodtruck">Spiccioli nella scatola delle mance.</string>
+    <string name="note_mx_groceries">5-10 MXN per gli imbustatori.</string>
+    <string name="note_mx_bar" formatted="false">10% - 15% a giro o sul conto finale.</string>
+
+    <string name="note_nl_restaurant" formatted="false">Il servizio è incluso ma arrotondare (5% - 10%) è molto comune.</string>
+    <string name="note_nl_delivery">Arrotondare / 1-2 € apprezzati dai fattorini.</string>
+    <string name="note_nl_takeout">Non standard.</string>
+    <string name="note_nl_foodtruck">Spiccioli facoltativi.</string>
+    <string name="note_nl_groceries">Nessuna mancia.</string>
+    <string name="note_nl_bar">Lascia il resto.</string>
+
+    <string name="note_nz_restaurant" formatted="false">Nessuna aspettativa di mancia; i salari sono elevati.</string>
+    <string name="note_nz_delivery">Facoltativa sulle app ($2 - $5).</string>
+    <string name="note_nz_takeout">Nessuna mancia.</string>
+    <string name="note_nz_foodtruck">Nessuna mancia.</string>
+    <string name="note_nz_groceries">Nessuna mancia.</string>
+    <string name="note_nz_bar">Nessuna abitudine di mancia.</string>
+
+    <string name="note_no_restaurant" formatted="false">Il servizio è incluso per legge; mance (5% - 10%) facoltative.</string>
+    <string name="note_no_delivery">Facoltativa tramite app.</string>
+    <string name="note_no_takeout">Nessuna mancia attesa.</string>
+    <string name="note_no_foodtruck">Nessuna mancia.</string>
+    <string name="note_no_groceries">Nessuna mancia.</string>
+    <string name="note_no_bar">Arrotondare per un buon servizio.</string>
+
+    <string name="note_sg_restaurant" formatted="false">10% di servizio e 9% di GST sono già inclusi nel conto.</string>
+    <string name="note_sg_delivery">Facoltativi 2 - 5 SGD.</string>
+    <string name="note_sg_takeout">Nessuna mancia.</string>
+    <string name="note_sg_foodtruck">Gli hawker centre non accettano mance.</string>
+    <string name="note_sg_groceries">Nessuna mancia.</string>
+    <string name="note_sg_bar">Servizio già incluso nel conto.</string>
+
+    <string name="note_za_restaurant" formatted="false">Il 10% è il minimo standard per un buon servizio.</string>
+    <string name="note_za_delivery">Arrotondare o lasciare R10 - R20 ai fattorini.</string>
+    <string name="note_za_takeout">Non consueto.</string>
+    <string name="note_za_foodtruck">Non consueto.</string>
+    <string name="note_za_groceries">R5 - R10 per guardiani e imbustatori.</string>
+    <string name="note_za_bar" formatted="false">Arrotonda o lascia il 10% sul conto.</string>
+
+    <string name="note_kr_restaurant">Nessuna cultura della mancia; servizio di alta qualità incluso.</string>
+    <string name="note_kr_delivery">Nessuna mancia.</string>
+    <string name="note_kr_takeout">Nessuna mancia.</string>
+    <string name="note_kr_foodtruck">Nessuna mancia.</string>
+    <string name="note_kr_groceries">Nessuna mancia.</string>
+    <string name="note_kr_bar">Nessuna mancia.</string>
+
+    <string name="note_es_restaurant" formatted="false">La propina è facoltativa; arrotonda o lascia 5% - 10% al ristorante.</string>
+    <string name="note_es_delivery">1€ in contanti apprezzato.</string>
+    <string name="note_es_takeout">Nessuna mancia.</string>
+    <string name="note_es_foodtruck">Arrotonda.</string>
+    <string name="note_es_groceries">Nessuna mancia.</string>
+    <string name="note_es_bar">Spiccioli lasciati sul piattino.</string>
+
+    <string name="note_se_restaurant" formatted="false">Il servizio è incluso; la mancia è strettamente facoltativa.</string>
+    <string name="note_se_delivery">Non attesa.</string>
+    <string name="note_se_takeout">Nessuna mancia.</string>
+    <string name="note_se_foodtruck">Nessuna mancia.</string>
+    <string name="note_se_groceries">Nessuna mancia.</string>
+    <string name="note_se_bar">Non attesa.</string>
+
+    <string name="note_ch_restaurant" formatted="false">Il servizio è incluso per legge; arrotondare (5% - 10%) è normale.</string>
+    <string name="note_ch_delivery">Apprezzata dai fattorini.</string>
+    <string name="note_ch_takeout">Non standard.</string>
+    <string name="note_ch_foodtruck">Non standard.</string>
+    <string name="note_ch_groceries">Nessuna mancia.</string>
+    <string name="note_ch_bar">Arrotonda al franco successivo.</string>
+
+    <string name="note_th_restaurant" formatted="false">20-50 Baht o 10% nei locali eleganti; spiccioli altrove.</string>
+    <string name="note_th_delivery">20-40 Baht in contanti al fattorino.</string>
+    <string name="note_th_takeout">Lascia qualche spicciolo.</string>
+    <string name="note_th_foodtruck">Spiccioli nel barattolo.</string>
+    <string name="note_th_groceries">Nessuna mancia attesa.</string>
+    <string name="note_th_bar">20-50 Baht a giro o lascia le monete.</string>
+
+    <string name="note_tr_restaurant" formatted="false">Bahşiş (5% - 10%) in contanti sul tavolo (non con carta).</string>
+    <string name="note_tr_delivery">20 - 50 TL in contanti al fattorino.</string>
+    <string name="note_tr_takeout">Scatola per le mance alla cassa.</string>
+    <string name="note_tr_foodtruck">Arrotondare è sufficiente.</string>
+    <string name="note_tr_groceries">10 - 20 TL per chi porta le borse.</string>
+    <string name="note_tr_bar" formatted="false">Arrotonda o lascia il 10% a giro.</string>
+
+    <string name="note_ua_bar" formatted="false">Il 10% di mancia è standard in bar e pub.</string>
+
+    <string name="note_us_restaurant" formatted="false">La mancia è praticamente obbligatoria (15% - 20%); i camerieri dipendono dalle mance.</string>
+    <string name="note_us_delivery" formatted="false">Standard lasciare il 10% - 15% tramite app o in contanti.</string>
+    <string name="note_us_takeout">Gli schermi propongono la mancia, ma è del tutto facoltativa.</string>
+    <string name="note_us_foodtruck">Barattoli o richieste su schermo sono comuni.</string>
+    <string name="note_us_groceries">Facoltativa per chi imbusta o consegna all\'auto ($2 - $5).</string>
+    <string name="note_us_bar" formatted="false">$1 - $2 per drink o 15% - 20% sul conto.</string>
+
+    <string name="note_ae_restaurant" formatted="false">Servizio di solito incluso; 10% - 15% extra tradizionale per il personale.</string>
+    <string name="note_ae_delivery">5 - 10 AED in contanti o via app.</string>
+    <string name="note_ae_takeout">Non standard.</string>
+    <string name="note_ae_foodtruck">Non standard.</string>
+    <string name="note_ae_groceries">5 - 10 AED per chi aiuta a caricare.</string>
+    <string name="note_ae_bar" formatted="false">Arrotonda o lascia il 10% nei lounge di lusso.</string>
+
+    <string name="note_gb_restaurant" formatted="false">Controlla il 12,5% di servizio facoltativo sul conto; aggiungi 10% - 15% se assente.</string>
+    <string name="note_gb_delivery">£1 - £2 in contanti o via app è comune.</string>
+    <string name="note_gb_takeout">Barattolo degli spiccioli facoltativo.</string>
+    <string name="note_gb_foodtruck">Barattoli per mance facoltativi.</string>
+    <string name="note_gb_groceries">Nessuna mancia.</string>
+    <string name="note_gb_bar">Raramente attesa salvo servizio al tavolo.</string>
+
+    <!-- Text-to-Speech (TTS) accessibility strings for Senior Mode -->
+    <string name="tts_tap_to_read">Tocca per ascoltare i totali calcolati</string>
+    <string name="tts_tap_to_speak_label">Tocca per ascoltare</string>
+    <string name="tts_speaking_now">Lettura dei totali in corso</string>
+
+    <!-- Cultural Tipping Tip FAB and Modal strings -->
+    <string name="cultural_tip_fab_desc">Consiglio culturale sulle mance per %s</string>
+    <string name="cultural_tip_dialog_title">Etichetta delle mance</string>
+    <string name="cultural_tip_understood">Ho capito</string>
+    <string name="cultural_tip_view_country_details">Esplora tutti i paesi</string>
+    <string name="unlock_global_explorer_countdown">%d tocchi per sbloccare Global Explorer</string>
+    <string name="unlock_global_explorer_countdown_one">1 tocco per sbloccare Global Explorer</string>
+    <string name="unlock_global_explorer_success">🎉 Segreto scoperto! Selettore globale dei paesi sbloccato</string>
+
+    <!-- General Labels -->
+    <string name="bill_input_label">Conto</string>
+    <string name="split_bill_label">Dividi</string>
+
+    <!-- Coach marks & Onboarding -->
+    <string name="senior_mode_subtitle">Modalità accessibilità ad alto contrasto</string>
+    <string name="senior_mode_explanation">Ingrandisce i pulsanti, aumenta il contrasto e legge ad alta voce i calcoli con la sintesi vocale.</string>
+    <string name="quick_add_title">Pulsanti aggiunta rapida</string>
+    <string name="quick_add_subtitle">Velocizza l\'inserimento del conto</string>
+    <string name="quick_add_description">Tocca i pulsanti rapidi come +$5, +$10 o +$50 per aggiungere importi comuni senza digitare.</string>
+    <string name="coach_step_history_title">Cronologia mance e preferenze</string>
+    <string name="coach_step_history_subtitle">Rivedi le mance salvate in qualsiasi momento</string>
+    <string name="coach_step_history_desc">Accedi facilmente ai calcoli passati, personalizza gli avvisi di salvataggio e riavvia questa guida quando vuoi.</string>
+
+    <!-- DataStore Tip History & Save Prompt Strings -->
+    <string name="save_tip_title">Vuoi salvarlo?</string>
+    <string name="save_tip_message">Salva questo calcolo nella cronologia per rivederlo o ricaricarlo più tardi.</string>
+    <string name="save_button_confirm">Salva mancia</string>
+    <string name="save_button_dismiss">Non salvare</string>
+    <string name="tip_saved_snackbar">Calcolo salvato nella cronologia</string>
+    <string name="history_button_label">Cronologia</string>
+    <string name="history_title">Cronologia mance</string>
+    <string name="history_empty_state">Nessun calcolo salvato</string>
+    <string name="history_clear_all">Cancella tutto</string>
+    <string name="history_load_action">Carica</string>
+    <string name="history_delete_item">Elimina</string>
+    <string name="save_prompt_setting_title">Richiesta salvataggio</string>
+    <string name="save_prompt_toggle_label">Chiedi di salvare:</string>
+    <string name="save_prompt_always_mode">Sempre</string>
+    <string name="save_prompt_never_mode">Mai</string>
+    <string name="tutorial_toggle_label">Tutorial all\'avvio:</string>
+    <string name="tutorial_toggle_always">Sempre</string>
+    <string name="tutorial_toggle_never">Mai</string>
+    <string name="save_to_history_action">Salva nella cronologia</string>
+
+    <!-- Settings Sheet Strings -->
+    <string name="settings_title">Impostazioni</string>
+    <string name="settings_section_appearance">Aspetto</string>
+    <string name="settings_theme_title">Tema</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_light">Chiaro</string>
+    <string name="settings_theme_dark">Scuro</string>
+    <string name="settings_theme_system_desc">Segue le impostazioni di sistema</string>
+    <string name="settings_theme_light_desc">Usa sempre il tema chiaro</string>
+    <string name="settings_theme_dark_desc">Usa sempre il tema scuro</string>
+    <string name="settings_dark_mode_title">Tema scuro</string>
+    <string name="settings_dark_mode_desc">Passa tra il tema visivo chiaro e scuro</string>
+    <string name="settings_section_records">Archivio e cronologia</string>
+    <string name="settings_history_title">Cronologia calcoli mance</string>
+    <string name="settings_history_desc">Rivedi, ricarica o cancella i calcoli precedenti</string>
+    <string name="settings_section_language">Lingua e regione</string>
+    <string name="settings_language_title">Seleziona lingua</string>
+    <string name="settings_language_desc">Testi localizzati offline e standard valutari</string>
+    <string name="settings_section_accessibility">Accessibilità e guide</string>
+    <string name="settings_senior_mode_title">Modalità accessibilità Senior</string>
+    <string name="settings_senior_mode_desc">Pulsanti ingranditi, alto contrasto e lettura vocale</string>
+    <string name="settings_tutorial_title">Guida alle funzioni e tutorial</string>
+    <string name="settings_tutorial_desc">Scopri come usare Modalità Senior, Aggiunta rapida e Cronologia</string>
+    <string name="settings_restart_tutorial">Riavvia tutorial</string>
+    <string name="settings_save_prompt_title">Chiedi di salvare le mance</string>
+    <string name="settings_save_prompt_desc">Chiedi se salvare i calcoli al momento del reset o della condivisione</string>
+    <string name="settings_footer_info">Locus • 100% Offline e Privato • Archiviazione locale sicura</string>
+
+    <!-- Coach Mark Navigation & Additional UI Strings -->
+    <string name="coach_step_counter">Passaggio %1$d di %2$d</string>
+    <string name="coach_skip">Salta</string>
+    <string name="coach_back">Indietro</string>
+    <string name="coach_next">Avanti</string>
+    <string name="coach_got_it">Capito!</string>
+    <string name="countries_count_label">%d Paesi</string>
+    <string name="active_location_label">POSIZIONE ATTIVA</string>
+    <string name="search_action">Cerca</string>
+    <string name="clear_search_action">Cancella ricerca</string>
+    <string name="selected_indicator">Selezionato</string>
+    <string name="history_entry_single">1 voce</string>
+    <string name="history_entries_count">%d voci</string>
+    <string name="history_split_people_format">%1$s: %2$d persone</string>
+    <string name="per_person_amount_format">%s / persona</string>
+    <string name="each_pays_amount_format">%s a testa</string>
+    <string name="loaded_calculation_toast">Calcolo caricato per %s</string>
+    <string name="quick_add_content_desc">Aggiungi %s al conto</string>
+    <string name="total_calculation_desc">Calcolo totale</string>
+    <string name="active_language_mode_desc">Modalità lingua attiva</string>
+    <string name="selected_language_desc">Lingua selezionata</string>
+    <string name="senior_split_solo">1 Persona</string>
+    <string name="senior_split_people">%d Persone</string>
+    <string name="country_matrix_rest_format">%1$s • %2$s: %3$s</string>
+
+    <!-- Localized Tip Badge Labels -->
+    <string name="tip_badge_round_up">Arrotonda</string>
+    <string name="tip_badge_small_change">Spiccioli</string>
+    <string name="tip_badge_change">Resto</string>
+    <string name="tip_badge_small_coins">Monete</string>
+    <string name="tip_badge_small_bill">Banconota piccola</string>
+    <string name="tip_badge_large_bill">Banconota grande</string>
+    <string name="tip_badge_base_change">Resto base</string>
+    <string name="tip_badge_per_drink">a drink</string>
+    <string name="tip_badge_drink">Drink</string>
+
+    <!-- Tablet Currency Converter Strings -->
+    <string name="tablet_currency_converter_label">Mostra in %1$s</string>
+    <string name="tablet_currency_converter_rate">1 %1$s ≈ %2$s %3$s</string>
+    <string name="tablet_currency_converter_offline">Tasso di riferimento offline</string>
+    <string name="tablet_currency_swap_action">Scambia %1$s ↔ %2$s</string>
+
+    <!-- Developer & Debug Tools -->
+    <string name="settings_section_debug">Strumenti sviluppatore e debug</string>
+    <string name="settings_force_rtl_title">Forza layout RTL</string>
+    <string name="settings_force_rtl_desc">Rispecchia l\'interfaccia da destra a sinistra per testare arabo e farsi</string>
+</resources>

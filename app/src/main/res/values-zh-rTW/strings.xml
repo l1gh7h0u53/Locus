@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Locus</string>
+    <string name="service_restaurant">餐廳</string>
+    <string name="service_delivery">外送服務</string>
+    <string name="service_takeout">外帶自取</string>
+    <string name="service_foodtruck">餐車</string>
+    <string name="service_groceries">超市雜貨</string>
+    <string name="service_bar">酒吧</string>
+    <string name="bill_amount">帳單金額</string>
+    <string name="enter_bill_amount">輸入帳單金額</string>
+    <string name="custom_percentage">自訂小費比例 %</string>
+    <string name="tip_percent">小費比例</string>
+    <string name="senior_mode_title">長輩模式</string>
+    <string name="senior_mode_desc">特大按鍵與清晰大字排版</string>
+    <string name="standard_tip">標準</string>
+    <string name="generous_tip">大方</string>
+    <string name="extremely_generous_tip">非常大方</string>
+    <string name="legend_tip">傳奇</string>
+    <string name="angel_tip">天使小費</string>
+    <string name="split_bill">分攤帳單</string>
+    <string name="number_of_people">分攤人數</string>
+    <string name="calculated_tip">小費金額</string>
+    <string name="calculated_total">帳單總計</string>
+    <string name="split_share">每人應付</string>
+    <string name="total_bill_label">帳單總計</string>
+    <string name="tip_amount_label">小費金額</string>
+    <string name="each_pays_label">每人應付</string>
+    <string name="service_category">服務類別</string>
+    <string name="select_service_category">選擇服務類別</string>
+    <string name="haptic_state">觸覺震動回饋</string>
+    <string name="clear_button">全部清除</string>
+    <string name="round_up">無條件進位</string>
+    <string name="round_down">無條件捨去</string>
+    <string name="custom_slider">自訂小費比例</string>
+    <string name="calculated_totals">計算結果彙總</string>
+    <string name="reset_calculator">重設計算機</string>
+    <string name="search_country_placeholder">搜尋國家、地區或 ISO 代碼（如 TW、美國）...</string>
+    <string name="select_language_title">選擇語言</string>
+    <string name="search_language_placeholder">搜尋語言名稱或 ISO 代碼...</string>
+    <string name="no_language_found">找不到相符的語言</string>
+    <string name="languages_count_label">%d 種語言</string>
+    <string name="close_button">關閉</string>
+    <string name="solo_person">1 人獨自支付</string>
+    <string name="people_sharing">%d 人共同分攤</string>
+    <string name="tipping_tiers_header">%s 小費級距建議</string>
+    <string name="select_currency">選擇貨幣</string>
+    <string name="all_currencies">全部 (%d)</string>
+    <string name="more_currencies">+ 更多...</string>
+    <string name="global_currencies_title">全球貨幣</string>
+    <string name="currencies_count">%d 種貨幣</string>
+    <string name="search_currency_placeholder">搜尋貨幣名稱、代碼或國家...</string>
+    <string name="no_currency_found">找不到相符的貨幣</string>
+    <string name="select_country_title">選擇國家與地區</string>
+    <string name="regional_matrices_count">192 個國家與地區小費指南</string>
+    <string name="culture_advice">文化小提醒</string>
+    <string name="iso_label">代碼: %1$s • 禮儀: %2$s</string>
+    <string name="selected_toast">已選擇 %1$s (%2$s)</string>
+    <string name="toggle_senior_mode">切換長輩高對比大字模式</string>
+    <string name="toggle_theme_mode">切換顯示主題</string>
+    <string name="app_description_semantic">Locus，無障礙全球小費計算機</string>
+    <string name="passport_logo_desc">應用程式護照標誌</string>
+    <string name="decrease_people">減少分攤人數</string>
+    <string name="increase_people">增加分攤人數</string>
+    <string name="back_to_calculator">返回計算機</string>
+    <string name="share_bill_summary">分享摘要</string>
+    <string name="share_bill_summary_title">帳單明細摘要</string>
+    <string name="tip_calculation_desc">帳單總計: %1$s。小費為 %2$s。每人應付 %3$s</string>
+
+    <string name="service_restaurants">餐廳</string>
+    <string name="tier_standard">標準</string>
+    <string name="tier_generous">大方</string>
+    <string name="tier_legend">傳奇</string>
+    <string name="tier_mvp">天使小費</string>
+
+    <!-- Matrix & Country Tipping Notes -->
+    <string name="note_default_guideline">適用一般通用小費指導原則。</string>
+    <string name="note_matrix_a_restaurant">通常普遍預期給小費；以現金為佳。</string>
+    <string name="note_matrix_a_delivery">建議直接將現金交給外送員。</string>
+    <string name="note_matrix_a_takeout">櫃檯自取外帶通常無需小費。</string>
+    <string name="note_matrix_a_foodtruck">小費罐隨意自願投入。</string>
+    <string name="note_matrix_a_groceries">裝袋人員通常僅仰賴小費獲得收入。</string>
+    <string name="note_matrix_a_bar">依每輪點單或於最後結帳時給小費。</string>
+
+    <string name="note_matrix_b_restaurant">內用桌邊服務的標準預期。</string>
+    <string name="note_matrix_b_delivery">外送員相當感謝顧客留下少量小費。</string>
+    <string name="note_matrix_b_takeout">櫃檯小費罐可自由決定。</string>
+    <string name="note_matrix_b_foodtruck">通常會向上湊整付款。</string>
+    <string name="note_matrix_b_groceries">店內購物通常無給小費的習慣。</string>
+    <string name="note_matrix_b_bar">將零錢留在吧檯上即可。</string>
+
+    <string name="note_matrix_c_restaurant">服務費已依法包含在帳單中；小費屬於額外獎勵。</string>
+    <string name="note_matrix_c_delivery">天候不佳時給小費較為常見。</string>
+    <string name="note_matrix_c_takeout">自取無需給小費。</string>
+    <string name="note_matrix_c_foodtruck">單純向上湊整即可。</string>
+    <string name="note_matrix_c_groceries">極為罕見。</string>
+    <string name="note_matrix_c_bar">零錢留在吧檯上即可。</string>
+
+    <string name="note_matrix_d_restaurant">沒有小費文化或容易令人困惑；優質服務為基本標準。</string>
+    <string name="note_matrix_d_delivery">無需給小費。</string>
+    <string name="note_matrix_d_takeout">無需給小費。</string>
+    <string name="note_matrix_d_foodtruck">無需給小費。</string>
+    <string name="note_matrix_d_groceries">無需給小費。</string>
+    <string name="note_matrix_d_bar">無需給小費。</string>
+
+    <string name="note_matrix_e_restaurant">小費 (Baksheesh) 為傳統習俗；現金留在餐桌上即可。</string>
+    <string name="note_matrix_e_delivery">外送人員通常期望親手收到現金。</string>
+    <string name="note_matrix_e_takeout">收銀檯旁設有小費箱。</string>
+    <string name="note_matrix_e_foodtruck">非常歡迎向上湊整找零。</string>
+    <string name="note_matrix_e_groceries">裝袋與協助人員仰賴這些小費維生。</string>
+    <string name="note_matrix_e_bar">在飯店酒廊非常受歡迎。</string>
+
+    <!-- Custom Country Notes -->
+    <string name="note_al_restaurant" formatted="false">在觀光區非常歡迎給小費且日益普及。</string>
+    <string name="note_al_delivery">給司機的現金小費十分受歡迎。</string>
+    <string name="note_al_takeout">自取無需給小費。</string>
+    <string name="note_al_foodtruck">小費罐隨意自願。</string>
+    <string name="note_al_groceries">無固定小費習慣。</string>
+    <string name="note_al_bar">留下零錢或向上湊整。</string>
+
+    <string name="note_ar_restaurant" formatted="false">慣例給 10% 現金小費；因通膨因素現金明顯較受青睞。</string>
+    <string name="note_ar_delivery" formatted="false">給外送員 5% - 10% 現金小費。</string>
+    <string name="note_ar_takeout">無需給小費。</string>
+    <string name="note_ar_foodtruck">小費罐投入零錢即可。</string>
+    <string name="note_ar_groceries">給裝袋員一些小額紙鈔。</string>
+    <string name="note_ar_bar" formatted="false">向上湊整或按 10% 計入帳單。</string>
+
+    <string name="note_au_restaurant" formatted="false">無小費習俗因基本薪資較高；服務極佳可給 10%。</string>
+    <string name="note_au_delivery">惡劣天氣下可自選給 $2 - $5。</string>
+    <string name="note_au_takeout">無需給小費。</string>
+    <string name="note_au_foodtruck">小費罐隨意自願。</string>
+    <string name="note_au_groceries">無需給小費。</string>
+    <string name="note_au_bar">無需給小費；留下零錢即可。</string>
+
+    <string name="note_at_restaurant" formatted="false">預期給小費；向上湊整或在帳單加上 5% - 10%。</string>
+    <string name="note_at_delivery">建議直接給司機 1-2 歐元現金。</string>
+    <string name="note_at_takeout">櫃檯自取無需給小費。</string>
+    <string name="note_at_foodtruck">零錢向上湊整。</string>
+    <string name="note_at_groceries">無需給小費。</string>
+    <string name="note_at_bar">湊整至最接近的整歐元。</string>
+
+    <string name="note_be_restaurant" formatted="false">服務費已依法包含；服務極佳可留 5% - 10% 小費。</string>
+    <string name="note_be_delivery">天候不佳或配送迅速時建議給 1-2 歐元。</string>
+    <string name="note_be_takeout">無需給小費。</string>
+    <string name="note_be_foodtruck">無需給小費。</string>
+    <string name="note_be_groceries">無需給小費。</string>
+    <string name="note_be_bar">歡迎留下少量零錢。</string>
+
+    <string name="note_br_restaurant" formatted="false">帳單通常已包含 10% 服務費；額外給小費隨意。</string>
+    <string name="note_br_delivery">現金或透過 App 給 R$2 - R$5。</string>
+    <string name="note_br_takeout">無需小費。</string>
+    <string name="note_br_foodtruck">不用找零即可。</string>
+    <string name="note_br_groceries">給推車協助員 R$2 - R$5 小費。</string>
+    <string name="note_br_bar" formatted="false">帳單直接計入 10% 服務費為標準做法。</string>
+
+    <string name="note_ca_restaurant" formatted="false">內用桌邊服務標準小費為 15% - 20%。</string>
+    <string name="note_ca_delivery" formatted="false">透過 App 或現金給 10% - 15%。</string>
+    <string name="note_ca_takeout">刷卡機上的小費提示完全自願。</string>
+    <string name="note_ca_foodtruck" formatted="false">提示 10% 或投入小費罐。</string>
+    <string name="note_ca_groceries">無需給小費。</string>
+    <string name="note_ca_bar" formatted="false">每杯飲品 $1 - $2 或帳單總額的 15% - 20%。</string>
+
+    <string name="note_cn_restaurant" formatted="false">無小費習俗；高級飯店通常加收 10% 服務費。</string>
+    <string name="note_cn_delivery">無需給小費。</string>
+    <string name="note_cn_takeout">無需小費。</string>
+    <string name="note_cn_foodtruck">無需小費。</string>
+    <string name="note_cn_groceries">無需小費。</string>
+    <string name="note_cn_bar">無需小費。</string>
+
+    <string name="note_co_restaurant" formatted="false">帳單上通常會列出 10% 自願小費 (Propina Voluntaria)。</string>
+    <string name="note_co_delivery">給外送員 2,000 - 5,000 COP 現金。</string>
+    <string name="note_co_takeout">不常見。</string>
+    <string name="note_co_foodtruck">僅於服務特別良好時給予。</string>
+    <string name="note_co_groceries">給裝袋員少量零錢。</string>
+    <string name="note_co_bar" formatted="false">直接附加 10% 或向上湊整。</string>
+
+    <string name="note_dk_restaurant" formatted="false">法律規定帳單已含服務費；極少給小費。</string>
+    <string name="note_dk_delivery">極少預期給小費。</string>
+    <string name="note_dk_takeout">無需小費。</string>
+    <string name="note_dk_foodtruck">無需小費。</string>
+    <string name="note_dk_groceries">無需小費。</string>
+    <string name="note_dk_bar">無固定小費標準。</string>
+
+    <string name="note_eg_restaurant" formatted="false">小費 (10% - 15%) 為通用習俗；現金留在桌上。</string>
+    <string name="note_eg_delivery">當面給外送員 10 - 20 EGP 現金。</string>
+    <string name="note_eg_takeout">歡迎留下少量零錢。</string>
+    <string name="note_eg_foodtruck">建議向上湊整零錢。</string>
+    <string name="note_eg_groceries">給裝袋員 5 - 10 EGP。</string>
+    <string name="note_eg_bar" formatted="false">在飯店酒廊通常給 10% - 15%。</string>
+
+    <string name="note_fr_restaurant" formatted="false">法律規定服務費已包含 (15%)；服務優質可湊整或加給 1-2 歐元。</string>
+    <string name="note_fr_delivery">給外送員 1-2 歐元現金。</string>
+    <string name="note_fr_takeout">無需小費。</string>
+    <string name="note_fr_foodtruck">湊整至最接近的整歐元。</string>
+    <string name="note_fr_groceries">無需小費。</string>
+    <string name="note_fr_bar">零錢向上湊整。</string>
+
+    <string name="note_de_restaurant" formatted="false">向上湊整 (5% - 10%)，結帳前直接向服務生報出含小費總金額。</string>
+    <string name="note_de_delivery">直接給外送司機 1-2 歐元現金。</string>
+    <string name="note_de_takeout">小費罐內的零錢屬自願性質。</string>
+    <string name="note_de_foodtruck">湊整至下一個整歐元為標準做法。</string>
+    <string name="note_de_groceries">超市雜貨店無需給小費。</string>
+    <string name="note_de_bar">湊整至整歐元或留下零錢。</string>
+
+    <string name="note_in_restaurant" formatted="false">先確認帳單是否已含服務費 (5% - 10%)；若無則付 10% 現金小費。</string>
+    <string name="note_in_delivery">給外送員 ₹20 - ₹50 小費相當受歡迎。</string>
+    <string name="note_in_takeout">小費罐隨意投遞。</string>
+    <string name="note_in_foodtruck">湊整至最近的 ₹10 或 ₹50。</string>
+    <string name="note_in_groceries">給裝袋員或搬運助手 ₹20 - ₹50。</string>
+    <string name="note_in_bar" formatted="false">若未收服務費，酒水帳單按 10% 給小費。</string>
+
+    <string name="note_id_restaurant" formatted="false">在觀光區（如峇里島）湊整或給 5% - 10%。</string>
+    <string name="note_id_delivery">透過 App 或現金給 5,000 - 10,000 IDR。</string>
+    <string name="note_id_takeout">無需小費。</string>
+    <string name="note_id_foodtruck">在當地小吃攤 (warung) 湊整即可。</string>
+    <string name="note_id_groceries">給停車引導人員小額硬幣。</string>
+    <string name="note_id_bar">在海灘俱樂部通常向上湊整。</string>
+
+    <string name="note_ie_restaurant" formatted="false">先核對服務費；內用桌邊服務標準給 10% - 15%。</string>
+    <string name="note_ie_delivery">本地外送通常湊整或給 €1-€2。</string>
+    <string name="note_ie_takeout">無需小費。</string>
+    <string name="note_ie_foodtruck">無需小費。</string>
+    <string name="note_ie_groceries">無需小費。</string>
+    <string name="note_ie_bar">酒吧點飲品極少需要，除非提供桌邊服務。</string>
+
+    <string name="note_it_restaurant">常有座位費 (Coperto)；服務良好可湊整或每人留 1-2 歐元。</string>
+    <string name="note_it_delivery">給 1-2 歐元現金。</string>
+    <string name="note_it_takeout">無需小費。</string>
+    <string name="note_it_foodtruck">向上湊整。</string>
+    <string name="note_it_groceries">無需小費。</string>
+    <string name="note_it_bar">站著喝濃縮咖啡時在吧檯留枚小硬幣即可。</string>
+
+    <string name="note_jp_restaurant">給小費常被視為令人困惑甚至失禮；優質服務已是基本標準。</string>
+    <string name="note_jp_delivery">無需小費；禮貌點頭致意即可。</string>
+    <string name="note_jp_takeout">無需小費。</string>
+    <string name="note_jp_foodtruck">建議支付剛好金額；不收小費。</string>
+    <string name="note_jp_groceries">無需小費。</string>
+    <string name="note_jp_bar">無需小費；部分店家會收開胃小菜座位費 (Otoshi)。</string>
+
+    <string name="note_mx_restaurant" formatted="false">慣例給 10% - 15% 小費 (Propina)；結帳前以現金或刷卡支付。</string>
+    <string name="note_mx_delivery">給外送員 20-50 MXN 現金。</string>
+    <string name="note_mx_takeout">小費罐隨意投遞。</string>
+    <string name="note_mx_foodtruck">零錢投入小費盒。</string>
+    <string name="note_mx_groceries">給超市裝袋員 5-10 MXN。</string>
+    <string name="note_mx_bar" formatted="false">每輪點單或總帳單支付 10% - 15%。</string>
+
+    <string name="note_nl_restaurant" formatted="false">服務費已包含，但向上湊整 (5% - 10%) 非常普遍。</string>
+    <string name="note_nl_delivery">湊整或給 1-2 歐元相當受外送員感謝。</string>
+    <string name="note_nl_takeout">非一般做法。</string>
+    <string name="note_nl_foodtruck">零錢隨意。</string>
+    <string name="note_nl_groceries">無需小費。</string>
+    <string name="note_nl_bar">留下找零即可。</string>
+
+    <string name="note_nz_restaurant" formatted="false">無小費預期；基本薪資水準較高。</string>
+    <string name="note_nz_delivery">外送 App 內可自選 ($2 - $5)。</string>
+    <string name="note_nz_takeout">無需小費。</string>
+    <string name="note_nz_foodtruck">無需小費。</string>
+    <string name="note_nz_groceries">無需小費。</string>
+    <string name="note_nz_bar">無給小費習慣。</string>
+
+    <string name="note_no_restaurant" formatted="false">服務費依法包含在內；小費 (5% - 10%) 完全自願。</string>
+    <string name="note_no_delivery">透過美食外送 App 自選。</string>
+    <string name="note_no_takeout">無需給小費。</string>
+    <string name="note_no_foodtruck">無需小費。</string>
+    <string name="note_no_groceries">無需小費。</string>
+    <string name="note_no_bar">服務良好時向上湊整。</string>
+
+    <string name="note_sg_restaurant" formatted="false">帳單通常已包含 10% 服務費和 9% 消費稅 (GST)。</string>
+    <string name="note_sg_delivery">自選給 2 - 5 SGD。</string>
+    <string name="note_sg_takeout">無需小費。</string>
+    <string name="note_sg_foodtruck">熟食中心 (Hawker Centres) 嚴格不收小費。</string>
+    <string name="note_sg_groceries">無需小費。</string>
+    <string name="note_sg_bar">帳單已包含服務費。</string>
+
+    <string name="note_za_restaurant" formatted="false">10% 為良好服務的標準最低門檻。</string>
+    <string name="note_za_delivery">湊整或給外送員 R10 - R20 會很受歡迎。</string>
+    <string name="note_za_takeout">不常見。</string>
+    <string name="note_za_foodtruck">不常見。</string>
+    <string name="note_za_groceries">給停車管理員與裝袋員 R5 - R10。</string>
+    <string name="note_za_bar" formatted="false">向上湊整或帳單加 10%。</string>
+
+    <string name="note_kr_restaurant">無小費文化；高品質服務已包含在內。</string>
+    <string name="note_kr_delivery">無需小費。</string>
+    <string name="note_kr_takeout">無需小費。</string>
+    <string name="note_kr_foodtruck">無需小費。</string>
+    <string name="note_kr_groceries">無需小費。</string>
+    <string name="note_kr_bar">無需小費。</string>
+
+    <string name="note_es_restaurant" formatted="false">小費屬自願性質；在餐廳內用可湊整或留 5% - 10%。</string>
+    <string name="note_es_delivery">給 1 歐元現金很受歡迎。</string>
+    <string name="note_es_takeout">無需小費。</string>
+    <string name="note_es_foodtruck">向上湊整。</string>
+    <string name="note_es_groceries">無需小費。</string>
+    <string name="note_es_bar">將零錢留在小碟子上。</string>
+
+    <string name="note_se_restaurant" formatted="false">服務費已包含；給小費完全自願。</string>
+    <string name="note_se_delivery">無需給小費。</string>
+    <string name="note_se_takeout">無需小費。</string>
+    <string name="note_se_foodtruck">無需小費。</string>
+    <string name="note_se_groceries">無需小費。</string>
+    <string name="note_se_bar">無需給小費。</string>
+
+    <string name="note_ch_restaurant" formatted="false">法律規定服務費已包含；向上湊整 (5% - 10%) 屬正常做法。</string>
+    <string name="note_ch_delivery">外送員相當感謝收到小費。</string>
+    <string name="note_ch_takeout">非一般做法。</string>
+    <string name="note_ch_foodtruck">非一般做法。</string>
+    <string name="note_ch_groceries">無需小費。</string>
+    <string name="note_ch_bar">湊整至最接近的整瑞士法郎。</string>
+
+    <string name="note_th_restaurant" formatted="false">高級餐廳給 20-50 泰銖或 10%；平價餐廳留下零錢即可。</string>
+    <string name="note_th_delivery">給外送員 20-40 泰銖現金。</string>
+    <string name="note_th_takeout">留下找零的小錢。</string>
+    <string name="note_th_foodtruck">小費罐投入零錢。</string>
+    <string name="note_th_groceries">無需給小費。</string>
+    <string name="note_th_bar">每輪給 20-50 泰銖或留下硬幣。</string>
+
+    <string name="note_tr_restaurant" formatted="false">小費 (5% - 10%) 請以現金留在桌上（非刷卡）。</string>
+    <string name="note_tr_delivery">給外送員 20 - 50 TL 現金。</string>
+    <string name="note_tr_takeout">櫃檯設有小費箱。</string>
+    <string name="note_tr_foodtruck">向上湊整即可。</string>
+    <string name="note_tr_groceries">協助提袋時給 10 - 20 TL。</string>
+    <string name="note_tr_bar" formatted="false">向上湊整或每輪給 10%。</string>
+
+    <string name="note_ua_bar" formatted="false">酒吧通常標準小費為 10%。</string>
+
+    <string name="note_us_restaurant" formatted="false">小費幾乎屬強制性質 (15% - 20%)；服務生薪資主要仰賴小費。</string>
+    <string name="note_us_delivery" formatted="false">外送員標準透過 App 或現金給 10% - 15%。</string>
+    <string name="note_us_takeout">結帳螢幕上的小費提示完全自選。</string>
+    <string name="note_us_foodtruck">小費罐或螢幕提示皆很常見。</string>
+    <string name="note_us_groceries">裝袋員或路邊取貨搬運可自選給 $2 - $5。</string>
+    <string name="note_us_bar" formatted="false">每杯飲品 $1 - $2 或帳單總額的 15% - 20%。</string>
+
+    <string name="note_ae_restaurant" formatted="false">服務費通常已包含；額外給服務生 10% - 15% 為傳統習慣。</string>
+    <string name="note_ae_delivery">現金或透過 App 給 5 - 10 AED。</string>
+    <string name="note_ae_takeout">非一般做法。</string>
+    <string name="note_ae_foodtruck">非一般做法。</string>
+    <string name="note_ae_groceries">給搬運助手 5 - 10 AED。</string>
+    <string name="note_ae_bar" formatted="false">奢華酒廊湊整或給 10%。</string>
+
+    <string name="note_gb_restaurant" formatted="false">先確認是否含 12.5% 酌情服務費；若未包含則加上 10% - 15%。</string>
+    <string name="note_gb_delivery">通常以現金或 App 給 £1 - £2。</string>
+    <string name="note_gb_takeout">小費罐隨意自願。</string>
+    <string name="note_gb_foodtruck">小費罐隨意自願。</string>
+    <string name="note_gb_groceries">無需小費。</string>
+    <string name="note_gb_bar">酒吧點酒極少需要，除非有桌邊服務。</string>
+
+    <!-- Text-to-Speech (TTS) accessibility strings for Senior Mode -->
+    <string name="tts_tap_to_read">輕觸以收聽計算總額語音朗讀</string>
+    <string name="tts_tap_to_speak_label">輕觸聆聽</string>
+    <string name="tts_speaking_now">正在朗讀總計金額</string>
+
+    <!-- Cultural Tipping Tip FAB and Modal strings -->
+    <string name="cultural_tip_fab_desc">%s 的小費文化提醒</string>
+    <string name="cultural_tip_dialog_title">小費禮儀</string>
+    <string name="cultural_tip_understood">我知道了</string>
+    <string name="cultural_tip_view_country_details">探索所有國家與地區</string>
+    <string name="unlock_global_explorer_countdown">再輕觸 %d 次即可解鎖全球探索器</string>
+    <string name="unlock_global_explorer_countdown_one">再輕觸 1 次即可解鎖全球探索器</string>
+    <string name="unlock_global_explorer_success">🎉 發現隱藏驚喜！全球國家選擇器已解鎖</string>
+
+    <!-- General Labels -->
+    <string name="bill_input_label">帳單</string>
+    <string name="split_bill_label">分攤</string>
+
+    <!-- Coach marks & Onboarding -->
+    <string name="senior_mode_subtitle">高對比無障礙模式</string>
+    <string name="senior_mode_explanation">放大按鍵、提高對比度，並透過語音朗讀清楚播報計算結果。</string>
+    <string name="quick_add_title">快速加額按鈕</string>
+    <string name="quick_add_subtitle">加速輸入帳單金額</string>
+    <string name="quick_add_description">輕觸 +$5、+$10 或 +$50 等常用金額按鈕，無需打字即可快速累加金額。</string>
+    <string name="coach_step_history_title">小費紀錄與偏好設定</string>
+    <string name="coach_step_history_subtitle">隨時檢視已儲存的小費紀錄</string>
+    <string name="coach_step_history_desc">輕鬆存取過往計算紀錄、自訂儲存提示，並在需要時隨時重新啟動本教學。</string>
+
+    <!-- DataStore Tip History & Save Prompt Strings -->
+    <string name="save_tip_title">要儲存這筆計算嗎？</string>
+    <string name="save_tip_message">將此小費計算儲存至歷史紀錄，方便日後檢視或載入。</string>
+    <string name="save_button_confirm">儲存小費</string>
+    <string name="save_button_dismiss">不要儲存</string>
+    <string name="tip_saved_snackbar">已將小費計算儲存至歷史紀錄</string>
+    <string name="history_button_label">歷史紀錄</string>
+    <string name="history_title">小費歷史紀錄</string>
+    <string name="history_empty_state">尚無任何已儲存的計算紀錄</string>
+    <string name="history_clear_all">全部清除</string>
+    <string name="history_load_action">載入</string>
+    <string name="history_delete_item">刪除</string>
+    <string name="save_prompt_setting_title">儲存提示</string>
+    <string name="save_prompt_toggle_label">儲存前詢問：</string>
+    <string name="save_prompt_always_mode">一律詢問</string>
+    <string name="save_prompt_never_mode">永不詢問</string>
+    <string name="tutorial_toggle_label">啟動時顯示教學：</string>
+    <string name="tutorial_toggle_always">一律顯示</string>
+    <string name="tutorial_toggle_never">永不顯示</string>
+    <string name="save_to_history_action">儲存至歷史紀錄</string>
+
+    <!-- Settings Sheet Strings -->
+    <string name="settings_title">設定</string>
+    <string name="settings_section_appearance">外觀</string>
+    <string name="settings_theme_title">主題</string>
+    <string name="settings_theme_system">跟隨系統</string>
+    <string name="settings_theme_light">淺色</string>
+    <string name="settings_theme_dark">深色</string>
+    <string name="settings_theme_system_desc">跟隨裝置系統外觀設定</string>
+    <string name="settings_theme_light_desc">一律使用淺色主題</string>
+    <string name="settings_theme_dark_desc">一律使用深色主題</string>
+    <string name="settings_dark_mode_title">深色主題</string>
+    <string name="settings_dark_mode_desc">在淺色與深色視覺主題之間切換</string>
+    <string name="settings_section_records">紀錄與歷史</string>
+    <string name="settings_history_title">小費計算歷史紀錄</string>
+    <string name="settings_history_desc">檢視、重新載入或清除過往計算紀錄</string>
+    <string name="settings_section_language">語言與地區</string>
+    <string name="settings_language_title">選擇語言</string>
+    <string name="settings_language_desc">離線在地化文字與當地貨幣標準</string>
+    <string name="settings_section_accessibility">無障礙與指南</string>
+    <string name="settings_senior_mode_title">長輩無障礙模式</string>
+    <string name="settings_senior_mode_desc">特大按鍵、高對比與語音朗讀播報</string>
+    <string name="settings_tutorial_title">功能指南與教學</string>
+    <string name="settings_tutorial_desc">了解如何使用長輩模式、快速加額與歷史紀錄</string>
+    <string name="settings_restart_tutorial">重新開始教學</string>
+    <string name="settings_save_prompt_title">提示儲存小費</string>
+    <string name="settings_save_prompt_desc">重設或分享時詢問是否儲存計算紀錄</string>
+    <string name="settings_footer_info">Locus • 100% 離線且注重隱私 • 裝置安全儲存</string>
+
+    <!-- Coach Mark Navigation & Additional UI Strings -->
+    <string name="coach_step_counter">第 %1$d 步，共 %2$d 步</string>
+    <string name="coach_skip">略過</string>
+    <string name="coach_back">上一步</string>
+    <string name="coach_next">下一步</string>
+    <string name="coach_got_it">知道了！</string>
+    <string name="countries_count_label">%d 個國家/地區</string>
+    <string name="active_location_label">目前位置</string>
+    <string name="search_action">搜尋</string>
+    <string name="clear_search_action">清除搜尋</string>
+    <string name="selected_indicator">已選擇</string>
+    <string name="history_entry_single">1 筆紀錄</string>
+    <string name="history_entries_count">%d 筆紀錄</string>
+    <string name="history_split_people_format">%1$s：%2$d 人</string>
+    <string name="per_person_amount_format">%s / 人</string>
+    <string name="each_pays_amount_format">每人 %s</string>
+    <string name="loaded_calculation_toast">已載入 %s 的計算紀錄</string>
+    <string name="quick_add_content_desc">將 %s 加到帳單中</string>
+    <string name="total_calculation_desc">總計計算</string>
+    <string name="active_language_mode_desc">目前語言模式</string>
+    <string name="selected_language_desc">已選語言</string>
+    <string name="senior_split_solo">1 人</string>
+    <string name="senior_split_people">%d 人</string>
+    <string name="country_matrix_rest_format">%1$s • %2$s：%3$s</string>
+
+    <!-- Localized Tip Badge Labels -->
+    <string name="tip_badge_round_up">湊整</string>
+    <string name="tip_badge_small_change">小額零錢</string>
+    <string name="tip_badge_change">零錢</string>
+    <string name="tip_badge_small_coins">小額硬幣</string>
+    <string name="tip_badge_small_bill">小面額紙鈔</string>
+    <string name="tip_badge_large_bill">大面額紙鈔</string>
+    <string name="tip_badge_base_change">基本零錢</string>
+    <string name="tip_badge_per_drink">每杯飲品</string>
+    <string name="tip_badge_drink">飲品</string>
+
+    <!-- Tablet Currency Converter Strings -->
+    <string name="tablet_currency_converter_label">以 %1$s 顯示</string>
+    <string name="tablet_currency_converter_rate">1 %1$s ≈ %2$s %3$s</string>
+    <string name="tablet_currency_converter_offline">離線參考匯率</string>
+    <string name="tablet_currency_swap_action">切換 %1$s ↔ %2$s</string>
+
+    <!-- Developer & Debug Tools -->
+    <string name="settings_section_debug">開發者與除錯工具</string>
+    <string name="settings_force_rtl_title">強制 RTL 版面配置</string>
+    <string name="settings_force_rtl_desc">將介面由右至左鏡像翻轉，以測試阿拉伯語與波斯語在地化</string>
+</resources>

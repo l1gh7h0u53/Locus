@@ -48,8 +48,28 @@ class LanguagePreferences(context: Context) {
         }
     }
 
+    /**
+     * Retrieves whether the debug Force-RTL layout override is currently enabled.
+     *
+     * @return `true` if Right-to-Left layout direction is forced across the UI, `false` otherwise.
+     */
+    fun isForceRtlEnabled(): Boolean {
+        return prefs.getBoolean(KEY_FORCE_RTL, false)
+    }
+
+    /**
+     * Persists the debug Force-RTL layout override preference.
+     *
+     * @param enabled `true` to force Right-to-Left layout direction for localization testing,
+     *   `false` to follow the active language's natural direction.
+     */
+    fun setForceRtlEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_FORCE_RTL, enabled).apply()
+    }
+
     companion object {
         private const val PREFS_NAME = "tippy_language_prefs"
         private const val KEY_LANGUAGE_OVERRIDE = "pref_language_override"
+        private const val KEY_FORCE_RTL = "pref_force_rtl"
     }
 }

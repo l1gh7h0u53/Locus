@@ -1,0 +1,469 @@
+<resources>
+    <string name="app_name">Locus</string>
+    <string name="service_restaurant">Restawran</string>
+    <string name="service_delivery">Paghahatid</string>
+    <string name="service_takeout">Takeout</string>
+    <string name="service_foodtruck">Food Truck</string>
+    <string name="service_groceries">Groseri</string>
+    <string name="service_bar">Bar</string>
+    <string name="bill_amount">Halaga ng Bill</string>
+    <string name="enter_bill_amount">ILAGAY ANG HALAGA NG BILL</string>
+    <string name="custom_percentage">Pasadyang Tip %</string>
+    <string name="tip_percent">Porsyento ng Tip</string>
+    <string name="senior_mode_title">Senior Mode</string>
+    <string name="senior_mode_desc">Malalaking pindutan at malinaw na teksto</string>
+    <string name="standard_tip">Karaniwan</string>
+    <string name="generous_tip">Mapagbigay</string>
+    <string name="extremely_generous_tip">Napakabukas-palad</string>
+    <string name="legend_tip">Alamat</string>
+    <string name="angel_tip">Tip ng Anghel</string>
+    <string name="split_bill">Hatiin ang Bill</string>
+    <string name="number_of_people">Bilang ng Tao</string>
+    <string name="calculated_tip">Halaga ng Tip</string>
+    <string name="calculated_total">Kabuuang Bill</string>
+    <string name="split_share">Bawat Isa</string>
+    <string name="total_bill_label">Kabuuang Bill</string>
+    <string name="tip_amount_label">Halaga ng Tip</string>
+    <string name="each_pays_label">Bawat Isa</string>
+    <string name="service_category">Kategorya ng Serbisyo</string>
+    <string name="select_service_category">PUMILI NG KATEGORYA NG SERBISYO</string>
+    <string name="haptic_state">Haptic Vibration</string>
+    <string name="clear_button">Burahin Lahat</string>
+    <string name="round_up">I-round Up</string>
+    <string name="round_down">I-round Down</string>
+    <string name="custom_slider">Pasadyang Porsyento ng Tip</string>
+    <string name="calculated_totals">KINUHA NA KABUUAN</string>
+    <string name="reset_calculator">I-RESET ANG KALKULADOR</string>
+    <string name="search_country_placeholder">Maghanap ayon sa pangalan o ISO (hal. PH, Japan)...</string>
+    <string name="select_language_title">Pumili ng Wika</string>
+    <string name="search_language_placeholder">Maghanap ng wika o ISO code...</string>
+    <string name="no_language_found">Walang nahanap na tugmang wika</string>
+    <string name="languages_count_label">%d na Wika</string>
+    <string name="close_button">Isara</string>
+    <string name="solo_person">1 Tao (Mag-isa)</string>
+    <string name="people_sharing">%d na Tao ang Naghahati</string>
+    <string name="tipping_tiers_header">MGA ANTAS NG TIP SA %s</string>
+    <string name="select_currency">PUMILI NG SALAPI</string>
+    <string name="all_currencies">Lahat (%d)</string>
+    <string name="more_currencies">+ Higit pa...</string>
+    <string name="global_currencies_title">Mga Pandaigdigang Salapi</string>
+    <string name="currencies_count">%d na salapi</string>
+    <string name="search_currency_placeholder">Maghanap ng salapi, code, o bansa...</string>
+    <string name="no_currency_found">Walang nahanap na tugmang salapi</string>
+    <string name="select_country_title">Pumili ng Bansa</string>
+    <string name="regional_matrices_count">192 Bansa at Gabay sa Rehiyon</string>
+    <string name="culture_advice">Payo sa Kultura</string>
+    <string name="iso_label">ISO: %1$s • Direksyon: %2$s</string>
+    <string name="selected_toast">Pinili ang %1$s (%2$s)</string>
+    <string name="toggle_senior_mode">I-toggle ang Senior High-Contrast Mode</string>
+    <string name="toggle_theme_mode">I-toggle ang Tema</string>
+    <string name="app_description_semantic">Locus, ang madaling gamiting pandaigdigang tip calculator</string>
+    <string name="passport_logo_desc">Logo ng Pasaporte ng App</string>
+    <string name="decrease_people">Bawasan ang bilang ng tao</string>
+    <string name="increase_people">Dagdagan ang bilang ng tao</string>
+    <string name="back_to_calculator">Bumalik sa kalkulador</string>
+    <string name="share_bill_summary">Ibahagi ang Buod</string>
+    <string name="share_bill_summary_title">Buod ng Bill</string>
+    <string name="tip_calculation_desc">Kabuuang bill: %1$s. Ang tip ay %2$s. Bawat tao ay magbabayad ng %3$s</string>
+
+    <string name="service_restaurants">Mga Restawran</string>
+    <string name="tier_standard">Karaniwan</string>
+    <string name="tier_generous">Mapagbigay</string>
+    <string name="tier_legend">Alamat</string>
+    <string name="tier_mvp">Tip ng Anghel</string>
+
+    <!-- Matrix & Country Tipping Notes -->
+    <string name="note_default_guideline">Karaniwang gabay sa pagbibigay ng tip ang nalalapat.</string>
+    <string name="note_matrix_a_restaurant">Lubos na inaasahan ang tip; mas mainam ang cash.</string>
+    <string name="note_matrix_a_delivery">Direktang iabot ang cash sa rider.</string>
+    <string name="note_matrix_a_takeout">Hindi inaasahan kapag kukunin sa counter.</string>
+    <string name="note_matrix_a_foodtruck">Opsyonal ang mga tip jar.</string>
+    <string name="note_matrix_a_groceries">Madalas umaasa sa tip ang mga tagapag-empake.</string>
+    <string name="note_matrix_a_bar">Magbigay ng tip bawat inumin o sa huling bill.</string>
+
+    <string name="note_matrix_b_restaurant">Karaniwang inaasahan para sa pagkain sa mesa.</string>
+    <string name="note_matrix_b_delivery">Pinapahalagahan ng mga rider ang maliit na tip.</string>
+    <string name="note_matrix_b_takeout">Opsyonal na tip jar.</string>
+    <string name="note_matrix_b_foodtruck">Karaniwan ang pag-round up ng bayad.</string>
+    <string name="note_matrix_b_groceries">Walang kaugalian ng tip sa loob ng tindahan.</string>
+    <string name="note_matrix_b_bar">Iwanan ang sukli sa bar counter.</string>
+
+    <string name="note_matrix_c_restaurant">Kasama na ang service charge; bonus na lang ang tip.</string>
+    <string name="note_matrix_c_delivery">Karaniwan kapag masama ang panahon.</string>
+    <string name="note_matrix_c_takeout">Walang inaasahan para sa pickup.</string>
+    <string name="note_matrix_c_foodtruck">Pag-round up lamang.</string>
+    <string name="note_matrix_c_groceries">Hindi karaniwan.</string>
+    <string name="note_matrix_c_bar">Iniiwan ang sukli sa bar counter.</string>
+
+    <string name="note_matrix_d_restaurant">Hindi karaniwan o nakakalito ang pagbibigay ng tip; pamantayan ang magandang serbisyo.</string>
+    <string name="note_matrix_d_delivery">Walang inaasahang tip.</string>
+    <string name="note_matrix_d_takeout">Walang inaasahang tip.</string>
+    <string name="note_matrix_d_foodtruck">Walang inaasahang tip.</string>
+    <string name="note_matrix_d_groceries">Walang inaasahang tip.</string>
+    <string name="note_matrix_d_bar">Walang inaasahang tip.</string>
+
+    <string name="note_matrix_e_restaurant">Nakasanayan ang baksheesh; mag-iwan ng cash sa mesa.</string>
+    <string name="note_matrix_e_delivery">Inaasahan ng mga courier ang cash sa kamay.</string>
+    <string name="note_matrix_e_takeout">May kahon ng tip sa kahera.</string>
+    <string name="note_matrix_e_foodtruck">Pinapahalagahan ang pag-round up.</string>
+    <string name="note_matrix_e_groceries">Nakadepende ang mga katulong sa mga tip na ito.</string>
+    <string name="note_matrix_e_bar">Pinapahalagahan sa mga lounge ng hotel.</string>
+
+    <!-- Custom Country Notes -->
+    <string name="note_al_restaurant" formatted="false">Lubos na pinapahalagahan ang tip at nagiging karaniwan sa mga lugar ng turista.</string>
+    <string name="note_al_delivery">Malugod na tinatanggap ang cash tip para sa mga driver.</string>
+    <string name="note_al_takeout">Hindi inaasahan para sa pickup.</string>
+    <string name="note_al_foodtruck">Opsyonal ang mga tip jar.</string>
+    <string name="note_al_groceries">Walang pamantayan sa pagbibigay ng tip.</string>
+    <string name="note_al_bar">Iwanan ang sukli o i-round up.</string>
+
+    <string name="note_ar_restaurant" formatted="false">Nakasanayan ang 10% cash propina; mas gusto ang cash dahil sa implasyon.</string>
+    <string name="note_ar_delivery" formatted="false">5% - 10% cash sa rider.</string>
+    <string name="note_ar_takeout">Hindi inaasahan.</string>
+    <string name="note_ar_foodtruck">Maliit na sukli sa tip jar.</string>
+    <string name="note_ar_groceries">Maliliit na perang papel para sa mga bagger.</string>
+    <string name="note_ar_bar" formatted="false">I-round up o magdagdag ng 10% sa bill.</string>
+
+    <string name="note_au_restaurant" formatted="false">Hindi kaugalian ang tip; mataas ang sahod. 10% para sa pambihirang serbisyo.</string>
+    <string name="note_au_delivery">Opsyonal na $2 - $5 para sa paghahatid kapag masama ang panahon.</string>
+    <string name="note_au_takeout">Walang inaasahang tip.</string>
+    <string name="note_au_foodtruck">Opsyonal na tip jar.</string>
+    <string name="note_au_groceries">Walang tip.</string>
+    <string name="note_au_bar">Hindi kailangan ng tip; ayos lang na iwan ang sukli.</string>
+
+    <string name="note_at_restaurant" formatted="false">Inaasahan ang tip; i-round up o magdagdag ng 5% - 10% sa bill.</string>
+    <string name="note_at_delivery">Mas mainam ang cash nang direkta sa driver (1-2 €).</string>
+    <string name="note_at_takeout">Hindi inaasahan sa counter pickup.</string>
+    <string name="note_at_foodtruck">I-round up ang barya.</string>
+    <string name="note_at_groceries">Walang tip.</string>
+    <string name="note_at_bar">I-round up sa pinakamalapit na Euro.</string>
+
+    <string name="note_be_restaurant" formatted="false">Kasama sa batas ang service charge; ang 5% - 10% ay para sa pambihirang serbisyo.</string>
+    <string name="note_be_delivery">Pinapahalagahan kapag masama ang panahon o mabilis ang hatid (1-2 €).</string>
+    <string name="note_be_takeout">Hindi inaasahan.</string>
+    <string name="note_be_foodtruck">Hindi inaasahan.</string>
+    <string name="note_be_groceries">Walang tip.</string>
+    <string name="note_be_bar">Malugod na tinatanggap ang kaunting dagdag na sukli.</string>
+
+    <string name="note_br_restaurant" formatted="false">Karaniwang kasama na ang 10% gorjeta sa bill; opsyonal ang dagdag.</string>
+    <string name="note_br_delivery">R$2 - R$5 cash o sa app.</string>
+    <string name="note_br_takeout">Walang tip.</string>
+    <string name="note_br_foodtruck">Itabi na ang sukli.</string>
+    <string name="note_br_groceries">R$2 - R$5 para sa mga tumutulong sa cart.</string>
+    <string name="note_br_bar" formatted="false">Pamantayan ang 10% service charge sa bill.</string>
+
+    <string name="note_ca_restaurant" formatted="false">15% - 20% ang pamantayan para sa serbisyo sa mesa.</string>
+    <string name="note_ca_delivery" formatted="false">10% - 15% sa app o cash.</string>
+    <string name="note_ca_takeout">Opsyonal na pagpipilian ng tip sa terminal.</string>
+    <string name="note_ca_foodtruck" formatted="false">10% prompt o tip jar.</string>
+    <string name="note_ca_groceries">Walang tip.</string>
+    <string name="note_ca_bar" formatted="false">$1 - $2 bawat inumin o 15% - 20% sa bill.</string>
+
+    <string name="note_cn_restaurant" formatted="false">Hindi kaugalian ang tip; 10% service charge sa mga marangyang hotel.</string>
+    <string name="note_cn_delivery">Walang inaasahang tip.</string>
+    <string name="note_cn_takeout">Walang tip.</string>
+    <string name="note_cn_foodtruck">Walang tip.</string>
+    <string name="note_cn_groceries">Walang tip.</string>
+    <string name="note_cn_bar">Walang tip.</string>
+
+    <string name="note_co_restaurant" formatted="false">Karaniwang nakalista sa bill ang 10% boluntaryong tip.</string>
+    <string name="note_co_delivery">2,000 - 5,000 COP cash sa rider.</string>
+    <string name="note_co_takeout">Hindi nakasanayan.</string>
+    <string name="note_co_foodtruck">Para lamang sa magandang serbisyo.</string>
+    <string name="note_co_groceries">Maliit na sukli para sa mga bagger.</string>
+    <string name="note_co_bar" formatted="false">Nagdadagdag ng 10% o pag-round up.</string>
+
+    <string name="note_dk_restaurant" formatted="false">Kasama ang serbisyo sa bill ayon sa batas; bihira ang tip.</string>
+    <string name="note_dk_delivery">Bihirang asahan.</string>
+    <string name="note_dk_takeout">Walang tip.</string>
+    <string name="note_dk_foodtruck">Walang tip.</string>
+    <string name="note_dk_groceries">Walang tip.</string>
+    <string name="note_dk_bar">Walang pamantayan sa tip.</string>
+
+    <string name="note_eg_restaurant" formatted="false">Nakasanayan ang baksheesh (10% - 15%); mag-iwan ng cash sa mesa.</string>
+    <string name="note_eg_delivery">10 - 20 EGP cash sa courier.</string>
+    <string name="note_eg_takeout">Pinapahalagahan ang barya.</string>
+    <string name="note_eg_foodtruck">I-round up ang barya.</string>
+    <string name="note_eg_groceries">5 - 10 EGP para sa mga bagger.</string>
+    <string name="note_eg_bar" formatted="false">10% - 15% sa mga lounge.</string>
+
+    <string name="note_fr_restaurant" formatted="false">Kasama ang serbisyo (15% ayon sa batas); i-round up o 1-2 € dagdag para sa mahusay na serbisyo.</string>
+    <string name="note_fr_delivery">1-2 € cash para sa courier.</string>
+    <string name="note_fr_takeout">Walang tip.</string>
+    <string name="note_fr_foodtruck">I-round up sa susunod na euro.</string>
+    <string name="note_fr_groceries">Walang tip.</string>
+    <string name="note_fr_bar">I-round up ang barya.</string>
+
+    <string name="note_de_restaurant" formatted="false">I-round up (5% - 10%) at sabihin nang direkta ang kabuuan sa server bago magbayad.</string>
+    <string name="note_de_delivery">1-2 € cash nang direkta sa driver.</string>
+    <string name="note_de_takeout">Opsyonal ang barya sa tip jar.</string>
+    <string name="note_de_foodtruck">Pamantayan ang pag-round up sa susunod na euro.</string>
+    <string name="note_de_groceries">Walang tip sa mga supermarket.</string>
+    <string name="note_de_bar">I-round up sa susunod na euro o magdagdag ng barya.</string>
+
+    <string name="note_in_restaurant" formatted="false">Tingnan kung may service charge (5% - 10%) sa bill; kung wala, 10% cash tip.</string>
+    <string name="note_in_delivery">Pinapahalagahan ang ₹20 - ₹50 na tip sa courier.</string>
+    <string name="note_in_takeout">Opsyonal ang maliit na tip sa jar.</string>
+    <string name="note_in_foodtruck">I-round up sa pinakamalapit na ₹10 o ₹50.</string>
+    <string name="note_in_groceries">₹20 - ₹50 para sa mga bagger o katulong.</string>
+    <string name="note_in_bar" formatted="false">10% tip sa bill ng inumin kung walang service charge.</string>
+
+    <string name="note_id_restaurant" formatted="false">I-round up o 5% - 10% sa mga lugar ng turista (Bali).</string>
+    <string name="note_id_delivery">5,000 - 10,000 IDR sa app o cash.</string>
+    <string name="note_id_takeout">Hindi inaasahan.</string>
+    <string name="note_id_foodtruck">I-round up sa mga warung.</string>
+    <string name="note_id_groceries">Maliliit na barya para sa mga parking attendant.</string>
+    <string name="note_id_bar">I-round up sa mga beach club.</string>
+
+    <string name="note_ie_restaurant" formatted="false">Tingnan muna ang service charge; 10% - 15% karaniwan sa pagkain sa mesa.</string>
+    <string name="note_ie_delivery">I-round up / €1-€2 para sa lokal na paghahatid ng pagkain.</string>
+    <string name="note_ie_takeout">Hindi kailangan.</string>
+    <string name="note_ie_foodtruck">Hindi kailangan.</string>
+    <string name="note_ie_groceries">Walang tip.</string>
+    <string name="note_ie_bar">Bihira sa mga pub maliban kung may table service.</string>
+
+    <string name="note_it_restaurant">Karaniwan ang coperto (bayad sa mesa); i-round up o 1-2 € bawat tao.</string>
+    <string name="note_it_delivery">1-2 € cash.</string>
+    <string name="note_it_takeout">Walang tip.</string>
+    <string name="note_it_foodtruck">I-round up.</string>
+    <string name="note_it_groceries">Walang tip.</string>
+    <string name="note_it_bar">Maliit na barya sa counter para sa nakatayong espresso.</string>
+
+    <string name="note_jp_restaurant">Nakakalito o nakaka-insulto ang pagbibigay ng tip; pamantayan ang napakahusay na serbisyo.</string>
+    <string name="note_jp_delivery">Walang tip; nakasanayan ang magalang na pagyuko.</string>
+    <string name="note_jp_takeout">Walang tip.</string>
+    <string name="note_jp_foodtruck">Mas mainam ang eksaktong bayad; walang tip.</string>
+    <string name="note_jp_groceries">Walang tip.</string>
+    <string name="note_jp_bar">Walang tip; maaaring may bayad sa upuan (Otoshi).</string>
+
+    <string name="note_mx_restaurant" formatted="false">Nakasanayan ang 10% - 15% propina; cash o card bago isara ang bill.</string>
+    <string name="note_mx_delivery">20-50 MXN cash sa naghatid.</string>
+    <string name="note_mx_takeout">Opsyonal na tip jar.</string>
+    <string name="note_mx_foodtruck">Barya sa tip box.</string>
+    <string name="note_mx_groceries">5-10 MXN para sa mga bagger ng groseri.</string>
+    <string name="note_mx_bar" formatted="false">10% - 15% bawat round o sa huling bill.</string>
+
+    <string name="note_nl_restaurant" formatted="false">Kasama ang serbisyo ngunit napakakaraniwan ang pag-round up (5% - 10%).</string>
+    <string name="note_nl_delivery">Pag-round up / 1-2 € pinapahalagahan ng mga courier.</string>
+    <string name="note_nl_takeout">Hindi karaniwan.</string>
+    <string name="note_nl_foodtruck">Opsyonal na barya.</string>
+    <string name="note_nl_groceries">Walang tip.</string>
+    <string name="note_nl_bar">Iwanan ang sukli.</string>
+
+    <string name="note_nz_restaurant" formatted="false">Walang inaasahang tip; mataas ang sahod.</string>
+    <string name="note_nz_delivery">Opsyonal sa mga app ($2 - $5).</string>
+    <string name="note_nz_takeout">Walang tip.</string>
+    <string name="note_nz_foodtruck">Walang tip.</string>
+    <string name="note_nz_groceries">Walang tip.</string>
+    <string name="note_nz_bar">Walang pamantayan sa tip.</string>
+
+    <string name="note_no_restaurant" formatted="false">Kasama sa batas ang service charge; opsyonal ang tip (5% - 10%).</string>
+    <string name="note_no_delivery">Opsyonal sa pamamagitan ng food apps.</string>
+    <string name="note_no_takeout">Walang inaasahang tip.</string>
+    <string name="note_no_foodtruck">Walang tip.</string>
+    <string name="note_no_groceries">Walang tip.</string>
+    <string name="note_no_bar">I-round up para sa magandang serbisyo.</string>
+
+    <string name="note_sg_restaurant" formatted="false">Kasama na sa bill ang 10% Service Charge at 9% GST.</string>
+    <string name="note_sg_delivery">Opsyonal na 2 - 5 SGD.</string>
+    <string name="note_sg_takeout">Walang tip.</string>
+    <string name="note_sg_foodtruck">Mahigpit na hindi tumatanggap ng tip ang mga hawker centre.</string>
+    <string name="note_sg_groceries">Walang tip.</string>
+    <string name="note_sg_bar">Kasama ang service charge sa bill.</string>
+
+    <string name="note_za_restaurant" formatted="false">10% ang karaniwang minimum para sa maayos na serbisyo.</string>
+    <string name="note_za_delivery">I-round up / R10 - R20 pinapahalagahan ng mga delivery rider.</string>
+    <string name="note_za_takeout">Hindi nakasanayan.</string>
+    <string name="note_za_foodtruck">Hindi nakasanayan.</string>
+    <string name="note_za_groceries">R5 - R10 para sa mga parking guard at bagger.</string>
+    <string name="note_za_bar" formatted="false">I-round up o 10% sa bill.</string>
+
+    <string name="note_kr_restaurant">Walang kultura ng pagbibigay ng tip; kasama na ang de-kalidad na serbisyo.</string>
+    <string name="note_kr_delivery">Walang tip.</string>
+    <string name="note_kr_takeout">Walang tip.</string>
+    <string name="note_kr_foodtruck">Walang tip.</string>
+    <string name="note_kr_groceries">Walang tip.</string>
+    <string name="note_kr_bar">Walang tip.</string>
+
+    <string name="note_es_restaurant" formatted="false">Boluntaryo ang propina; i-round up o mag-iwan ng 5% - 10% sa mga restawran.</string>
+    <string name="note_es_delivery">Pinapahalagahan ang 1 € cash.</string>
+    <string name="note_es_takeout">Walang tip.</string>
+    <string name="note_es_foodtruck">I-round up.</string>
+    <string name="note_es_groceries">Walang tip.</string>
+    <string name="note_es_bar">Iniiwan ang barya sa platito.</string>
+
+    <string name="note_se_restaurant" formatted="false">Kasama ang serbisyo; ganap na opsyonal ang pagbibigay ng tip.</string>
+    <string name="note_se_delivery">Hindi inaasahan.</string>
+    <string name="note_se_takeout">Walang tip.</string>
+    <string name="note_se_foodtruck">Walang tip.</string>
+    <string name="note_se_groceries">Walang tip.</string>
+    <string name="note_se_bar">Hindi inaasahan.</string>
+
+    <string name="note_ch_restaurant" formatted="false">Kasama sa batas ang serbisyo; normal ang pag-round up (5% - 10%).</string>
+    <string name="note_ch_delivery">Pinapahalagahan ng mga courier.</string>
+    <string name="note_ch_takeout">Hindi karaniwan.</string>
+    <string name="note_ch_foodtruck">Hindi karaniwan.</string>
+    <string name="note_ch_groceries">Walang tip.</string>
+    <string name="note_ch_bar">I-round up sa pinakamalapit na franc.</string>
+
+    <string name="note_th_restaurant" formatted="false">20-50 Baht o 10% sa mga mamahaling lugar; barya sa mga karaniwang kainan.</string>
+    <string name="note_th_delivery">20-40 Baht cash sa rider.</string>
+    <string name="note_th_takeout">Mag-iwan ng barya.</string>
+    <string name="note_th_foodtruck">Barya sa tip jar.</string>
+    <string name="note_th_groceries">Walang inaasahang tip.</string>
+    <string name="note_th_bar">20-50 Baht bawat round o iwanan ang barya.</string>
+
+    <string name="note_tr_restaurant" formatted="false">Bahşiş (5% - 10%) na cash sa mesa (hindi sa card).</string>
+    <string name="note_tr_delivery">20 - 50 TL cash sa rider.</string>
+    <string name="note_tr_takeout">Tip box sa counter.</string>
+    <string name="note_tr_foodtruck">Sapat na ang pag-round up.</string>
+    <string name="note_tr_groceries">10 - 20 TL kung nagdadala ng mga bag.</string>
+    <string name="note_tr_bar" formatted="false">I-round up o 10% bawat round.</string>
+
+    <string name="note_ua_bar" formatted="false">Pamantayan ang 10% tip sa mga bar at pub.</string>
+
+    <string name="note_us_restaurant" formatted="false">Halos sapilitan ang tip (15% - 20%); umaasa sa tip ang kita ng mga server.</string>
+    <string name="note_us_delivery" formatted="false">Karaniwang nagbibigay ng 10% - 15% sa app o cash sa rider.</string>
+    <string name="note_us_takeout">Nagtatanong ng tip ang digital screen ngunit ganap na opsyonal.</string>
+    <string name="note_us_foodtruck">Karaniwan ang tip jar o pagpipilian sa digital screen.</string>
+    <string name="note_us_groceries">Opsyonal para sa mga bagger o curbside pickup ($2 - $5).</string>
+    <string name="note_us_bar" formatted="false">$1 - $2 bawat inumin o 15% - 20% sa bill.</string>
+
+    <string name="note_ae_restaurant" formatted="false">Karaniwang kasama ang service charge; tradisyonal ang 10% - 15% dagdag para sa server.</string>
+    <string name="note_ae_delivery">5 - 10 AED cash o sa app.</string>
+    <string name="note_ae_takeout">Hindi karaniwan.</string>
+    <string name="note_ae_foodtruck">Hindi karaniwan.</string>
+    <string name="note_ae_groceries">5 - 10 AED para sa mga katulong sa pagkarga.</string>
+    <string name="note_ae_bar" formatted="false">I-round up o 10% sa mga marangyang lounge.</string>
+
+    <string name="note_gb_restaurant" formatted="false">Tingnan ang boluntaryong 12.5% service charge; magdagdag ng 10% - 15% kung wala.</string>
+    <string name="note_gb_delivery">Karaniwan ang £1 - £2 cash o app tip.</string>
+    <string name="note_gb_takeout">Opsyonal na lalagyan ng sukli.</string>
+    <string name="note_gb_foodtruck">Opsyonal na mga tip jar.</string>
+    <string name="note_gb_groceries">Walang tip.</string>
+    <string name="note_gb_bar">Bihirang asahan maliban kung may table service.</string>
+
+    <!-- Text-to-Speech (TTS) accessibility strings for Senior Mode -->
+    <string name="tts_tap_to_read">I-tap upang marinig ang binabasang kabuuang halaga</string>
+    <string name="tts_tap_to_speak_label">I-tap para Makinig</string>
+    <string name="tts_speaking_now">Binabasa nang malakas ang kabuuan</string>
+
+    <!-- Cultural Tipping Tip FAB and Modal strings -->
+    <string name="cultural_tip_fab_desc">Tip sa kultura ng pagbibigay ng tip para sa %s</string>
+    <string name="cultural_tip_dialog_title">Etiketa sa Pagbibigay ng Tip</string>
+    <string name="cultural_tip_understood">Nakuha ko</string>
+    <string name="cultural_tip_view_country_details">Tuklasin ang lahat ng bansa</string>
+    <string name="unlock_global_explorer_countdown">%d tap na lang upang mabuksan ang Global Explorer</string>
+    <string name="unlock_global_explorer_countdown_one">1 tap na lang upang mabuksan ang Global Explorer</string>
+    <string name="unlock_global_explorer_success">🎉 Natuklasan ang Sikreto! Nabuksan ang Pandaigdigang Tagapili ng Bansa</string>
+
+    <!-- General Labels -->
+    <string name="bill_input_label">Bill</string>
+    <string name="split_bill_label">Hati</string>
+
+    <!-- Coach marks & Onboarding -->
+    <string name="senior_mode_subtitle">Accessibility mode na may mataas na contrast</string>
+    <string name="senior_mode_explanation">Pinapalaki ang mga pindutan, pinapataas ang contrast, at binabasa nang malakas ang mga kalkulasyon.</string>
+    <string name="quick_add_title">Mga Pindutang Mabilisang Dagdag</string>
+    <string name="quick_add_subtitle">Pabilisin ang paglagay ng bill</string>
+    <string name="quick_add_description">I-tap ang mga chip tulad ng +$5, +$10, o +$50 upang mabilis na maidagdag ang karaniwang halaga nang hindi nagta-type.</string>
+    <string name="coach_step_history_title">Kasaysayan ng Tip at Mga Kagustuhan</string>
+    <string name="coach_step_history_subtitle">Suriin ang mga na-save na tip anumang oras</string>
+    <string name="coach_step_history_desc">Madaling buksan ang mga nakaraang kalkulasyon, i-customize ang mga prompt sa pag-save, at i-restart ang gabay na ito anumang oras.</string>
+
+    <!-- DataStore Tip History & Save Prompt Strings -->
+    <string name="save_tip_title">Gusto mo bang i-save ito?</string>
+    <string name="save_tip_message">I-save ang kalkulasyong ito sa iyong kasaysayan upang suriin o i-load sa ibang pagkakataon.</string>
+    <string name="save_button_confirm">I-save ang Tip</string>
+    <string name="save_button_dismiss">Huwag I-save</string>
+    <string name="tip_saved_snackbar">Na-save sa kasaysayan ang kalkulasyon ng tip</string>
+    <string name="history_button_label">Kasaysayan</string>
+    <string name="history_title">Kasaysayan ng Tip</string>
+    <string name="history_empty_state">Wala pang na-save na kalkulasyon</string>
+    <string name="history_clear_all">Burahin Lahat</string>
+    <string name="history_load_action">I-load</string>
+    <string name="history_delete_item">Tanggalin</string>
+    <string name="save_prompt_setting_title">Prompt sa Pag-save</string>
+    <string name="save_prompt_toggle_label">Magtanong kung isa-save:</string>
+    <string name="save_prompt_always_mode">Palagi</string>
+    <string name="save_prompt_never_mode">Hindi Kailanman</string>
+    <string name="tutorial_toggle_label">Gabay sa pagbukas:</string>
+    <string name="tutorial_toggle_always">Palagi</string>
+    <string name="tutorial_toggle_never">Hindi Kailanman</string>
+    <string name="save_to_history_action">I-save sa Kasaysayan</string>
+
+    <!-- Settings Sheet Strings -->
+    <string name="settings_title">Mga Setting</string>
+    <string name="settings_section_appearance">Hitsura</string>
+    <string name="settings_theme_title">Tema</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_light">Maliwanag</string>
+    <string name="settings_theme_dark">Madilim</string>
+    <string name="settings_theme_system_desc">Sumusunod sa mga setting ng sistema ng device</string>
+    <string name="settings_theme_light_desc">Palaging gamitin ang maliwanag na tema</string>
+    <string name="settings_theme_dark_desc">Palaging gamitin ang madilim na tema</string>
+    <string name="settings_dark_mode_title">Madilim na Tema</string>
+    <string name="settings_dark_mode_desc">Lumipat sa pagitan ng maliwanag at madilim na tema</string>
+    <string name="settings_section_records">Mga Rekord at Kasaysayan</string>
+    <string name="settings_history_title">Kasaysayan ng Kalkulasyon ng Tip</string>
+    <string name="settings_history_desc">Suriin, i-reload, o burahin ang mga nakaraang kalkulasyon</string>
+    <string name="settings_section_language">Wika at Rehiyon</string>
+    <string name="settings_language_title">Pumili ng Wika</string>
+    <string name="settings_language_desc">Offline na lokal na teksto at mga pamantayan ng salapi</string>
+    <string name="settings_section_accessibility">Accessibility at Mga Gabay</string>
+    <string name="settings_senior_mode_title">Senior Accessibility Mode</string>
+    <string name="settings_senior_mode_desc">Mas malalaking pindutan, mataas na contrast, at pagbabasa ng boses</string>
+    <string name="settings_tutorial_title">Gabay sa Tampok at Tutorial</string>
+    <string name="settings_tutorial_desc">Matutong gamitin ang Senior Mode, Mabilisang Dagdag, at Kasaysayan</string>
+    <string name="settings_restart_tutorial">I-restart ang Tutorial</string>
+    <string name="settings_save_prompt_title">Magtanong Kung Isa-save ang mga Tip</string>
+    <string name="settings_save_prompt_desc">Magtanong kung isa-save ang mga kalkulasyon kapag nagre-reset o nagbabahagi</string>
+    <string name="settings_footer_info">Locus • 100% Offline at Pribado • Ligtas na Imbakan ng Device</string>
+
+    <!-- Coach Mark Navigation & Additional UI Strings -->
+    <string name="coach_step_counter">Hakbang %1$d ng %2$d</string>
+    <string name="coach_skip">Laktawan</string>
+    <string name="coach_back">Bumalik</string>
+    <string name="coach_next">Susunod</string>
+    <string name="coach_got_it">Nakuha Ko!</string>
+    <string name="countries_count_label">%d Bansa</string>
+    <string name="active_location_label">AKTIBONG LOKASYON</string>
+    <string name="search_action">Maghanap</string>
+    <string name="clear_search_action">Burahin ang paghahanap</string>
+    <string name="selected_indicator">Napili</string>
+    <string name="history_entry_single">1 rekord</string>
+    <string name="history_entries_count">%d rekord</string>
+    <string name="history_split_people_format">%1$s: %2$d tao</string>
+    <string name="per_person_amount_format">%s / tao</string>
+    <string name="each_pays_amount_format">%s bawat isa</string>
+    <string name="loaded_calculation_toast">Na-load ang kalkulasyon para sa %s</string>
+    <string name="quick_add_content_desc">Idagdag ang %s sa bill</string>
+    <string name="total_calculation_desc">Kabuuang kalkulasyon</string>
+    <string name="active_language_mode_desc">Aktibong mode ng wika</string>
+    <string name="selected_language_desc">Napiling wika</string>
+    <string name="senior_split_solo">1 Tao</string>
+    <string name="senior_split_people">%d Tao</string>
+    <string name="country_matrix_rest_format">%1$s • %2$s: %3$s</string>
+
+    <!-- Localized Tip Badge Labels -->
+    <string name="tip_badge_round_up">I-round up</string>
+    <string name="tip_badge_small_change">Maliit na sukli</string>
+    <string name="tip_badge_change">Sukli</string>
+    <string name="tip_badge_small_coins">Maliliit na barya</string>
+    <string name="tip_badge_small_bill">Maliit na papel</string>
+    <string name="tip_badge_large_bill">Malaking papel</string>
+    <string name="tip_badge_base_change">Pangunahing sukli</string>
+    <string name="tip_badge_per_drink">bawat inumin</string>
+    <string name="tip_badge_drink">Inumin</string>
+
+    <!-- Tablet Currency Converter Strings -->
+    <string name="tablet_currency_converter_label">Ipakita sa %1$s</string>
+    <string name="tablet_currency_converter_rate">1 %1$s ≈ %2$s %3$s</string>
+    <string name="tablet_currency_converter_offline">Offline na sangguniang palitan</string>
+    <string name="tablet_currency_swap_action">Ipagpalit %1$s ↔ %2$s</string>
+
+    <!-- Developer & Debug Tools -->
+    <string name="settings_section_debug">Mga Tool ng Developer at Debug</string>
+    <string name="settings_force_rtl_title">Ipilit ang Layout na RTL</string>
+    <string name="settings_force_rtl_desc">I-mirror ang UI pakanan-pakaliwa upang subukan ang Arabo at Farsi</string>
+</resources>

@@ -37,8 +37,9 @@
     <string name="reset_calculator">REINICIAR CALCULADORA</string>
     <string name="search_country_placeholder">Buscar por país, código ISO (ex: BR, Brasil)...</string>
     <string name="select_language_title">Selecionar Idioma</string>
-    <string name="auto_language_option">Detecção Automática Offline</string>
-    <string name="auto_language_sub">Idioma do sistema e mapa offline</string>
+    <string name="search_language_placeholder">Buscar idioma ou código ISO...</string>
+    <string name="no_language_found">Nenhum idioma encontrado</string>
+    <string name="languages_count_label">%d idiomas</string>
     <string name="close_button">Fechar</string>
     <string name="solo_person">1 Pessoa (Individual)</string>
     <string name="people_sharing">%d Pessoas dividindo</string>
@@ -463,4 +464,9 @@
     <string name="tablet_currency_converter_rate">1 %1$s ≈ %2$s %3$s</string>
     <string name="tablet_currency_converter_offline">Taxa de referência offline</string>
     <string name="tablet_currency_swap_action">Trocar %1$s ↔ %2$s</string>
+
+    <!-- Developer & Debug Tools -->
+    <string name="settings_section_debug">Ferramentas de desenvolvedor e depuração</string>
+    <string name="settings_force_rtl_title">Forçar layout RTL</string>
+    <string name="settings_force_rtl_desc">Espelhar a interface da direita para a esquerda para testar árabe e persa</string>
 </resources>

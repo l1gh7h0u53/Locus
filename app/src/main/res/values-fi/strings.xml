@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Locus</string>
+    <string name="service_restaurant">Ravintola</string>
+    <string name="service_delivery">Kotiinkuljetus</string>
+    <string name="service_takeout">Nouto</string>
+    <string name="service_foodtruck">Ruokarekka</string>
+    <string name="service_groceries">Ruokaostokset</string>
+    <string name="service_bar">Baari</string>
+    <string name="bill_amount">Laskun summa</string>
+    <string name="enter_bill_amount">SYÖTÄ LASKUN SUMMA</string>
+    <string name="custom_percentage">Oma juomaraha-%</string>
+    <string name="tip_percent">Juomarahaprosentti</string>
+    <string name="senior_mode_title">Senioritila</string>
+    <string name="senior_mode_desc">Yksinkertaiset jättipainikkeet &amp; suuri teksti</string>
+    <string name="standard_tip">Vakio</string>
+    <string name="generous_tip">Antelias</string>
+    <string name="extremely_generous_tip">Erittäin antelias</string>
+    <string name="legend_tip">Legenda</string>
+    <string name="angel_tip">Enkelijuomaraha</string>
+    <string name="split_bill">Jaa lasku</string>
+    <string name="number_of_people">Henkilömäärä</string>
+    <string name="calculated_tip">Juomaraha</string>
+    <string name="calculated_total">Loppusumma</string>
+    <string name="split_share">Osuus per hlö</string>
+    <string name="total_bill_label">Loppusumma</string>
+    <string name="tip_amount_label">Juomaraha</string>
+    <string name="each_pays_label">Osuus per hlö</string>
+    <string name="service_category">Palveluluokka</string>
+    <string name="select_service_category">VALITSE PALVELULUOKKA</string>
+    <string name="haptic_state">Kosketusvärinä</string>
+    <string name="clear_button">Tyhjennä kaikki</string>
+    <string name="round_up">Pyöristä ylös</string>
+    <string name="round_down">Pyöristä alas</string>
+    <string name="custom_slider">Mukautettu juomarahaprosentti</string>
+    <string name="calculated_totals">LASKETUT SUMMAT</string>
+    <string name="reset_calculator">NOLLAA LASKIN</string>
+    <string name="search_country_placeholder">Hae nimellä, ISO-koodilla (esim. FI, Japan)...</string>
+    <string name="select_language_title">Valitse kieli</string>
+    <string name="search_language_placeholder">Hae kielen nimellä tai ISO-koodilla...</string>
+    <string name="no_language_found">Vastaavaa kieltä ei löytynyt</string>
+    <string name="languages_count_label">%d kieltä</string>
+    <string name="close_button">Sulje</string>
+    <string name="solo_person">1 henkilö (Yksin)</string>
+    <string name="people_sharing">%d henkilöä jakaa</string>
+    <string name="tipping_tiers_header">JUOMARAHATASOT: %s</string>
+    <string name="select_currency">VALITSE VALUUTTA</string>
+    <string name="all_currencies">Kaikki (%d)</string>
+    <string name="more_currencies">+ Lisää...</string>
+    <string name="global_currencies_title">Maailman valuutat</string>
+    <string name="currencies_count">%d valuuttaa</string>
+    <string name="search_currency_placeholder">Hae valuutalla, koodilla tai maalla...</string>
+    <string name="no_currency_found">Vastaavaa valuuttaa ei löytynyt</string>
+    <string name="select_country_title">Valitse maa</string>
+    <string name="regional_matrices_count">192 maata &amp; alueellista opasta</string>
+    <string name="culture_advice">Kulttuurivinkki</string>
+    <string name="iso_label">ISO: %1$s • Suunta: %2$s</string>
+    <string name="selected_toast">Valittu %1$s (%2$s)</string>
+    <string name="toggle_senior_mode">Vaihda korkean kontrastin senioritila</string>
+    <string name="toggle_theme_mode">Vaihda teematilaa</string>
+    <string name="app_description_semantic">Locus, saavutettava maailmanlaajuinen juomarahalaskin</string>
+    <string name="passport_logo_desc">Sovelluksen passilogo</string>
+    <string name="decrease_people">Vähennä henkilömäärää</string>
+    <string name="increase_people">Lisää henkilömäärää</string>
+    <string name="back_to_calculator">Takaisin laskimeen</string>
+    <string name="share_bill_summary">Jaa yhteenveto</string>
+    <string name="share_bill_summary_title">Laskun yhteenveto</string>
+    <string name="tip_calculation_desc">Loppusumma: %1$s. Juomaraha: %2$s. Jokainen maksaa %3$s</string>
+
+    <string name="service_restaurants">Ravintolat</string>
+    <string name="tier_standard">Vakio</string>
+    <string name="tier_generous">Antelias</string>
+    <string name="tier_legend">Legenda</string>
+    <string name="tier_mvp">Enkelijuomaraha</string>
+
+    <!-- Matrix & Country Tipping Notes -->
+    <string name="note_default_guideline">Yleinen juomarahaohjeistus on voimassa.</string>
+    <string name="note_matrix_a_restaurant">Juomaraha on vahvasti odotettua; käteistä suositellaan.</string>
+    <string name="note_matrix_a_delivery">Anna käteinen suoraan kuljettajalle.</string>
+    <string name="note_matrix_a_takeout">Ei odoteta tiskiltä noudettaessa.</string>
+    <string name="note_matrix_a_foodtruck">Valinnainen juomarahapurkki.</string>
+    <string name="note_matrix_a_groceries">Pakkausapulaiset työskentelevät usein pelkällä juomarahalla.</string>
+    <string name="note_matrix_a_bar">Juomaraha kierrokselta tai loppusummasta.</string>
+
+    <string name="note_matrix_b_restaurant">Tavanomainen odotus pöytiin tarjoilussa.</string>
+    <string name="note_matrix_b_delivery">Lähetit arvostavat pientä juomarahaa.</string>
+    <string name="note_matrix_b_takeout">Valinnainen juomarahapurkki.</string>
+    <string name="note_matrix_b_foodtruck">Summan pyöristäminen ylös on yleistä.</string>
+    <string name="note_matrix_b_groceries">Kaupoissa ei ole juomarahakulttuuria.</string>
+    <string name="note_matrix_b_bar">Jätä vaihtorahat tiskille.</string>
+
+    <string name="note_matrix_c_restaurant">Palvelumaksu sisältyy hintaan; juomaraha on bonus.</string>
+    <string name="note_matrix_c_delivery">Yleistä huonolla säällä.</string>
+    <string name="note_matrix_c_takeout">Noudettaessa ei odoteta juomarahaa.</string>
+    <string name="note_matrix_c_foodtruck">Pelkkä ylöspäin pyöristys.</string>
+    <string name="note_matrix_c_groceries">Erittäin harvinaista.</string>
+    <string name="note_matrix_c_bar">Vaihtorahat jätetään baaritiskille.</string>
+
+    <string name="note_matrix_d_restaurant">Juomaraha on harvinaista tai hämmentävää; hyvä palvelu on vakio.</string>
+    <string name="note_matrix_d_delivery">Juomarahaa ei odoteta.</string>
+    <string name="note_matrix_d_takeout">Juomarahaa ei odoteta.</string>
+    <string name="note_matrix_d_foodtruck">Juomarahaa ei odoteta.</string>
+    <string name="note_matrix_d_groceries">Juomarahaa ei odoteta.</string>
+    <string name="note_matrix_d_bar">Juomarahaa ei odoteta.</string>
+
+    <string name="note_matrix_e_restaurant">Baksheesh on perinteinen tapa; jätä käteinen pöydälle.</string>
+    <string name="note_matrix_e_delivery">Lähetit odottavat käteistä suoraan käteen.</string>
+    <string name="note_matrix_e_takeout">Juomarahalaatikko tiskillä.</string>
+    <string name="note_matrix_e_foodtruck">Ylöspäin pyöristystä arvostetaan.</string>
+    <string name="note_matrix_e_groceries">Apulaiset saavat elantonsa näistä juomarahoista.</string>
+    <string name="note_matrix_e_bar">Arvostetaan hotellien loungeissa.</string>
+
+    <!-- Custom Country Notes -->
+    <string name="note_al_restaurant" formatted="false">Juomarahaa arvostetaan suuresti ja se yleistyy turistialueilla.</string>
+    <string name="note_al_delivery">Käteisjuomaraha kuljettajille on erittäin tervetullutta.</string>
+    <string name="note_al_takeout">Ei odoteta noudettaessa.</string>
+    <string name="note_al_foodtruck">Juomarahapurkit ovat valinnaisia.</string>
+    <string name="note_al_groceries">Ei juomarahakäytäntöä.</string>
+    <string name="note_al_bar">Jätä vaihtorahat tai pyöristä ylös.</string>
+
+    <string name="note_ar_restaurant" formatted="false">10% käteisjuomaraha on tavanomaista; käteistä suositaan inflaation vuoksi.</string>
+    <string name="note_ar_delivery" formatted="false">5% - 10% käteisenä lähetille.</string>
+    <string name="note_ar_takeout">Ei odoteta.</string>
+    <string name="note_ar_foodtruck">Pieniä kolikoita juomarahapurkkiin.</string>
+    <string name="note_ar_groceries">Pieniä seteleitä pakkaajille.</string>
+    <string name="note_ar_bar" formatted="false">Pyöristä ylös tai 10% laskuun.</string>
+
+    <string name="note_au_restaurant" formatted="false">Juomaraha ei ole tapa korkean palkkatason vuoksi; 10% poikkeuksellisesta palvelusta.</string>
+    <string name="note_au_delivery">Valinnainen $2 - $5 toimituksesta huonolla säällä.</string>
+    <string name="note_au_takeout">Ei juomarahaa odoteta.</string>
+    <string name="note_au_foodtruck">Valinnainen juomarahapurkki.</string>
+    <string name="note_au_groceries">Ei juomarahaa.</string>
+    <string name="note_au_bar">Ei juomarahaa tarvita; vaihtorahat voi jättää.</string>
+
+    <string name="note_at_restaurant" formatted="false">Juomarahaa odotetaan; pyöristä ylös tai lisää 5% - 10% laskuun.</string>
+    <string name="note_at_delivery">Suoraan kuljettajalle annettu käteinen on suositeltavaa (1-2 €).</string>
+    <string name="note_at_takeout">Ei odoteta tiskiltä noudettaessa.</string>
+    <string name="note_at_foodtruck">Pyöristä pienet vaihtorahat ylös.</string>
+    <string name="note_at_groceries">Ei juomarahaa.</string>
+    <string name="note_at_bar">Pyöristä lähimpään euroon.</string>
+
+    <string name="note_be_restaurant" formatted="false">Palvelumaksu sisältyy lain mukaan; 5% - 10% poikkeuksellisesta palvelusta.</string>
+    <string name="note_be_delivery">Arvostetaan huonolla säällä tai nopeasta toimituksesta (1-2 €).</string>
+    <string name="note_be_takeout">Ei odoteta.</string>
+    <string name="note_be_foodtruck">Ei odoteta.</string>
+    <string name="note_be_groceries">Ei juomarahaa.</string>
+    <string name="note_be_bar">Pienet ylimääräiset vaihtorahat tervetulleita.</string>
+
+    <string name="note_br_restaurant" formatted="false">10% palvelumaksu sisältyy yleensä laskuun; lisä on vapaaehtoista.</string>
+    <string name="note_br_delivery">R$2 - R$5 käteisenä tai sovelluksen kautta.</string>
+    <string name="note_br_takeout">Ei juomarahaa.</string>
+    <string name="note_br_foodtruck">Pidä vaihtorahat.</string>
+    <string name="note_br_groceries">R$2 - R$5 ostoskärryapulaisille.</string>
+    <string name="note_br_bar" formatted="false">10% palvelumaksu laskussa on vakio.</string>
+
+    <string name="note_ca_restaurant" formatted="false">15% - 20% on vakio pöytiin tarjoilussa.</string>
+    <string name="note_ca_delivery" formatted="false">10% - 15% sovelluksen kautta tai käteisenä.</string>
+    <string name="note_ca_takeout">Valinnainen juomarahakehote maksupäätteessä.</string>
+    <string name="note_ca_foodtruck" formatted="false">10% valinta tai juomarahapurkki.</string>
+    <string name="note_ca_groceries">Ei juomarahaa.</string>
+    <string name="note_ca_bar" formatted="false">$1 - $2 juomaa kohden tai 15% - 20% laskuun.</string>
+
+    <string name="note_cn_restaurant" formatted="false">Juomaraha ei ole tapa; 10% palvelumaksu luksushotelleissa.</string>
+    <string name="note_cn_delivery">Ei juomarahaa odoteta.</string>
+    <string name="note_cn_takeout">Ei juomarahaa.</string>
+    <string name="note_cn_foodtruck">Ei juomarahaa.</string>
+    <string name="note_cn_groceries">Ei juomarahaa.</string>
+    <string name="note_cn_bar">Ei juomarahaa.</string>
+
+    <string name="note_co_restaurant" formatted="false">10% vapaaehtoinen palveluraha (Propina Voluntaria) on yleensä laskussa.</string>
+    <string name="note_co_delivery">2 000 - 5 000 COP käteisenä lähetille.</string>
+    <string name="note_co_takeout">Ei tavanomaista.</string>
+    <string name="note_co_foodtruck">Vain hyvästä palvelusta.</string>
+    <string name="note_co_groceries">Pientä vaihtorahaa pakkaajille.</string>
+    <string name="note_co_bar" formatted="false">10% lisätty tai pyöristä ylös.</string>
+
+    <string name="note_dk_restaurant" formatted="false">Palvelumaksu sisältyy laskuun lain mukaan; juomaraha on harvinaista.</string>
+    <string name="note_dk_delivery">Harvoin odotettua.</string>
+    <string name="note_dk_takeout">Ei juomarahaa.</string>
+    <string name="note_dk_foodtruck">Ei juomarahaa.</string>
+    <string name="note_dk_groceries">Ei juomarahaa.</string>
+    <string name="note_dk_bar">Ei juomarahastandardia.</string>
+
+    <string name="note_eg_restaurant" formatted="false">Baksheesh (10% - 15%) on tavanomaista; jätä käteinen pöydälle.</string>
+    <string name="note_eg_delivery">10 - 20 EGP käteisenä lähetille.</string>
+    <string name="note_eg_takeout">Pieniä vaihtorahoja arvostetaan.</string>
+    <string name="note_eg_foodtruck">Pyöristä pienet vaihtorahat.</string>
+    <string name="note_eg_groceries">5 - 10 EGP pakkaajille.</string>
+    <string name="note_eg_bar" formatted="false">10% - 15% loungeissa.</string>
+
+    <string name="note_fr_restaurant" formatted="false">Palvelu sisältyy (15% lain mukaan); pyöristä tai 1-2 € ekstraa hyvästä palvelusta.</string>
+    <string name="note_fr_delivery">1-2 € käteisenä lähetille.</string>
+    <string name="note_fr_takeout">Ei juomarahaa.</string>
+    <string name="note_fr_foodtruck">Pyöristä seuraavaan euroon.</string>
+    <string name="note_fr_groceries">Ei juomarahaa.</string>
+    <string name="note_fr_bar">Pyöristä pienet vaihtorahat.</string>
+
+    <string name="note_de_restaurant" formatted="false">Pyöristä ylös (5% - 10%) ja sano loppusumma suoraan tarjoilijalle ennen maksua.</string>
+    <string name="note_de_delivery">1-2 € käteisenä suoraan kuljettajalle.</string>
+    <string name="note_de_takeout">Pieni vaihtoraha juomarahapurkkiin on valinnaista.</string>
+    <string name="note_de_foodtruck">Seuraavaan euroon pyöristäminen on vakio.</string>
+    <string name="note_de_groceries">Ei juomarahaa supermarketeissa.</string>
+    <string name="note_de_bar">Pyöristä seuraavaan euroon tai jätä pientä vaihtorahaa.</string>
+
+    <string name="note_in_restaurant" formatted="false">Tarkista palvelumaksu laskusta (5% - 10%); muuten 10% käteisenä.</string>
+    <string name="note_in_delivery">₹20 - ₹50 juomarahaa lähetille arvostetaan.</string>
+    <string name="note_in_takeout">Pieni juomaraha purkkiin on valinnaista.</string>
+    <string name="note_in_foodtruck">Pyöristä lähimpään ₹10 tai ₹50 summaan.</string>
+    <string name="note_in_groceries">₹20 - ₹50 pakkaajille tai apulaisille.</string>
+    <string name="note_in_bar" formatted="false">10% juomaraha juomalaskuun, jos palvelumaksua ei ole.</string>
+
+    <string name="note_id_restaurant" formatted="false">Pyöristä ylös tai 5% - 10% turistialueilla (Bali).</string>
+    <string name="note_id_delivery">5 000 - 10 000 IDR sovelluksella tai käteisenä.</string>
+    <string name="note_id_takeout">Ei odoteta.</string>
+    <string name="note_id_foodtruck">Pyöristä ylös warung-paikoissa.</string>
+    <string name="note_id_groceries">Pieniä kolikoita pysäköintiavustajille.</string>
+    <string name="note_id_bar">Pyöristä ylös rantaklubeilla.</string>
+
+    <string name="note_ie_restaurant" formatted="false">Tarkista ensin palvelumaksu; 10% - 15% on vakio pöytiin tarjoilussa.</string>
+    <string name="note_ie_delivery">Pyöristä / €1-€2 paikallisille ruokatoimituksille.</string>
+    <string name="note_ie_takeout">Ei vaadita.</string>
+    <string name="note_ie_foodtruck">Ei vaadita.</string>
+    <string name="note_ie_groceries">Ei juomarahaa.</string>
+    <string name="note_ie_bar">Harvinaista pubijuomista ilman pöytiintarjoilua.</string>
+
+    <string name="note_it_restaurant">Coperto (kattausmaksu) on yleinen; pyöristä tai 1-2 € per henkilö hyvästä palvelusta.</string>
+    <string name="note_it_delivery">1-2 € käteisenä.</string>
+    <string name="note_it_takeout">Ei juomarahaa.</string>
+    <string name="note_it_foodtruck">Pyöristä ylös.</string>
+    <string name="note_it_groceries">Ei juomarahaa.</string>
+    <string name="note_it_bar">Pieni kolikko tiskille seisten nautitusta espressosta.</string>
+
+    <string name="note_jp_restaurant">Juomarahaa pidetään hämmentävänä tai loukkaavana; huippupalvelu on vakio.</string>
+    <string name="note_jp_delivery">Ei juomarahaa; kohtelias kumarrus on tapana.</string>
+    <string name="note_jp_takeout">Ei juomarahaa.</string>
+    <string name="note_jp_foodtruck">Tasaraha toivottavaa; ei juomarahaa.</string>
+    <string name="note_jp_groceries">Ei juomarahaa.</string>
+    <string name="note_jp_bar">Ei juomarahaa; istumamaksu (Otoshi) voi sisältyä.</string>
+
+    <string name="note_mx_restaurant" formatted="false">10% - 15% propina on tapa; käteisellä tai kortilla ennen laskun sulkemista.</string>
+    <string name="note_mx_delivery">20-50 MXN käteisenä lähetille.</string>
+    <string name="note_mx_takeout">Valinnainen juomarahapurkki.</string>
+    <string name="note_mx_foodtruck">Pieniä vaihtorahoja juomarahalaatikkoon.</string>
+    <string name="note_mx_groceries">5-10 MXN pakkaajille.</string>
+    <string name="note_mx_bar" formatted="false">10% - 15% kierrokselta tai loppusummasta.</string>
+
+    <string name="note_nl_restaurant" formatted="false">Palvelu sisältyy, mutta ylöspäin pyöristäminen (5% - 10%) on hyvin yleistä.</string>
+    <string name="note_nl_delivery">Pyöristä / 1-2 € ruokalähetit arvostavat tätä.</string>
+    <string name="note_nl_takeout">Ei vakiokäytäntö.</string>
+    <string name="note_nl_foodtruck">Valinnainen vaihtoraha.</string>
+    <string name="note_nl_groceries">Ei juomarahaa.</string>
+    <string name="note_nl_bar">Jätä vaihtorahat.</string>
+
+    <string name="note_nz_restaurant" formatted="false">Ei juomarahaodotusta; elämiseen riittävä palkkataso on korkea.</string>
+    <string name="note_nz_delivery">Valinnainen sovelluksissa ($2 - $5).</string>
+    <string name="note_nz_takeout">Ei juomarahaa.</string>
+    <string name="note_nz_foodtruck">Ei juomarahaa.</string>
+    <string name="note_nz_groceries">Ei juomarahaa.</string>
+    <string name="note_nz_bar">Ei juomarahakäytäntöä.</string>
+
+    <string name="note_no_restaurant" formatted="false">Palvelumaksu sisältyy lain mukaan; juomaraha (5% - 10%) on vapaaehtoista.</string>
+    <string name="note_no_delivery">Valinnainen ruokasovelluksissa.</string>
+    <string name="note_no_takeout">Ei juomarahaa odoteta.</string>
+    <string name="note_no_foodtruck">Ei juomarahaa.</string>
+    <string name="note_no_groceries">Ei juomarahaa.</string>
+    <string name="note_no_bar">Ylöspäin pyöristys hyvästä palvelusta.</string>
+
+    <string name="note_sg_restaurant" formatted="false">10% palvelumaksu ja 9% GST sisältyvät laskuun.</string>
+    <string name="note_sg_delivery">Valinnainen 2 - 5 SGD.</string>
+    <string name="note_sg_takeout">Ei juomarahaa.</string>
+    <string name="note_sg_foodtruck">Hawker-keskukset eivät ehdottomasti hyväksy juomarahaa.</string>
+    <string name="note_sg_groceries">Ei juomarahaa.</string>
+    <string name="note_sg_bar">Palvelumaksu sisältyy laskuun.</string>
+
+    <string name="note_za_restaurant" formatted="false">10% on vakiominimi hyvästä palvelusta.</string>
+    <string name="note_za_delivery">Pyöristä / R10 - R20 lähetit arvostavat tätä.</string>
+    <string name="note_za_takeout">Ei tavanomaista.</string>
+    <string name="note_za_foodtruck">Ei tavanomaista.</string>
+    <string name="note_za_groceries">R5 - R10 pysäköintivahdeille ja pakkaajille.</string>
+    <string name="note_za_bar" formatted="false">Pyöristä ylös tai 10% laskuun.</string>
+
+    <string name="note_kr_restaurant">Ei juomarahakulttuuria; korkealaatuinen palvelu sisältyy.</string>
+    <string name="note_kr_delivery">Ei juomarahaa.</string>
+    <string name="note_kr_takeout">Ei juomarahaa.</string>
+    <string name="note_kr_foodtruck">Ei juomarahaa.</string>
+    <string name="note_kr_groceries">Ei juomarahaa.</string>
+    <string name="note_kr_bar">Ei juomarahaa.</string>
+
+    <string name="note_es_restaurant" formatted="false">Propina on vapaaehtoista; pyöristä tai jätä 5% - 10% pöytäravintoloissa.</string>
+    <string name="note_es_delivery">1 € käteisenä arvostetaan.</string>
+    <string name="note_es_takeout">Ei juomarahaa.</string>
+    <string name="note_es_foodtruck">Pyöristä ylös.</string>
+    <string name="note_es_groceries">Ei juomarahaa.</string>
+    <string name="note_es_bar">Jätä pientä vaihtorahaa lautaselle.</string>
+
+    <string name="note_se_restaurant" formatted="false">Palvelu sisältyy; juomaraha on täysin vapaaehtoista.</string>
+    <string name="note_se_delivery">Ei odoteta.</string>
+    <string name="note_se_takeout">Ei juomarahaa.</string>
+    <string name="note_se_foodtruck">Ei juomarahaa.</string>
+    <string name="note_se_groceries">Ei juomarahaa.</string>
+    <string name="note_se_bar">Ei odoteta.</string>
+
+    <string name="note_ch_restaurant" formatted="false">Palvelu sisältyy lain mukaan; pyöristäminen (5% - 10%) on normaalia.</string>
+    <string name="note_ch_delivery">Lähetit arvostavat.</string>
+    <string name="note_ch_takeout">Ei vakiokäytäntö.</string>
+    <string name="note_ch_foodtruck">Ei vakiokäytäntö.</string>
+    <string name="note_ch_groceries">Ei juomarahaa.</string>
+    <string name="note_ch_bar">Pyöristä lähimpään frangiin.</string>
+
+    <string name="note_th_restaurant" formatted="false">20-50 Bahtia tai 10% hienoissa paikoissa; vaihtorahat rennoissa paikoissa.</string>
+    <string name="note_th_delivery">20-40 Bahtia käteisenä lähetille.</string>
+    <string name="note_th_takeout">Jätä pienet vaihtorahat.</string>
+    <string name="note_th_foodtruck">Pieniä vaihtorahoja juomarahapurkkiin.</string>
+    <string name="note_th_groceries">Juomarahaa ei odoteta.</string>
+    <string name="note_th_bar">20-50 Bahtia kierrokselta tai jätä kolikot.</string>
+
+    <string name="note_tr_restaurant" formatted="false">Bahşiş (5% - 10%) käteisenä pöydälle (ei kortilla).</string>
+    <string name="note_tr_delivery">20 - 50 TL käteisenä lähetille.</string>
+    <string name="note_tr_takeout">Juomarahalaatikko tiskillä.</string>
+    <string name="note_tr_foodtruck">Ylöspäin pyöristys riittää.</string>
+    <string name="note_tr_groceries">10 - 20 TL kasseja kannettaessa.</string>
+    <string name="note_tr_bar" formatted="false">Pyöristä ylös tai 10% kierrokselta.</string>
+
+    <string name="note_ua_bar" formatted="false">10% juomaraha on vakio baareissa ja pubeissa.</string>
+
+    <string name="note_us_restaurant" formatted="false">Juomaraha on lähes pakollinen (15% - 20%); tarjoilijoiden tulot riippuvat siitä.</string>
+    <string name="note_us_delivery" formatted="false">Vakio antaa läheteille sovelluksessa tai käteisenä (10% - 15%).</string>
+    <string name="note_us_takeout">Digitaalinäyttöjen juomarahakehote on täysin valinnainen.</string>
+    <string name="note_us_foodtruck">Juomarahapurkit tai näytön kehotteet ovat yleisiä.</string>
+    <string name="note_us_groceries">Valinnainen pakkaajille tai autoon lastauksesta ($2 - $5).</string>
+    <string name="note_us_bar" formatted="false">$1 - $2 juomalta tai 15% - 20% laskusta.</string>
+
+    <string name="note_ae_restaurant" formatted="false">Palvelumaksu sisältyy yleensä; 10% - 15% lisä on perinne tarjoilijoille.</string>
+    <string name="note_ae_delivery">5 - 10 AED käteisenä tai sovelluksen kautta.</string>
+    <string name="note_ae_takeout">Ei vakiokäytäntö.</string>
+    <string name="note_ae_foodtruck">Ei vakiokäytäntö.</string>
+    <string name="note_ae_groceries">5 - 10 AED lastausapulaisille.</string>
+    <string name="note_ae_bar" formatted="false">Pyöristä ylös tai 10% luksusloungeissa.</string>
+
+    <string name="note_gb_restaurant" formatted="false">Tarkista valinnainen 12,5% palvelumaksu; lisää 10% - 15%, jos se puuttuu.</string>
+    <string name="note_gb_delivery">£1 - £2 käteisenä tai sovelluksessa on yleistä.</string>
+    <string name="note_gb_takeout">Valinnainen vaihtorahapurkki.</string>
+    <string name="note_gb_foodtruck">Valinnaiset juomarahapurkit.</string>
+    <string name="note_gb_groceries">Ei juomarahaa.</string>
+    <string name="note_gb_bar">Harvoin odotettua ilman pöytiin tarjoilua.</string>
+
+    <!-- Text-to-Speech (TTS) accessibility strings for Senior Mode -->
+    <string name="tts_tap_to_read">Napauta kuullaksesi lasketut summat ääneen</string>
+    <string name="tts_tap_to_speak_label">Kuuntele napauttamalla</string>
+    <string name="tts_speaking_now">Luetaan summia ääneen</string>
+
+    <!-- Cultural Tipping Tip FAB and Modal strings -->
+    <string name="cultural_tip_fab_desc">Juomarahakulttuurivinkki maalle %s</string>
+    <string name="cultural_tip_dialog_title">Juomarahaetiketti</string>
+    <string name="cultural_tip_understood">Selvä</string>
+    <string name="cultural_tip_view_country_details">Tutki kaikkia maita</string>
+    <string name="unlock_global_explorer_countdown">%d napautusta Global Explorerin avaamiseen</string>
+    <string name="unlock_global_explorer_countdown_one">1 napautus Global Explorerin avaamiseen</string>
+    <string name="unlock_global_explorer_success">🎉 Salaisuus löydetty! Maailmanlaajuinen maavalitsin avattu</string>
+
+    <!-- General Labels -->
+    <string name="bill_input_label">Lasku</string>
+    <string name="split_bill_label">Jaa</string>
+
+    <!-- Coach marks & Onboarding -->
+    <string name="senior_mode_subtitle">Korkean kontrastin saavutettavuustila</string>
+    <string name="senior_mode_explanation">Suurentaa painikkeet, lisää kontrastia ja lukee laskelmat ääneen puhesynteesillä.</string>
+    <string name="quick_add_title">Pikalisäyspainikkeet</string>
+    <string name="quick_add_subtitle">Nopeuta laskun summan syöttöä</string>
+    <string name="quick_add_description">Napauta valuuttamerkkejä kuten +$5, +$10 tai +$50 lisätäksesi yleisiä summia nopeasti kirjoittamatta.</string>
+    <string name="coach_step_history_title">Juomarahahistoria &amp; Asetukset</string>
+    <string name="coach_step_history_subtitle">Tarkastele tallennettuja juomarahoja milloin tahansa</string>
+    <string name="coach_step_history_desc">Avaa aiemmat laskelmat helposti, mukauta tallennuskehotteita ja käynnistä tämä opas uudelleen milloin tahansa.</string>
+
+    <!-- DataStore Tip History & Save Prompt Strings -->
+    <string name="save_tip_title">Haluatko tallentaa tämän?</string>
+    <string name="save_tip_message">Tallenna tämä juomarahalaskelma historiaan myöhempää tarkastelua tai latausta varten.</string>
+    <string name="save_button_confirm">Tallenna</string>
+    <string name="save_button_dismiss">Älä tallenna</string>
+    <string name="tip_saved_snackbar">Juomarahalaskelma tallennettu historiaan</string>
+    <string name="history_button_label">Historia</string>
+    <string name="history_title">Juomarahahistoria</string>
+    <string name="history_empty_state">Ei vielä tallennettuja laskelmia</string>
+    <string name="history_clear_all">Tyhjennä kaikki</string>
+    <string name="history_load_action">Lataa</string>
+    <string name="history_delete_item">Poista</string>
+    <string name="save_prompt_setting_title">Tallennuskehote</string>
+    <string name="save_prompt_toggle_label">Kysy tallennusta:</string>
+    <string name="save_prompt_always_mode">Aina</string>
+    <string name="save_prompt_never_mode">Ei koskaan</string>
+    <string name="tutorial_toggle_label">Opastus käynnistettäessä:</string>
+    <string name="tutorial_toggle_always">Aina</string>
+    <string name="tutorial_toggle_never">Ei koskaan</string>
+    <string name="save_to_history_action">Tallenna historiaan</string>
+
+    <!-- Settings Sheet Strings -->
+    <string name="settings_title">Asetukset</string>
+    <string name="settings_section_appearance">Ulkoasu</string>
+    <string name="settings_theme_title">Teema</string>
+    <string name="settings_theme_system">Järjestelmä</string>
+    <string name="settings_theme_light">Vaalea</string>
+    <string name="settings_theme_dark">Tumma</string>
+    <string name="settings_theme_system_desc">Noudattaa laitteen järjestelmäasetuksia</string>
+    <string name="settings_theme_light_desc">Käytä aina vaaleaa teemaa</string>
+    <string name="settings_theme_dark_desc">Käytä aina tummaa teemaa</string>
+    <string name="settings_dark_mode_title">Tumma teema</string>
+    <string name="settings_dark_mode_desc">Vaihda vaalean ja tumman visuaalisen teeman välillä</string>
+    <string name="settings_section_records">Merkinnät &amp; Historia</string>
+    <string name="settings_history_title">Juomarahalaskelmien historia</string>
+    <string name="settings_history_desc">Tarkastele, lataa uudelleen tai tyhjennä aiemmat laskelmat</string>
+    <string name="settings_section_language">Kieli &amp; Alue</string>
+    <string name="settings_language_title">Valitse kieli</string>
+    <string name="settings_language_desc">Paikalliset tekstit ja valuuttastandardit ilman verkkoa</string>
+    <string name="settings_section_accessibility">Saavutettavuus &amp; Oppaat</string>
+    <string name="settings_senior_mode_title">Seniorien saavutettavuustila</string>
+    <string name="settings_senior_mode_desc">Suuret painikkeet, korkea kontrasti ja puhetoisto</string>
+    <string name="settings_tutorial_title">Ominaisuusopas &amp; Ohje</string>
+    <string name="settings_tutorial_desc">Opi käyttämään Senioritilaa, Pikalisäystä ja Historiaa</string>
+    <string name="settings_restart_tutorial">Käynnistä opas uudelleen</string>
+    <string name="settings_save_prompt_title">Kysy juomarahan tallennusta</string>
+    <string name="settings_save_prompt_desc">Kysy laskelmien tallentamisesta nollattaessa tai jaettaessa</string>
+    <string name="settings_footer_info">Locus • 100% Ilman verkkoa &amp; Yksityinen • Turvallinen laitetallennus</string>
+
+    <!-- Coach Mark Navigation & Additional UI Strings -->
+    <string name="coach_step_counter">Vaihe %1$d / %2$d</string>
+    <string name="coach_skip">Ohita</string>
+    <string name="coach_back">Takaisin</string>
+    <string name="coach_next">Seuraava</string>
+    <string name="coach_got_it">Selvä!</string>
+    <string name="countries_count_label">%d maata</string>
+    <string name="active_location_label">AKTIIVINEN SIJAINTI</string>
+    <string name="search_action">Hae</string>
+    <string name="clear_search_action">Tyhjennä haku</string>
+    <string name="selected_indicator">Valittu</string>
+    <string name="history_entry_single">1 merkintä</string>
+    <string name="history_entries_count">%d merkintää</string>
+    <string name="history_split_people_format">%1$s: %2$d henkilöä</string>
+    <string name="per_person_amount_format">%s / hlö</string>
+    <string name="each_pays_amount_format">%s kukin</string>
+    <string name="loaded_calculation_toast">Ladattiin laskelma maalle %s</string>
+    <string name="quick_add_content_desc">Lisää %s laskuun</string>
+    <string name="total_calculation_desc">Loppusumman laskenta</string>
+    <string name="active_language_mode_desc">Aktiivinen kielitila</string>
+    <string name="selected_language_desc">Valittu kieli</string>
+    <string name="senior_split_solo">1 henkilö</string>
+    <string name="senior_split_people">%d henkilöä</string>
+    <string name="country_matrix_rest_format">%1$s • %2$s: %3$s</string>
+
+    <!-- Localized Tip Badge Labels -->
+    <string name="tip_badge_round_up">Pyöristä</string>
+    <string name="tip_badge_small_change">Pikkuraha</string>
+    <string name="tip_badge_change">Vaihtoraha</string>
+    <string name="tip_badge_small_coins">Pienet kolikot</string>
+    <string name="tip_badge_small_bill">Pieni seteli</string>
+    <string name="tip_badge_large_bill">Suuri seteli</string>
+    <string name="tip_badge_base_change">Perusvaihtoraha</string>
+    <string name="tip_badge_per_drink">per juoma</string>
+    <string name="tip_badge_drink">Juoma</string>
+
+    <!-- Tablet Currency Converter Strings -->
+    <string name="tablet_currency_converter_label">Näytä valuutassa %1$s</string>
+    <string name="tablet_currency_converter_rate">1 %1$s ≈ %2$s %3$s</string>
+    <string name="tablet_currency_converter_offline">Viitekurssi ilman verkkoa</string>
+    <string name="tablet_currency_swap_action">Vaihda %1$s ↔ %2$s</string>
+
+    <!-- Developer & Debug Tools -->
+    <string name="settings_section_debug">Kehittäjä- ja virheenkorjaustyökalut</string>
+    <string name="settings_force_rtl_title">Pakota RTL-asettelu</string>
+    <string name="settings_force_rtl_desc">Peilaa käyttöliittymä oikealta vasemmalle arabian ja farsin testaamiseksi</string>
+</resources>

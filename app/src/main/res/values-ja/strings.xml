@@ -37,8 +37,9 @@
     <string name="reset_calculator">リセット</string>
     <string name="search_country_placeholder">国名、ISOコードで検索（例: JP, 日本）...</string>
     <string name="select_language_title">言語を選択</string>
-    <string name="auto_language_option">オフライン自動判別</string>
-    <string name="auto_language_sub">端末のシステム言語とオフライン国マップ</string>
+    <string name="search_language_placeholder">言語名またはISOコードで検索...</string>
+    <string name="no_language_found">一致する言語が見つかりません</string>
+    <string name="languages_count_label">%d 言語</string>
     <string name="close_button">閉じる</string>
     <string name="solo_person">1人（個別支払い）</string>
     <string name="people_sharing">%d 人で割り勘</string>
@@ -463,4 +464,9 @@
     <string name="tablet_currency_converter_rate">1 %1$s ≈ %2$s %3$s</string>
     <string name="tablet_currency_converter_offline">オフライン参考レート</string>
     <string name="tablet_currency_swap_action">%1$s ↔ %2$s を切替</string>
+
+    <!-- Developer & Debug Tools -->
+    <string name="settings_section_debug">開発者・デバッグツール</string>
+    <string name="settings_force_rtl_title">RTLレイアウトを強制</string>
+    <string name="settings_force_rtl_desc">アラビア語とペルシア語をテストするためUIを右から左へ反転</string>
 </resources>

@@ -1,0 +1,469 @@
+<resources>
+    <string name="app_name">Locus</string>
+    <string name="service_restaurant">Restoran</string>
+    <string name="service_delivery">Paket Servis</string>
+    <string name="service_takeout">Gel-Al</string>
+    <string name="service_foodtruck">Yemek Karavanı</string>
+    <string name="service_groceries">Market</string>
+    <string name="service_bar">Bar</string>
+    <string name="bill_amount">Hesap Tutarı</string>
+    <string name="enter_bill_amount">HESAP TUTARINI GİRİN</string>
+    <string name="custom_percentage">Özel Bahşiş %</string>
+    <string name="tip_percent">Bahşiş Yüzdesi</string>
+    <string name="senior_mode_title">Büyük Yazı Modu</string>
+    <string name="senior_mode_desc">Büyük düğmeler ve yüksek kontrastlı metin</string>
+    <string name="standard_tip">Standart</string>
+    <string name="generous_tip">Cömert</string>
+    <string name="extremely_generous_tip">Çok Cömert</string>
+    <string name="legend_tip">Efsane</string>
+    <string name="angel_tip">Melek Bahşişi</string>
+    <string name="split_bill">Hesabı Böl</string>
+    <string name="number_of_people">Kişi Sayısı</string>
+    <string name="calculated_tip">Bahşiş Tutarı</string>
+    <string name="calculated_total">Toplam Hesap</string>
+    <string name="split_share">Kişi Başı</string>
+    <string name="total_bill_label">Toplam Hesap</string>
+    <string name="tip_amount_label">Bahşiş Tutarı</string>
+    <string name="each_pays_label">Kişi Başı</string>
+    <string name="service_category">Hizmet Kategorisi</string>
+    <string name="select_service_category">HİZMET KATEGORİSİ SEÇİN</string>
+    <string name="haptic_state">Dokunsal Titreşim</string>
+    <string name="clear_button">Tümünü Temizle</string>
+    <string name="round_up">Yukarı Yuvarla</string>
+    <string name="round_down">Aşağı Yuvarla</string>
+    <string name="custom_slider">Özel Bahşiş Yüzdesi</string>
+    <string name="calculated_totals">HESAPLANAN TOPLAMLAR</string>
+    <string name="reset_calculator">HESAPLAYICIYI SIFIRLA</string>
+    <string name="search_country_placeholder">Ülke adı veya ISO kodu ara (örn. TR, Japonya)...</string>
+    <string name="select_language_title">Dil Seçin</string>
+    <string name="search_language_placeholder">Dil veya ISO kodu ara...</string>
+    <string name="no_language_found">Eşleşen dil bulunamadı</string>
+    <string name="languages_count_label">%d Dil</string>
+    <string name="close_button">Kapat</string>
+    <string name="solo_person">1 Kişi (Tek)</string>
+    <string name="people_sharing">%d Kişi Paylaşıyor</string>
+    <string name="tipping_tiers_header">%s BAHŞİŞ SEVİYELERİ</string>
+    <string name="select_currency">PARA BİRİMİ SEÇİN</string>
+    <string name="all_currencies">Tümü (%d)</string>
+    <string name="more_currencies">+ Diğer...</string>
+    <string name="global_currencies_title">Küresel Para Birimleri</string>
+    <string name="currencies_count">%d para birimi</string>
+    <string name="search_currency_placeholder">Para birimi, kod veya ülke ara...</string>
+    <string name="no_currency_found">Eşleşen para birimi bulunamadı</string>
+    <string name="select_country_title">Ülke Seçin</string>
+    <string name="regional_matrices_count">192 Ülke ve Bölgesel Rehber</string>
+    <string name="culture_advice">Kültürel tavsiye</string>
+    <string name="iso_label">ISO: %1$s • Yön: %2$s</string>
+    <string name="selected_toast">%1$s (%2$s) seçildi</string>
+    <string name="toggle_senior_mode">Yüksek Kontrastlı Büyük Modu Aç/Kapat</string>
+    <string name="toggle_theme_mode">Tema Modunu Değiştir</string>
+    <string name="app_description_semantic">Locus, erişilebilir küresel bahşiş hesaplayıcı</string>
+    <string name="passport_logo_desc">Pasaport Uygulama Logosu</string>
+    <string name="decrease_people">Kişi sayısını azalt</string>
+    <string name="increase_people">Kişi sayısını artır</string>
+    <string name="back_to_calculator">Hesaplayıcıya dön</string>
+    <string name="share_bill_summary">Özeti Paylaş</string>
+    <string name="share_bill_summary_title">Hesap Özeti</string>
+    <string name="tip_calculation_desc">Toplam hesap: %1$s. Bahşiş: %2$s. Kişi başı ödeme: %3$s</string>
+
+    <string name="service_restaurants">Restoranlar</string>
+    <string name="tier_standard">Standart</string>
+    <string name="tier_generous">Cömert</string>
+    <string name="tier_legend">Efsane</string>
+    <string name="tier_mvp">Melek Bahşişi</string>
+
+    <!-- Matrix & Country Tipping Notes -->
+    <string name="note_default_guideline">Standart bahşiş kuralı geçerlidir.</string>
+    <string name="note_matrix_a_restaurant">Bahşiş yaygın olarak beklenir; nakit tercih edilir.</string>
+    <string name="note_matrix_a_delivery">Kuryeye doğrudan elden nakit verin.</string>
+    <string name="note_matrix_a_takeout">Tezgâh tesliminde beklenmez.</string>
+    <string name="note_matrix_a_foodtruck">İsteğe bağlı bahşiş kutuları bulunur.</string>
+    <string name="note_matrix_a_groceries">Poşetleme görevlileri çoğunlukla bahşişle çalışır.</string>
+    <string name="note_matrix_a_bar">Sipariş başına veya son hesapta bahşiş bırakın.</string>
+
+    <string name="note_matrix_b_restaurant">Oturmalı servis için standart beklenti.</string>
+    <string name="note_matrix_b_delivery">Kuryeler küçük bahşişleri takdir eder.</string>
+    <string name="note_matrix_b_takeout">İsteğe bağlı bahşiş kutuları.</string>
+    <string name="note_matrix_b_foodtruck">Hesabı yukarı yuvarlamak yaygındır.</string>
+    <string name="note_matrix_b_groceries">Mağaza içinde bahşiş geleneği yoktur.</string>
+    <string name="note_matrix_b_bar">Para üstünü barda bırakın.</string>
+
+    <string name="note_matrix_c_restaurant">Servis ücreti dahildir; bahşiş ekstra takdirdir.</string>
+    <string name="note_matrix_c_delivery">Kötü havalarda yaygındır.</string>
+    <string name="note_matrix_c_takeout">Gel-al siparişlerde beklenmez.</string>
+    <string name="note_matrix_c_foodtruck">Yalnızca yukarı yuvarlama.</string>
+    <string name="note_matrix_c_groceries">Kesinlikle yaygın değildir.</string>
+    <string name="note_matrix_c_bar">Para üstü bar tezgâhında bırakılır.</string>
+
+    <string name="note_matrix_d_restaurant">Bahşiş alışılmadıktır veya kafa karıştırıcı bulunabilir; iyi hizmet standarttır.</string>
+    <string name="note_matrix_d_delivery">Bahşiş beklenmez.</string>
+    <string name="note_matrix_d_takeout">Bahşiş beklenmez.</string>
+    <string name="note_matrix_d_foodtruck">Bahşiş beklenmez.</string>
+    <string name="note_matrix_d_groceries">Bahşiş beklenmez.</string>
+    <string name="note_matrix_d_bar">Bahşiş beklenmez.</string>
+
+    <string name="note_matrix_e_restaurant">Bahşiş gelenekseldir; masada nakit bırakın.</string>
+    <string name="note_matrix_e_delivery">Kuryeler elden nakit bekler.</string>
+    <string name="note_matrix_e_takeout">Kasada bahşiş kutusu bulunur.</string>
+    <string name="note_matrix_e_foodtruck">Yukarı yuvarlamak takdir edilir.</string>
+    <string name="note_matrix_e_groceries">Yardımcılar bu bahşişlerle geçinir.</string>
+    <string name="note_matrix_e_bar">Otel salonlarında takdir edilir.</string>
+
+    <!-- Custom Country Notes -->
+    <string name="note_al_restaurant" formatted="false">Bahşiş çok takdir edilir ve turistik bölgelerde standartlaşmaktadır.</string>
+    <string name="note_al_delivery">Sürücülere verilen nakit bahşişler memnuniyetle karşılanır.</string>
+    <string name="note_al_takeout">Gel-al için beklenmez.</string>
+    <string name="note_al_foodtruck">Bahşiş kutuları isteğe bağlıdır.</string>
+    <string name="note_al_groceries">Bahşiş standardı yoktur.</string>
+    <string name="note_al_bar">Para üstünü bırakın veya yukarı yuvarlayın.</string>
+
+    <string name="note_ar_restaurant" formatted="false">%10 nakit bahşiş gelenekseldir; enflasyon nedeniyle nakit tercih edilir.</string>
+    <string name="note_ar_delivery" formatted="false">Kuryeye %5 - %10 nakit.</string>
+    <string name="note_ar_takeout">Beklenmez.</string>
+    <string name="note_ar_foodtruck">Bahşiş kutusuna bozuk para.</string>
+    <string name="note_ar_groceries">Poşetleme görevlileri için küçük banknotlar.</string>
+    <string name="note_ar_bar" formatted="false">Yukarı yuvarlayın veya hesaba %10 ekleyin.</string>
+
+    <string name="note_au_restaurant" formatted="false">Bahşiş geleneksel değildir; ücretler yüksektir. Olağanüstü hizmet için %10.</string>
+    <string name="note_au_delivery">Kötü havalarda teslimat için isteğe bağlı 2 - 5 AUD.</string>
+    <string name="note_au_takeout">Bahşiş beklenmez.</string>
+    <string name="note_au_foodtruck">İsteğe bağlı bahşiş kutusu.</string>
+    <string name="note_au_groceries">Bahşiş yoktur.</string>
+    <string name="note_au_bar">Bahşiş gerekmez; bozukluğu bırakabilirsiniz.</string>
+
+    <string name="note_at_restaurant" formatted="false">Bahşiş beklenir; hesabı yukarı yuvarlayın veya %5 - %10 ekleyin.</string>
+    <string name="note_at_delivery">Sürücüye doğrudan elden nakit tercih edilir (1-2 €).</string>
+    <string name="note_at_takeout">Tezgâh tesliminde beklenmez.</string>
+    <string name="note_at_foodtruck">Bozuk paraları yukarı yuvarlayın.</string>
+    <string name="note_at_groceries">Bahşiş yoktur.</string>
+    <string name="note_at_bar">En yakın Euro\'ya yuvarlayın.</string>
+
+    <string name="note_be_restaurant" formatted="false">Servis ücreti yasal olarak dahildir; olağanüstü hizmette %5 - %10 bahşiş verilir.</string>
+    <string name="note_be_delivery">Kötü havalarda veya hızlı teslimatta takdir edilir (1-2 €).</string>
+    <string name="note_be_takeout">Beklenmez.</string>
+    <string name="note_be_foodtruck">Beklenmez.</string>
+    <string name="note_be_groceries">Bahşiş yoktur.</string>
+    <string name="note_be_bar">Küçük bozukluklar memnuniyetle karşılanır.</string>
+
+    <string name="note_br_restaurant" formatted="false">Genellikle hesaba %10 servis ücreti eklenir; fazlası isteğe bağlıdır.</string>
+    <string name="note_br_delivery">Nakit veya uygulama üzerinden R$2 - R$5.</string>
+    <string name="note_br_takeout">Bahşiş yok.</string>
+    <string name="note_br_foodtruck">Para üstü kalsın.</string>
+    <string name="note_br_groceries">Market arabası yardımcıları için R$2 - R$5.</string>
+    <string name="note_br_bar" formatted="false">Hesaba %10 servis ücreti eklenmesi standarttır.</string>
+
+    <string name="note_ca_restaurant" formatted="false">Oturmalı servis için %15 - %20 standarttır.</string>
+    <string name="note_ca_delivery" formatted="false">Uygulamadan veya nakit %10 - %15.</string>
+    <string name="note_ca_takeout">Ödeme terminalinde isteğe bağlı bahşiş seçeneği.</string>
+    <string name="note_ca_foodtruck" formatted="false">%10 seçeneği veya bahşiş kutusu.</string>
+    <string name="note_ca_groceries">Bahşiş yoktur.</string>
+    <string name="note_ca_bar" formatted="false">İçecek başına $1 - $2 veya hesaba %15 - %20.</string>
+
+    <string name="note_cn_restaurant" formatted="false">Bahşiş geleneksel değildir; lüks otellerde %10 servis ücreti alınabilir.</string>
+    <string name="note_cn_delivery">Bahşiş beklenmez.</string>
+    <string name="note_cn_takeout">Bahşiş yok.</string>
+    <string name="note_cn_foodtruck">Bahşiş yok.</string>
+    <string name="note_cn_groceries">Bahşiş yok.</string>
+    <string name="note_cn_bar">Bahşiş yok.</string>
+
+    <string name="note_co_restaurant" formatted="false">Genellikle hesapta %10 gönüllü servis ücreti yer alır.</string>
+    <string name="note_co_delivery">Kuryeye 2.000 - 5.000 COP nakit.</string>
+    <string name="note_co_takeout">Alışılmış değildir.</string>
+    <string name="note_co_foodtruck">Yalnızca iyi hizmet için.</string>
+    <string name="note_co_groceries">Poşetleme yardımcıları için küçük bozukluk.</string>
+    <string name="note_co_bar" formatted="false">%10 eklenir veya yukarı yuvarlanır.</string>
+
+    <string name="note_dk_restaurant" formatted="false">Servis ücreti yasalar gereği hesaba dahildir; bahşiş nadirdir.</string>
+    <string name="note_dk_delivery">Nadiren beklenir.</string>
+    <string name="note_dk_takeout">Bahşiş yok.</string>
+    <string name="note_dk_foodtruck">Bahşiş yok.</string>
+    <string name="note_dk_groceries">Bahşiş yok.</string>
+    <string name="note_dk_bar">Bahşiş standardı yoktur.</string>
+
+    <string name="note_eg_restaurant" formatted="false">%10 - %15 bahşiş gelenekseldir; masada nakit bırakın.</string>
+    <string name="note_eg_delivery">Kuryeye 10 - 20 EGP nakit.</string>
+    <string name="note_eg_takeout">Küçük bozukluklar takdir edilir.</string>
+    <string name="note_eg_foodtruck">Küçük tutarları yukarı yuvarlayın.</string>
+    <string name="note_eg_groceries">Poşetleme görevlilerine 5 - 10 EGP.</string>
+    <string name="note_eg_bar" formatted="false">Salonlarda %10 - %15.</string>
+
+    <string name="note_fr_restaurant" formatted="false">Servis dahildir (%15 yasal olarak eklenir); iyi hizmet için yuvarlayın veya 1-2 € ekleyin.</string>
+    <string name="note_fr_delivery">Kurye için 1-2 € nakit.</string>
+    <string name="note_fr_takeout">Bahşiş yok.</string>
+    <string name="note_fr_foodtruck">Bir sonraki Euro\'ya yuvarlayın.</string>
+    <string name="note_fr_groceries">Bahşiş yok.</string>
+    <string name="note_fr_bar">Küçük bozuklukları yukarı yuvarlayın.</string>
+
+    <string name="note_de_restaurant" formatted="false">%5 - %10 yukarı yuvarlayın ve ödeme yapmadan önce toplam tutarı garsona söyleyin.</string>
+    <string name="note_de_delivery">Sürücüye doğrudan elden 1-2 € nakit.</string>
+    <string name="note_de_takeout">Bahşiş kutusuna bozuk para isteğe bağlıdır.</string>
+    <string name="note_de_foodtruck">Bir sonraki Euro\'ya yuvarlamak standarttır.</string>
+    <string name="note_de_groceries">Süpermarketlerde bahşiş yoktur.</string>
+    <string name="note_de_bar">Bir sonraki Euro\'ya yuvarlayın veya bozukluk ekleyin.</string>
+
+    <string name="note_in_restaurant" formatted="false">Hesapta servis ücreti (%5 - %10) olup olmadığını kontrol edin; yoksa %10 nakit bahşiş bırakın.</string>
+    <string name="note_in_delivery">Kuryeye ₹20 - ₹50 bahşiş takdir edilir.</string>
+    <string name="note_in_takeout">Kutuya küçük bahşiş isteğe bağlıdır.</string>
+    <string name="note_in_foodtruck">En yakın ₹10 veya ₹50\'ye yuvarlayın.</string>
+    <string name="note_in_groceries">Market görevlileri veya yardımcılar için ₹20 - ₹50.</string>
+    <string name="note_in_bar" formatted="false">Servis ücreti yoksa içecek hesabına %10 bahşiş.</string>
+
+    <string name="note_id_restaurant" formatted="false">Turistik bölgelerde (Bali) yukarı yuvarlayın veya %5 - %10 bırakın.</string>
+    <string name="note_id_delivery">Uygulama veya nakit ile 5.000 - 10.000 IDR.</string>
+    <string name="note_id_takeout">Beklenmez.</string>
+    <string name="note_id_foodtruck">Warung\'larda yukarı yuvarlayın.</string>
+    <string name="note_id_groceries">Otopark görevlileri için bozuk para.</string>
+    <string name="note_id_bar">Plaj kulüplerinde yukarı yuvarlayın.</string>
+
+    <string name="note_ie_restaurant" formatted="false">Önce servis ücretini kontrol edin; oturmalı mekânlarda %10 - %15 standarttır.</string>
+    <string name="note_ie_delivery">Yerel yemek teslimatlarında yuvarlayın veya €1-€2 verin.</string>
+    <string name="note_ie_takeout">Gerekli değildir.</string>
+    <string name="note_ie_foodtruck">Gerekli değildir.</string>
+    <string name="note_ie_groceries">Bahşiş yok.</string>
+    <string name="note_ie_bar">Masa servisi yoksa pub içeceklerinde nadirdir.</string>
+
+    <string name="note_it_restaurant">Coperto (kuver ücreti) yaygındır; iyi hizmet için yuvarlayın veya kişi başı 1-2 € bırakın.</string>
+    <string name="note_it_delivery">1-2 € nakit.</string>
+    <string name="note_it_takeout">Bahşiş yok.</string>
+    <string name="note_it_foodtruck">Yukarı yuvarlayın.</string>
+    <string name="note_it_groceries">Bahşiş yok.</string>
+    <string name="note_it_bar">Ayakta espresso için tezgâha küçük bozuk para.</string>
+
+    <string name="note_jp_restaurant">Bahşiş kafa karıştırıcı veya saygısızca görülebilir; mükemmel hizmet standarttır.</string>
+    <string name="note_jp_delivery">Bahşiş verilmez; nazik bir selam yeterlidir.</string>
+    <string name="note_jp_takeout">Bahşiş yok.</string>
+    <string name="note_jp_foodtruck">Tam para tercih edilir; bahşiş yoktur.</string>
+    <string name="note_jp_groceries">Bahşiş yok.</string>
+    <string name="note_jp_bar">Bahşiş yoktur; oturma ücreti (Otoshi) uygulanabilir.</string>
+
+    <string name="note_mx_restaurant" formatted="false">%10 - %15 bahşiş gelenekseldir; hesabı kapatmadan nakit veya kartla ödeyin.</string>
+    <string name="note_mx_delivery">Kuryeye 20-50 MXN nakit.</string>
+    <string name="note_mx_takeout">İsteğe bağlı bahşiş kavanozu.</string>
+    <string name="note_mx_foodtruck">Bahşiş kutusuna bozuk para.</string>
+    <string name="note_mx_groceries">Market poşetleyicilerine 5-10 MXN.</string>
+    <string name="note_mx_bar" formatted="false">Tur başına veya son hesapta %10 - %15.</string>
+
+    <string name="note_nl_restaurant" formatted="false">Servis dahildir ancak %5 - %10 yukarı yuvarlamak çok yaygındır.</string>
+    <string name="note_nl_delivery">Kuryeler için yuvarlama veya 1-2 € takdir edilir.</string>
+    <string name="note_nl_takeout">Standart değildir.</string>
+    <string name="note_nl_foodtruck">İsteğe bağlı bozuk para.</string>
+    <string name="note_nl_groceries">Bahşiş yok.</string>
+    <string name="note_nl_bar">Para üstü kalsın.</string>
+
+    <string name="note_nz_restaurant" formatted="false">Bahşiş beklentisi yoktur; yaşam ücretleri yüksektir.</string>
+    <string name="note_nz_delivery">Uygulamalarda isteğe bağlı (2 - 5 NZD).</string>
+    <string name="note_nz_takeout">Bahşiş yok.</string>
+    <string name="note_nz_foodtruck">Bahşiş yok.</string>
+    <string name="note_nz_groceries">Bahşiş yok.</string>
+    <string name="note_nz_bar">Bahşiş standardı yoktur.</string>
+
+    <string name="note_no_restaurant" formatted="false">Servis ücreti yasal olarak dahildir; %5 - %10 bahşiş isteğe bağlıdır.</string>
+    <string name="note_no_delivery">Yemek uygulamalarında isteğe bağlıdır.</string>
+    <string name="note_no_takeout">Bahşiş beklenmez.</string>
+    <string name="note_no_foodtruck">Bahşiş yok.</string>
+    <string name="note_no_groceries">Bahşiş yok.</string>
+    <string name="note_no_bar">İyi hizmet için yukarı yuvarlayın.</string>
+
+    <string name="note_sg_restaurant" formatted="false">Hesaba %10 Servis Ücreti ve %9 GST dahildir.</string>
+    <string name="note_sg_delivery">İsteğe bağlı 2 - 5 SGD.</string>
+    <string name="note_sg_takeout">Bahşiş yok.</string>
+    <string name="note_sg_foodtruck">Hawker merkezleri kesinlikle bahşiş kabul etmez.</string>
+    <string name="note_sg_groceries">Bahşiş yok.</string>
+    <string name="note_sg_bar">Servis ücreti hesaba dahildir.</string>
+
+    <string name="note_za_restaurant" formatted="false">İyi hizmet için standart asgari bahşiş %10\'dur.</string>
+    <string name="note_za_delivery">Kuryeler için yuvarlama veya R10 - R20 takdir edilir.</string>
+    <string name="note_za_takeout">Alışılmış değildir.</string>
+    <string name="note_za_foodtruck">Alışılmış değildir.</string>
+    <string name="note_za_groceries">Otopark görevlileri ve poşetleyiciler için R5 - R10.</string>
+    <string name="note_za_bar" formatted="false">Yukarı yuvarlayın veya hesaba %10 ekleyin.</string>
+
+    <string name="note_kr_restaurant">Bahşiş kültürü yoktur; yüksek kaliteli hizmet fiyata dahildir.</string>
+    <string name="note_kr_delivery">Bahşiş yok.</string>
+    <string name="note_kr_takeout">Bahşiş yok.</string>
+    <string name="note_kr_foodtruck">Bahşiş yok.</string>
+    <string name="note_kr_groceries">Bahşiş yok.</string>
+    <string name="note_kr_bar">Bahşiş yok.</string>
+
+    <string name="note_es_restaurant" formatted="false">Bahşiş gönüllüdür; oturmalı restoranlarda yuvarlayın veya %5 - %10 bırakın.</string>
+    <string name="note_es_delivery">1 € nakit takdir edilir.</string>
+    <string name="note_es_takeout">Bahşiş yok.</string>
+    <string name="note_es_foodtruck">Yukarı yuvarlayın.</string>
+    <string name="note_es_groceries">Bahşiş yok.</string>
+    <string name="note_es_bar">Tabak üzerinde küçük bozuk para bırakılır.</string>
+
+    <string name="note_se_restaurant" formatted="false">Servis dahildir; bahşiş tamamen isteğe bağlıdır.</string>
+    <string name="note_se_delivery">Beklenmez.</string>
+    <string name="note_se_takeout">Bahşiş yok.</string>
+    <string name="note_se_foodtruck">Bahşiş yok.</string>
+    <string name="note_se_groceries">Bahşiş yok.</string>
+    <string name="note_se_bar">Beklenmez.</string>
+
+    <string name="note_ch_restaurant" formatted="false">Servis yasal olarak dahildir; %5 - %10 yukarı yuvarlamak normaldir.</string>
+    <string name="note_ch_delivery">Kuryeler tarafından takdir edilir.</string>
+    <string name="note_ch_takeout">Standart değildir.</string>
+    <string name="note_ch_foodtruck">Standart değildir.</string>
+    <string name="note_ch_groceries">Bahşiş yok.</string>
+    <string name="note_ch_bar">En yakın franga yuvarlayın.</string>
+
+    <string name="note_th_restaurant" formatted="false">Lüks mekânlarda 20-50 Baht veya %10; günlük yerlerde bozuk para.</string>
+    <string name="note_th_delivery">Kuryeye 20-40 Baht nakit.</string>
+    <string name="note_th_takeout">Küçük bozukluk bırakın.</string>
+    <string name="note_th_foodtruck">Bahşiş kutusuna bozuk para.</string>
+    <string name="note_th_groceries">Bahşiş beklenmez.</string>
+    <string name="note_th_bar">Tur başına 20-50 Baht veya bozuk paraları bırakın.</string>
+
+    <string name="note_tr_restaurant" formatted="false">Masaya nakit olarak %5 - %10 bahşiş bırakılır (kartla değil).</string>
+    <string name="note_tr_delivery">Kuryeye 20 - 50 TL nakit.</string>
+    <string name="note_tr_takeout">Kasada bahşiş kutusu bulunur.</string>
+    <string name="note_tr_foodtruck">Yukarı yuvarlamak yeterlidir.</string>
+    <string name="note_tr_groceries">Poşet taşınmasına yardım edilirse 10 - 20 TL.</string>
+    <string name="note_tr_bar" formatted="false">Yukarı yuvarlayın veya tur başına %10.</string>
+
+    <string name="note_ua_bar" formatted="false">Bar ve pub\'larda %10 bahşiş standarttır.</string>
+
+    <string name="note_us_restaurant" formatted="false">Bahşiş neredeyse zorunludur (%15 - %20); garsonların geliri bahşişe bağlıdır.</string>
+    <string name="note_us_delivery" formatted="false">Kuryelere uygulama veya nakit ile %10 - %15 bahşiş standarttır.</string>
+    <string name="note_us_takeout">Dijital ekranlar bahşiş sorar ancak tamamen isteğe bağlıdır.</string>
+    <string name="note_us_foodtruck">Bahşiş kutuları veya dijital ekran seçenekleri yaygındır.</string>
+    <string name="note_us_groceries">Poşetleme veya arabaya teslim için isteğe bağlı ($2 - $5).</string>
+    <string name="note_us_bar" formatted="false">İçecek başına $1 - $2 veya hesaba %15 - %20.</string>
+
+    <string name="note_ae_restaurant" formatted="false">Servis ücreti genellikle dahildir; garsonlar için %10 - %15 ek bahşiş gelenekseldir.</string>
+    <string name="note_ae_delivery">Nakit veya uygulamadan 5 - 10 AED.</string>
+    <string name="note_ae_takeout">Standart değildir.</string>
+    <string name="note_ae_foodtruck">Standart değildir.</string>
+    <string name="note_ae_groceries">Taşıma yardımcıları için 5 - 10 AED.</string>
+    <string name="note_ae_bar" formatted="false">Yukarı yuvarlayın veya lüks salonlarda %10 bırakın.</string>
+
+    <string name="note_gb_restaurant" formatted="false">İsteğe bağlı %12,5 servis ücretini kontrol edin; yoksa %10 - %15 ekleyin.</string>
+    <string name="note_gb_delivery">£1 - £2 nakit veya uygulama bahşişi yaygındır.</string>
+    <string name="note_gb_takeout">İsteğe bağlı bozuk para kutusu.</string>
+    <string name="note_gb_foodtruck">İsteğe bağlı bahşiş kutuları.</string>
+    <string name="note_gb_groceries">Bahşiş yok.</string>
+    <string name="note_gb_bar">Masa servisi yoksa nadiren beklenir.</string>
+
+    <!-- Text-to-Speech (TTS) accessibility strings for Senior Mode -->
+    <string name="tts_tap_to_read">Hesaplanan toplamları sesli duymak için dokunun</string>
+    <string name="tts_tap_to_speak_label">Dinlemek İçin Dokunun</string>
+    <string name="tts_speaking_now">Toplamlar sesli okunuyor</string>
+
+    <!-- Cultural Tipping Tip FAB and Modal strings -->
+    <string name="cultural_tip_fab_desc">%s için kültürel bahşiş ipucu</string>
+    <string name="cultural_tip_dialog_title">Bahşiş Adabı</string>
+    <string name="cultural_tip_understood">Anladım</string>
+    <string name="cultural_tip_view_country_details">Tüm ülkeleri keşfet</string>
+    <string name="unlock_global_explorer_countdown">Global Explorer\'ı açmak için %d dokunuş kaldı</string>
+    <string name="unlock_global_explorer_countdown_one">Global Explorer\'ı açmak için 1 dokunuş kaldı</string>
+    <string name="unlock_global_explorer_success">🎉 Sır Keşfedildi! Küresel Ülke Seçici Açıldı</string>
+
+    <!-- General Labels -->
+    <string name="bill_input_label">Hesap</string>
+    <string name="split_bill_label">Böl</string>
+
+    <!-- Coach marks & Onboarding -->
+    <string name="senior_mode_subtitle">Yüksek kontrastlı erişilebilirlik modu</string>
+    <string name="senior_mode_explanation">Düğmeleri büyütür, kontrastı artırır ve hesaplamaları metinden sese özelliğiyle sesli okur.</string>
+    <string name="quick_add_title">Hızlı Ekleme Düğmeleri</string>
+    <string name="quick_add_subtitle">Hesap girişini hızlandırın</string>
+    <string name="quick_add_description">Yazmadan yaygın tutarları hızlıca eklemek için +$5, +$10 veya +$50 gibi para birimi çiplerine dokunun.</string>
+    <string name="coach_step_history_title">Bahşiş Geçmişi ve Tercihler</string>
+    <string name="coach_step_history_subtitle">Kayıtlı bahşişleri istediğiniz zaman inceleyin</string>
+    <string name="coach_step_history_desc">Geçmiş hesaplamalara kolayca erişin, kaydetme istemlerini özelleştirin ve bu eğitimi istediğiniz zaman yeniden başlatın.</string>
+
+    <!-- DataStore Tip History & Save Prompt Strings -->
+    <string name="save_tip_title">Kaydetmek istiyor musunuz?</string>
+    <string name="save_tip_message">Daha sonra incelemek veya yüklemek için bu bahşiş hesaplamasını geçmişinize kaydedin.</string>
+    <string name="save_button_confirm">Bahşişi Kaydet</string>
+    <string name="save_button_dismiss">Kaydetme</string>
+    <string name="tip_saved_snackbar">Bahşiş hesaplaması geçmişe kaydedildi</string>
+    <string name="history_button_label">Geçmiş</string>
+    <string name="history_title">Bahşiş Geçmişi</string>
+    <string name="history_empty_state">Henüz kayıtlı hesaplama yok</string>
+    <string name="history_clear_all">Tümünü Temizle</string>
+    <string name="history_load_action">Yükle</string>
+    <string name="history_delete_item">Sil</string>
+    <string name="save_prompt_setting_title">Kaydetme İstemi</string>
+    <string name="save_prompt_toggle_label">Kaydetmeyi sor:</string>
+    <string name="save_prompt_always_mode">Her Zaman</string>
+    <string name="save_prompt_never_mode">Hiçbir Zaman</string>
+    <string name="tutorial_toggle_label">Açılışta rehber:</string>
+    <string name="tutorial_toggle_always">Her Zaman</string>
+    <string name="tutorial_toggle_never">Hiçbir Zaman</string>
+    <string name="save_to_history_action">Geçmişe Kaydet</string>
+
+    <!-- Settings Sheet Strings -->
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_section_appearance">Görünüm</string>
+    <string name="settings_theme_title">Tema</string>
+    <string name="settings_theme_system">Sistem</string>
+    <string name="settings_theme_light">Açık</string>
+    <string name="settings_theme_dark">Koyu</string>
+    <string name="settings_theme_system_desc">Cihaz sistem ayarlarını izler</string>
+    <string name="settings_theme_light_desc">Her zaman açık tema kullan</string>
+    <string name="settings_theme_dark_desc">Her zaman koyu tema kullan</string>
+    <string name="settings_dark_mode_title">Koyu Tema</string>
+    <string name="settings_dark_mode_desc">Açık ve koyu görsel temalar arasında geçiş yapın</string>
+    <string name="settings_section_records">Kayıtlar ve Geçmiş</string>
+    <string name="settings_history_title">Bahşiş Hesaplama Geçmişi</string>
+    <string name="settings_history_desc">Önceki hesaplamaları inceleyin, yeniden yükleyin veya temizleyin</string>
+    <string name="settings_section_language">Dil ve Bölge</string>
+    <string name="settings_language_title">Dil Seçin</string>
+    <string name="settings_language_desc">Çevrimdışı yerelleştirilmiş metinler ve para birimi standartları</string>
+    <string name="settings_section_accessibility">Erişilebilirlik ve Rehberler</string>
+    <string name="settings_senior_mode_title">Büyük Yazı Erişilebilirlik Modu</string>
+    <string name="settings_senior_mode_desc">Büyütülmüş düğmeler, yüksek kontrast ve sesli okuma</string>
+    <string name="settings_tutorial_title">Özellik Rehberi ve Eğitim</string>
+    <string name="settings_tutorial_desc">Büyük Yazı Modu, Hızlı Ekleme ve Geçmiş kullanımını öğrenin</string>
+    <string name="settings_restart_tutorial">Eğitimi Yeniden Başlat</string>
+    <string name="settings_save_prompt_title">Bahşiş Kaydetme İstemi</string>
+    <string name="settings_save_prompt_desc">Sıfırlarken veya paylaşırken hesaplamaların kaydedilip kaydedilmeyeceğini sor</string>
+    <string name="settings_footer_info">Locus • %100 Çevrimdışı ve Gizli • Güvenli Cihaz Depolaması</string>
+
+    <!-- Coach Mark Navigation & Additional UI Strings -->
+    <string name="coach_step_counter">Adım %1$d / %2$d</string>
+    <string name="coach_skip">Atla</string>
+    <string name="coach_back">Geri</string>
+    <string name="coach_next">İleri</string>
+    <string name="coach_got_it">Anladım!</string>
+    <string name="countries_count_label">%d Ülke</string>
+    <string name="active_location_label">AKTİF KONUM</string>
+    <string name="search_action">Ara</string>
+    <string name="clear_search_action">Aramayı temizle</string>
+    <string name="selected_indicator">Seçili</string>
+    <string name="history_entry_single">1 kayıt</string>
+    <string name="history_entries_count">%d kayıt</string>
+    <string name="history_split_people_format">%1$s: %2$d kişi</string>
+    <string name="per_person_amount_format">%s / kişi</string>
+    <string name="each_pays_amount_format">Kişi başı %s</string>
+    <string name="loaded_calculation_toast">%s için hesaplama yüklendi</string>
+    <string name="quick_add_content_desc">Hesaba %s ekle</string>
+    <string name="total_calculation_desc">Toplam hesaplama</string>
+    <string name="active_language_mode_desc">Aktif dil modu</string>
+    <string name="selected_language_desc">Seçilen dil</string>
+    <string name="senior_split_solo">1 Kişi</string>
+    <string name="senior_split_people">%d Kişi</string>
+    <string name="country_matrix_rest_format">%1$s • %2$s: %3$s</string>
+
+    <!-- Localized Tip Badge Labels -->
+    <string name="tip_badge_round_up">Yuvarla</string>
+    <string name="tip_badge_small_change">Küçük bozukluk</string>
+    <string name="tip_badge_change">Bozuk para</string>
+    <string name="tip_badge_small_coins">Bozukluk</string>
+    <string name="tip_badge_small_bill">Küçük banknot</string>
+    <string name="tip_badge_large_bill">Büyük banknot</string>
+    <string name="tip_badge_base_change">Temel bozukluk</string>
+    <string name="tip_badge_per_drink">içecek başı</string>
+    <string name="tip_badge_drink">İçecek</string>
+
+    <!-- Tablet Currency Converter Strings -->
+    <string name="tablet_currency_converter_label">%1$s olarak göster</string>
+    <string name="tablet_currency_converter_rate">1 %1$s ≈ %2$s %3$s</string>
+    <string name="tablet_currency_converter_offline">Çevrimdışı referans kuru</string>
+    <string name="tablet_currency_swap_action">%1$s ↔ %2$s değiştir</string>
+
+    <!-- Developer & Debug Tools -->
+    <string name="settings_section_debug">Geliştirici ve Hata Ayıklama Araçları</string>
+    <string name="settings_force_rtl_title">RTL Düzenini Zorla</string>
+    <string name="settings_force_rtl_desc">Arapça ve Farsça yerelleştirmeyi test etmek için arayüzü sağdan sola çevir</string>
+</resources>

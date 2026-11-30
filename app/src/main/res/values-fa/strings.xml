@@ -1,0 +1,469 @@
+<resources>
+    <string name="app_name">Locus</string>
+    <string name="service_restaurant">رستوران</string>
+    <string name="service_delivery">پیک</string>
+    <string name="service_takeout">بیرون‌بر</string>
+    <string name="service_foodtruck">ون غذا</string>
+    <string name="service_groceries">سوپرمارکت</string>
+    <string name="service_bar">کافه و نوشیدنی</string>
+    <string name="bill_amount">مبلغ صورت‌حساب</string>
+    <string name="enter_bill_amount">مبلغ صورت‌حساب را وارد کنید</string>
+    <string name="custom_percentage">درصد انعام دلخواه</string>
+    <string name="tip_percent">درصد انعام</string>
+    <string name="senior_mode_title">حالت سالمندان</string>
+    <string name="senior_mode_desc">دکمه‌های بزرگ و متن با کنتراست بالا</string>
+    <string name="standard_tip">معمولی</string>
+    <string name="generous_tip">سخاوتمندانه</string>
+    <string name="extremely_generous_tip">بسیار سخاوتمندانه</string>
+    <string name="legend_tip">فوق‌العاده</string>
+    <string name="angel_tip">انعام ویژه</string>
+    <string name="split_bill">تقسیم صورت‌حساب</string>
+    <string name="number_of_people">تعداد نفرات</string>
+    <string name="calculated_tip">مبلغ انعام</string>
+    <string name="calculated_total">جمع کل</string>
+    <string name="split_share">سهم هر نفر</string>
+    <string name="total_bill_label">جمع کل</string>
+    <string name="tip_amount_label">مبلغ انعام</string>
+    <string name="each_pays_label">سهم هر نفر</string>
+    <string name="service_category">نوع خدمات</string>
+    <string name="select_service_category">انتخاب نوع خدمات</string>
+    <string name="haptic_state">لرزش لمسی</string>
+    <string name="clear_button">پاک کردن همه</string>
+    <string name="round_up">رُند به بالا</string>
+    <string name="round_down">رُند به پایین</string>
+    <string name="custom_slider">درصد انعام دلخواه</string>
+    <string name="calculated_totals">مبالغ محاسبه‌شده</string>
+    <string name="reset_calculator">بازنشانی ماشین‌حساب</string>
+    <string name="search_country_placeholder">جستجو با نام کشور یا کد ISO (مثلاً IR، ژاپن)...</string>
+    <string name="select_language_title">انتخاب زبان</string>
+    <string name="search_language_placeholder">جستجوی زبان یا کد ISO...</string>
+    <string name="no_language_found">هیچ زبانی یافت نشد</string>
+    <string name="languages_count_label">%d زبان</string>
+    <string name="close_button">بستن</string>
+    <string name="solo_person">۱ نفر (تکی)</string>
+    <string name="people_sharing">تقسیم بین %d نفر</string>
+    <string name="tipping_tiers_header">سطوح انعام %s</string>
+    <string name="select_currency">انتخاب ارز</string>
+    <string name="all_currencies">همه (%d)</string>
+    <string name="more_currencies">+ بیشتر...</string>
+    <string name="global_currencies_title">ارزهای جهانی</string>
+    <string name="currencies_count">%d ارز</string>
+    <string name="search_currency_placeholder">جستجوی ارز، کد یا کشور...</string>
+    <string name="no_currency_found">ارز مطابقی یافت نشد</string>
+    <string name="select_country_title">انتخاب کشور</string>
+    <string name="regional_matrices_count">۱۹۲ کشور و راهنمای منطقه‌ای</string>
+    <string name="culture_advice">توصیه فرهنگی</string>
+    <string name="iso_label">ISO: %1$s • جهت: %2$s</string>
+    <string name="selected_toast">%1$s (%2$s) انتخاب شد</string>
+    <string name="toggle_senior_mode">تغییر حالت کنتراست بالای سالمندان</string>
+    <string name="toggle_theme_mode">تغییر پوسته ظاهری</string>
+    <string name="app_description_semantic">لوکاس، ماشین‌حساب دسترس‌پذیر انعام جهانی</string>
+    <string name="passport_logo_desc">نشان گذرنامه برنامه</string>
+    <string name="decrease_people">کاهش تعداد نفرات</string>
+    <string name="increase_people">افزایش تعداد نفرات</string>
+    <string name="back_to_calculator">بازگشت به ماشین‌حساب</string>
+    <string name="share_bill_summary">اشتراک‌گذاری خلاصه</string>
+    <string name="share_bill_summary_title">خلاصه صورت‌حساب</string>
+    <string name="tip_calculation_desc">جمع کل صورت‌حساب: %1$s. انعام: %2$s. سهم هر نفر: %3$s</string>
+
+    <string name="service_restaurants">رستوران‌ها</string>
+    <string name="tier_standard">معمولی</string>
+    <string name="tier_generous">سخاوتمندانه</string>
+    <string name="tier_legend">فوق‌العاده</string>
+    <string name="tier_mvp">انعام ویژه</string>
+
+    <!-- Matrix & Country Tipping Notes -->
+    <string name="note_default_guideline">قانون استاندارد انعام اعمال می‌شود.</string>
+    <string name="note_matrix_a_restaurant">انعام به‌طور جدی انتظار می‌رود؛ پرداخت نقدی ترجیح دارد.</string>
+    <string name="note_matrix_a_delivery">پول نقد را مستقیماً به پیک بدهید.</string>
+    <string name="note_matrix_a_takeout">برای تحویل در پیشخوان انتظاری نیست.</string>
+    <string name="note_matrix_a_foodtruck">ظرف انعام اختیاری است.</string>
+    <string name="note_matrix_a_groceries">بسته‌بندها اغلب فقط با انعام کار می‌کنند.</string>
+    <string name="note_matrix_a_bar">به ازای هر سفارش یا در صورت‌حساب نهایی انعام دهید.</string>
+
+    <string name="note_matrix_b_restaurant">انتظار استاندارد برای سرویس سر میز.</string>
+    <string name="note_matrix_b_delivery">پیک‌ها از انعام کوچک قدردانی می‌کنند.</string>
+    <string name="note_matrix_b_takeout">ظرف انعام اختیاری.</string>
+    <string name="note_matrix_b_foodtruck">رُند کردن مبلغ به بالا رایج است.</string>
+    <string name="note_matrix_b_groceries">در فروشگاه‌ها انعام مرسوم نیست.</string>
+    <string name="note_matrix_b_bar">باقی پول را روی پیشخوان بگذارید.</string>
+
+    <string name="note_matrix_c_restaurant">حق سرویس روی قبض است؛ انعام اختیاری است.</string>
+    <string name="note_matrix_c_delivery">در هوای بد رایج است.</string>
+    <string name="note_matrix_c_takeout">برای بیرون‌بر انتظاری نیست.</string>
+    <string name="note_matrix_c_foodtruck">فقط رُند کردن مبلغ.</string>
+    <string name="note_matrix_c_groceries">اصلاً مرسوم نیست.</string>
+    <string name="note_matrix_c_bar">باقی پول روی پیشخوان گذاشته می‌شود.</string>
+
+    <string name="note_matrix_d_restaurant">انعام مرسوم نیست یا گیج‌کننده تلقی می‌شود؛ خدمات خوب وظیفه عادی است.</string>
+    <string name="note_matrix_d_delivery">انعام انتظار نمی‌رود.</string>
+    <string name="note_matrix_d_takeout">انعام انتظار نمی‌رود.</string>
+    <string name="note_matrix_d_foodtruck">انعام انتظار نمی‌رود.</string>
+    <string name="note_matrix_d_groceries">انعام انتظار نمی‌رود.</string>
+    <string name="note_matrix_d_bar">انعام انتظار نمی‌رود.</string>
+
+    <string name="note_matrix_e_restaurant">انعام مرسوم است؛ پول نقد روی میز بگذارید.</string>
+    <string name="note_matrix_e_delivery">پیک‌ها انتظار انعام نقدی دارند.</string>
+    <string name="note_matrix_e_takeout">صندوق انعام کنار صندوق وجود دارد.</string>
+    <string name="note_matrix_e_foodtruck">رُند کردن به بالا قدردانی می‌شود.</string>
+    <string name="note_matrix_e_groceries">کمک‌کارها به این انعام‌ها وابسته‌اند.</string>
+    <string name="note_matrix_e_bar">در سالن‌های هتل مورد استقبال است.</string>
+
+    <!-- Custom Country Notes -->
+    <string name="note_al_restaurant" formatted="false">انعام بسیار مورد استقبال است و در مناطق گردشگری رایج شده است.</string>
+    <string name="note_al_delivery">انعام نقدی به رانندگان با گرمی پذیرفته می‌شود.</string>
+    <string name="note_al_takeout">برای تحویل حضوری انتظار نمی‌رود.</string>
+    <string name="note_al_foodtruck">ظرف انعام اختیاری است.</string>
+    <string name="note_al_groceries">استاندارد انعام وجود ندارد.</string>
+    <string name="note_al_bar">باقی پول را بگذارید یا مبلغ را رُند کنید.</string>
+
+    <string name="note_ar_restaurant" formatted="false">۱۰٪ انعام نقدی مرسوم است؛ به‌دلیل تورم نقد ترجیح داده می‌شود.</string>
+    <string name="note_ar_delivery" formatted="false">۵٪ تا ۱۰٪ نقد به پیک.</string>
+    <string name="note_ar_takeout">انتظار نمی‌رود.</string>
+    <string name="note_ar_foodtruck">پول خرد در ظرف انعام.</string>
+    <string name="note_ar_groceries">اسکناس کوچک برای بسته‌بندها.</string>
+    <string name="note_ar_bar" formatted="false">مبلغ را رُند کنید یا ۱۰٪ روی صورت‌حساب بگذارید.</string>
+
+    <string name="note_au_restaurant" formatted="false">انعام مرسوم نیست؛ دستمزدها بالاست. ۱۰٪ فقط برای سرویس استثنایی.</string>
+    <string name="note_au_delivery">اختیاری ۲ تا ۵ دلار در هوای نامساعد.</string>
+    <string name="note_au_takeout">انعام لازم نیست.</string>
+    <string name="note_au_foodtruck">ظرف انعام اختیاری.</string>
+    <string name="note_au_groceries">بدون انعام.</string>
+    <string name="note_au_bar">انعام لازم نیست؛ گذاشتن پول خرد کافی است.</string>
+
+    <string name="note_at_restaurant" formatted="false">انعام انتظار می‌رود؛ مبلغ را رُند کنید یا ۵٪ تا ۱۰٪ اضافه کنید.</string>
+    <string name="note_at_delivery">پرداخت نقدی مستقیم به پیک ترجیح دارد (۱ تا ۲ یورو).</string>
+    <string name="note_at_takeout">برای تحویل در پیشخوان انتظار نمی‌رود.</string>
+    <string name="note_at_foodtruck">پول خرد را رُند کنید.</string>
+    <string name="note_at_groceries">بدون انعام.</string>
+    <string name="note_at_bar">به نزدیک‌ترین یورو رُند کنید.</string>
+
+    <string name="note_be_restaurant" formatted="false">حق سرویس طبق قانون لحاظ شده؛ انعام (۵٪ تا ۱۰٪) برای سرویس عالی است.</string>
+    <string name="note_be_delivery">در هوای بد یا تحویل سریع (۱ تا ۲ یورو) قدردانی می‌شود.</string>
+    <string name="note_be_takeout">انتظار نمی‌رود.</string>
+    <string name="note_be_foodtruck">انتظار نمی‌رود.</string>
+    <string name="note_be_groceries">بدون انعام.</string>
+    <string name="note_be_bar">پول خرد اضافی خوشایند است.</string>
+
+    <string name="note_br_restaurant" formatted="false">۱۰٪ حق سرویس معمولاً روی قبض هست؛ مبلغ اضافه اختیاری است.</string>
+    <string name="note_br_delivery">۲ تا ۵ رئال نقد یا از طریق برنامه.</string>
+    <string name="note_br_takeout">بدون انعام.</string>
+    <string name="note_br_foodtruck">باقی پول را نگه دارید.</string>
+    <string name="note_br_groceries">۲ تا ۵ رئال برای کمک‌کارهای چرخ خرید.</string>
+    <string name="note_br_bar" formatted="false">۱۰٪ حق سرویس روی صورت‌حساب استاندارد است.</string>
+
+    <string name="note_ca_restaurant" formatted="false">۱۵٪ تا ۲۰٪ برای سرویس سر میز استاندارد است.</string>
+    <string name="note_ca_delivery" formatted="false">۱۰٪ تا ۱۵٪ از طریق برنامه یا نقدی.</string>
+    <string name="note_ca_takeout">گزینه اختیاری انعام روی دستگاه کارت‌خوان.</string>
+    <string name="note_ca_foodtruck" formatted="false">گزینه ۱۰٪ یا ظرف انعام.</string>
+    <string name="note_ca_groceries">بدون انعام.</string>
+    <string name="note_ca_bar" formatted="false">۱ تا ۲ دلار به ازای هر نوشیدنی یا ۱۵٪ تا ۲۰٪ روی قبض.</string>
+
+    <string name="note_cn_restaurant" formatted="false">انعام مرسوم نیست؛ در هتل‌های لوکس ۱۰٪ حق سرویس وجود دارد.</string>
+    <string name="note_cn_delivery">انعام انتظار نمی‌رود.</string>
+    <string name="note_cn_takeout">بدون انعام.</string>
+    <string name="note_cn_foodtruck">بدون انعام.</string>
+    <string name="note_cn_groceries">بدون انعام.</string>
+    <string name="note_cn_bar">بدون انعام.</string>
+
+    <string name="note_co_restaurant" formatted="false">۱۰٪ انعام داوطلبانه معمولاً روی قبض درج می‌شود.</string>
+    <string name="note_co_delivery">۲٬۰۰۰ تا ۵٬۰۰۰ پزو نقد به پیک.</string>
+    <string name="note_co_takeout">مرسوم نیست.</string>
+    <string name="note_co_foodtruck">فقط برای سرویس خوب.</string>
+    <string name="note_co_groceries">پول خرد برای بسته‌بندها.</string>
+    <string name="note_co_bar" formatted="false">۱۰٪ اضافه یا رُند می‌شود.</string>
+
+    <string name="note_dk_restaurant" formatted="false">حق سرویس طبق قانون روی قبض لحاظ شده؛ انعام نادر است.</string>
+    <string name="note_dk_delivery">به‌ندرت انتظار می‌رود.</string>
+    <string name="note_dk_takeout">بدون انعام.</string>
+    <string name="note_dk_foodtruck">بدون انعام.</string>
+    <string name="note_dk_groceries">بدون انعام.</string>
+    <string name="note_dk_bar">استاندارد انعام وجود ندارد.</string>
+
+    <string name="note_eg_restaurant" formatted="false">بخشش (۱۰٪ تا ۱۵٪) مرسوم است؛ پول نقد روی میز بگذارید.</string>
+    <string name="note_eg_delivery">۱۰ تا ۲۰ پوند مصر نقد به پیک.</string>
+    <string name="note_eg_takeout">پول خرد قدردانی می‌شود.</string>
+    <string name="note_eg_foodtruck">پول خرد را رُند کنید.</string>
+    <string name="note_eg_groceries">۵ تا ۱۰ پوند مصر برای بسته‌بندها.</string>
+    <string name="note_eg_bar" formatted="false">۱۰٪ تا ۱۵٪ در سالن‌ها.</string>
+
+    <string name="note_fr_restaurant" formatted="false">سرویس شامل است (۱۵٪ طبق قانون)؛ برای سرویس عالی رُند کنید یا ۱ تا ۲ یورو بگذارید.</string>
+    <string name="note_fr_delivery">۱ تا ۲ یورو نقد برای پیک.</string>
+    <string name="note_fr_takeout">بدون انعام.</string>
+    <string name="note_fr_foodtruck">به یوروی بعدی رُند کنید.</string>
+    <string name="note_fr_groceries">بدون انعام.</string>
+    <string name="note_fr_bar">پول خرد را رُند کنید.</string>
+
+    <string name="note_de_restaurant" formatted="false">مبلغ را (۵٪ تا ۱۰٪) رُند کنید و قبل از پرداخت جمع را به گارسون بگویید.</string>
+    <string name="note_de_delivery">۱ تا ۲ یورو نقد مستقیماً به پیک.</string>
+    <string name="note_de_takeout">پول خرد در ظرف انعام اختیاری است.</string>
+    <string name="note_de_foodtruck">رُند کردن به یوروی بعدی استاندارد است.</string>
+    <string name="note_de_groceries">در سوپرمارکت‌ها انعام نیست.</string>
+    <string name="note_de_bar">به یوروی بعدی رُند کنید یا کمی پول خرد اضافه کنید.</string>
+
+    <string name="note_in_restaurant" formatted="false">قبض را برای حق سرویس (۵٪ تا ۱۰٪) بررسی کنید؛ در غیر این صورت ۱۰٪ نقد بدهید.</string>
+    <string name="note_in_delivery">۲۰ تا ۵۰ روپیه انعام به پیک مورد قدردانی است.</string>
+    <string name="note_in_takeout">انعام کم در ظرف اختیاری است.</string>
+    <string name="note_in_foodtruck">به نزدیک‌ترین ۱۰ یا ۵۰ روپیه رُند کنید.</string>
+    <string name="note_in_groceries">۲۰ تا ۵۰ روپیه برای بسته‌بندها یا کمک‌کارها.</string>
+    <string name="note_in_bar" formatted="false">اگر حق سرویس نباشد، ۱۰٪ انعام روی قبض نوشیدنی.</string>
+
+    <string name="note_id_restaurant" formatted="false">در مناطق گردشگری (بالی) رُند کنید یا ۵٪ تا ۱۰٪ بدهید.</string>
+    <string name="note_id_delivery">۵٬۰۰۰ تا ۱۰٬۰۰۰ روپیه اندونزی نقد یا از طریق برنامه.</string>
+    <string name="note_id_takeout">انتظار نمی‌رود.</string>
+    <string name="note_id_foodtruck">در وارونگ‌ها رُند کنید.</string>
+    <string name="note_id_groceries">سکه کم برای نگهبانان پارکینگ.</string>
+    <string name="note_id_bar">در کلاب‌های ساحلی رُند کنید.</string>
+
+    <string name="note_ie_restaurant" formatted="false">ابتدا حق سرویس را بررسی کنید؛ ۱۰٪ تا ۱۵٪ در سرویس سر میز معمول است.</string>
+    <string name="note_ie_delivery">رُند کردن یا ۱ تا ۲ یورو برای تحویل غذا.</string>
+    <string name="note_ie_takeout">نیازی نیست.</string>
+    <string name="note_ie_foodtruck">نیازی نیست.</string>
+    <string name="note_ie_groceries">بدون انعام.</string>
+    <string name="note_ie_bar">در پاب‌ها مگر با سرویس سر میز نادر است.</string>
+
+    <string name="note_it_restaurant">هزینه میز (کوپرتو) رایج است؛ برای سرویس خوب رُند کنید یا نفری ۱ تا ۲ یورو بدهید.</string>
+    <string name="note_it_delivery">۱ تا ۲ یورو نقد.</string>
+    <string name="note_it_takeout">بدون انعام.</string>
+    <string name="note_it_foodtruck">رُند کنید.</string>
+    <string name="note_it_groceries">بدون انعام.</string>
+    <string name="note_it_bar">سکه کوچک روی پیشخوان برای اسپرسو.</string>
+
+    <string name="note_jp_restaurant">انعام عجیب یا بی‌ادبانه تلقی می‌شود؛ سرویس عالی استاندارد همیشگی است.</string>
+    <string name="note_jp_delivery">انعام ندهید؛ تشکر محترمانه کافی است.</string>
+    <string name="note_jp_takeout">بدون انعام.</string>
+    <string name="note_jp_foodtruck">پرداخت دقیق ترجیح دارد؛ بدون انعام.</string>
+    <string name="note_jp_groceries">بدون انعام.</string>
+    <string name="note_jp_bar">بدون انعام؛ ممکن است هزینه نشستن (اوتوشی) محاسبه شود.</string>
+
+    <string name="note_mx_restaurant" formatted="false">۱۰٪ تا ۱۵٪ انعام مرسوم است؛ قبل از بستن قبض نقد یا با کارت بپردازید.</string>
+    <string name="note_mx_delivery">۲۰ تا ۵۰ پزو نقد به پیک.</string>
+    <string name="note_mx_takeout">ظرف انعام اختیاری.</string>
+    <string name="note_mx_foodtruck">پول خرد در جعبه انعام.</string>
+    <string name="note_mx_groceries">۵ تا ۱۰ پزو برای بسته‌بندها.</string>
+    <string name="note_mx_bar" formatted="false">۱۰٪ تا ۱۵٪ در هر دور یا روی کل قبض.</string>
+
+    <string name="note_nl_restaurant" formatted="false">سرویس لحاظ شده اما رُند کردن (۵٪ تا ۱۰٪) بسیار رایج است.</string>
+    <string name="note_nl_delivery">رُند کردن یا ۱ تا ۲ یورو مورد قدردانی پیک‌هاست.</string>
+    <string name="note_nl_takeout">مرسوم نیست.</string>
+    <string name="note_nl_foodtruck">پول خرد اختیاری.</string>
+    <string name="note_nl_groceries">بدون انعام.</string>
+    <string name="note_nl_bar">باقی پول را نگه دارید.</string>
+
+    <string name="note_nz_restaurant" formatted="false">انتظار انعام نیست؛ دستمزدها بالاست.</string>
+    <string name="note_nz_delivery">اختیاری در برنامه‌ها (۲ تا ۵ دلار).</string>
+    <string name="note_nz_takeout">بدون انعام.</string>
+    <string name="note_nz_foodtruck">بدون انعام.</string>
+    <string name="note_nz_groceries">بدون انعام.</string>
+    <string name="note_nz_bar">استاندارد انعام وجود ندارد.</string>
+
+    <string name="note_no_restaurant" formatted="false">حق سرویس طبق قانون لحاظ شده؛ انعام (۵٪ تا ۱۰٪) اختیاری است.</string>
+    <string name="note_no_delivery">اختیاری از طریق برنامه‌های غذا.</string>
+    <string name="note_no_takeout">انعام انتظار نمی‌رود.</string>
+    <string name="note_no_foodtruck">بدون انعام.</string>
+    <string name="note_no_groceries">بدون انعام.</string>
+    <string name="note_no_bar">برای سرویس خوب مبلغ را رُند کنید.</string>
+
+    <string name="note_sg_restaurant" formatted="false">۱۰٪ حق سرویس و ۹٪ مالیات (GST) روی قبض لحاظ شده است.</string>
+    <string name="note_sg_delivery">اختیاری ۲ تا ۵ دلار سنگاپور.</string>
+    <string name="note_sg_takeout">بدون انعام.</string>
+    <string name="note_sg_foodtruck">مراکز هاوکر مطلقاً انعام قبول نمی‌کنند.</string>
+    <string name="note_sg_groceries">بدون انعام.</string>
+    <string name="note_sg_bar">حق سرویس در صورت‌حساب لحاظ شده است.</string>
+
+    <string name="note_za_restaurant" formatted="false">۱۰٪ حداقل استاندارد برای خدمات مناسب است.</string>
+    <string name="note_za_delivery">رُند کردن یا ۱۰ تا ۲۰ رند مورد قدردانی پیک‌هاست.</string>
+    <string name="note_za_takeout">مرسوم نیست.</string>
+    <string name="note_za_foodtruck">مرسوم نیست.</string>
+    <string name="note_za_groceries">۵ تا ۱۰ رند برای نگهبانان پارکینگ و بسته‌بندها.</string>
+    <string name="note_za_bar" formatted="false">رُند کنید یا ۱۰٪ روی صورت‌حساب.</string>
+
+    <string name="note_kr_restaurant">فرهنگ انعام وجود ندارد؛ خدمات باکیفیت شامل قیمت است.</string>
+    <string name="note_kr_delivery">بدون انعام.</string>
+    <string name="note_kr_takeout">بدون انعام.</string>
+    <string name="note_kr_foodtruck">بدون انعام.</string>
+    <string name="note_kr_groceries">بدون انعام.</string>
+    <string name="note_kr_bar">بدون انعام.</string>
+
+    <string name="note_es_restaurant" formatted="false">انعام داوطلبانه است؛ در رستوران مبلغ را رُند کنید یا ۵٪ تا ۱۰٪ بگذارید.</string>
+    <string name="note_es_delivery">۱ یورو نقد قدردانی می‌شود.</string>
+    <string name="note_es_takeout">بدون انعام.</string>
+    <string name="note_es_foodtruck">رُند کنید.</string>
+    <string name="note_es_groceries">بدون انعام.</string>
+    <string name="note_es_bar">پول خرد روی نعلبکی گذاشته می‌شود.</string>
+
+    <string name="note_se_restaurant" formatted="false">حق سرویس شامل است؛ انعام کاملاً اختیاری است.</string>
+    <string name="note_se_delivery">انتظار نمی‌رود.</string>
+    <string name="note_se_takeout">بدون انعام.</string>
+    <string name="note_se_foodtruck">بدون انعام.</string>
+    <string name="note_se_groceries">بدون انعام.</string>
+    <string name="note_se_bar">انتظار نمی‌رود.</string>
+
+    <string name="note_ch_restaurant" formatted="false">سرویس طبق قانون لحاظ شده؛ رُند کردن (۵٪ تا ۱۰٪) عادی است.</string>
+    <string name="note_ch_delivery">توسط پیک‌ها قدردانی می‌شود.</string>
+    <string name="note_ch_takeout">مرسوم نیست.</string>
+    <string name="note_ch_foodtruck">مرسوم نیست.</string>
+    <string name="note_ch_groceries">بدون انعام.</string>
+    <string name="note_ch_bar">به نزدیک‌ترین فرانک رُند کنید.</string>
+
+    <string name="note_th_restaurant" formatted="false">۲۰ تا ۵۰ بات یا ۱۰٪ در مکان‌های مجلل؛ پول خرد در جاهای عادی.</string>
+    <string name="note_th_delivery">۲۰ تا ۴۰ بات نقد به پیک.</string>
+    <string name="note_th_takeout">پول خرد بگذارید.</string>
+    <string name="note_th_foodtruck">پول خرد در ظرف انعام.</string>
+    <string name="note_th_groceries">انعام انتظار نمی‌رود.</string>
+    <string name="note_th_bar">۲۰ تا ۵۰ بات در هر دور یا سکه‌ها را بگذارید.</string>
+
+    <string name="note_tr_restaurant" formatted="false">۵٪ تا ۱۰٪ انعام نقدی روی میز (نه با کارت).</string>
+    <string name="note_tr_delivery">۲۰ تا ۵۰ لیر نقد به پیک.</string>
+    <string name="note_tr_takeout">صندوق انعام کنار پیشخوان.</string>
+    <string name="note_tr_foodtruck">رُند کردن کافی است.</string>
+    <string name="note_tr_groceries">۱۰ تا ۲۰ لیر در صورت کمک در حمل کیسه.</string>
+    <string name="note_tr_bar" formatted="false">رُند کنید یا ۱۰٪ در هر دور.</string>
+
+    <string name="note_ua_bar" formatted="false">۱۰٪ انعام در بارها و پاب‌ها استاندارد است.</string>
+
+    <string name="note_us_restaurant" formatted="false">انعام عملاً الزامی است (۱۵٪ تا ۲۰٪)؛ درآمد کارکنان به انعام وابسته است.</string>
+    <string name="note_us_delivery" formatted="false">انعام ۱۰٪ تا ۱۵٪ به پیک از طریق برنامه یا نقدی استاندارد است.</string>
+    <string name="note_us_takeout">صفحه پرداخت انعام پیشنهاد می‌دهد ولی کاملاً اختیاری است.</string>
+    <string name="note_us_foodtruck">ظرف انعام یا گزینه روی صفحه پرداخت رایج است.</string>
+    <string name="note_us_groceries">اختیاری برای بسته‌بندها یا تحویل در خودرو (۲ تا ۵ دلار).</string>
+    <string name="note_us_bar" formatted="false">۱ تا ۲ دلار به ازای هر نوشیدنی یا ۱۵٪ تا ۲۰٪ روی قبض.</string>
+
+    <string name="note_ae_restaurant" formatted="false">حق سرویس معمولاً لحاظ شده؛ ۱۰٪ تا ۱۵٪ انعام اضافه مرسوم است.</string>
+    <string name="note_ae_delivery">۵ تا ۱۰ درهم نقد یا از طریق برنامه.</string>
+    <string name="note_ae_takeout">مرسوم نیست.</string>
+    <string name="note_ae_foodtruck">مرسوم نیست.</string>
+    <string name="note_ae_groceries">۵ تا ۱۰ درهم برای کمک‌کارها.</string>
+    <string name="note_ae_bar" formatted="false">رُند کنید یا ۱۰٪ در سالن‌های لوکس.</string>
+
+    <string name="note_gb_restaurant" formatted="false">قبض را برای ۱۲٫۵٪ حق سرویس اختیاری بررسی کنید؛ در نبود آن ۱۰٪ تا ۱۵٪ بدهید.</string>
+    <string name="note_gb_delivery">۱ تا ۲ پوند نقد یا انعام درون‌برنامه‌ای رایج است.</string>
+    <string name="note_gb_takeout">ظرف پول خرد اختیاری.</string>
+    <string name="note_gb_foodtruck">ظرف انعام اختیاری.</string>
+    <string name="note_gb_groceries">بدون انعام.</string>
+    <string name="note_gb_bar">به‌ندرت انتظار می‌رود مگر با سرویس سر میز.</string>
+
+    <!-- Text-to-Speech (TTS) accessibility strings for Senior Mode -->
+    <string name="tts_tap_to_read">برای شنیدن جمع کل محاسبه‌شده ضربه بزنید</string>
+    <string name="tts_tap_to_speak_label">برای شنیدن ضربه بزنید</string>
+    <string name="tts_speaking_now">در حال خواندن جمع کل</string>
+
+    <!-- Cultural Tipping Tip FAB and Modal strings -->
+    <string name="cultural_tip_fab_desc">نکته فرهنگی انعام برای %s</string>
+    <string name="cultural_tip_dialog_title">آداب انعام دادن</string>
+    <string name="cultural_tip_understood">متوجه شدم</string>
+    <string name="cultural_tip_view_country_details">مشاهده همه کشورها</string>
+    <string name="unlock_global_explorer_countdown">%d ضربه دیگر تا باز شدن کاوشگر جهانی</string>
+    <string name="unlock_global_explorer_countdown_one">۱ ضربه دیگر تا باز شدن کاوشگر جهانی</string>
+    <string name="unlock_global_explorer_success">🎉 راز کشف شد! انتخابگر جهانی کشورها باز شد</string>
+
+    <!-- General Labels -->
+    <string name="bill_input_label">صورت‌حساب</string>
+    <string name="split_bill_label">تقسیم</string>
+
+    <!-- Coach marks & Onboarding -->
+    <string name="senior_mode_subtitle">حالت دسترس‌پذیری با کنتراست بالا</string>
+    <string name="senior_mode_explanation">دکمه‌ها را بزرگ‌تر، کنتراست را بیشتر و محاسبات را با صدای بلند قرائت می‌کند.</string>
+    <string name="quick_add_title">دکمه‌های افزودن سریع</string>
+    <string name="quick_add_subtitle">سرعت ورود مبلغ را بالا ببرید</string>
+    <string name="quick_add_description">برچسب‌های مبلغ مانند +$5، +$10 یا +$50 را بزنید تا مبالغ رایج را بدون تایپ اضافه کنید.</string>
+    <string name="coach_step_history_title">تاریخچه انعام و تنظیمات</string>
+    <string name="coach_step_history_subtitle">انعام‌های ذخیره‌شده را هر زمان ببینید</string>
+    <string name="coach_step_history_desc">به محاسبات قبلی دسترسی داشته باشید، اعلان‌های ذخیره را تنظیم کنید و این راهنما را هر زمان دوباره اجرا کنید.</string>
+
+    <!-- DataStore Tip History & Save Prompt Strings -->
+    <string name="save_tip_title">آیا می‌خواهید ذخیره شود؟</string>
+    <string name="save_tip_message">این محاسبه انعام را در تاریخچه ذخیره کنید تا بعداً ببینید یا بارگذاری کنید.</string>
+    <string name="save_button_confirm">ذخیره انعام</string>
+    <string name="save_button_dismiss">ذخیره نشود</string>
+    <string name="tip_saved_snackbar">محاسبه انعام در تاریخچه ذخیره شد</string>
+    <string name="history_button_label">تاریخچه</string>
+    <string name="history_title">تاریخچه انعام</string>
+    <string name="history_empty_state">هنوز محاسبه‌ای ذخیره نشده است</string>
+    <string name="history_clear_all">پاک کردن همه</string>
+    <string name="history_load_action">بارگذاری</string>
+    <string name="history_delete_item">حذف</string>
+    <string name="save_prompt_setting_title">اعلان ذخیره</string>
+    <string name="save_prompt_toggle_label">پرسش برای ذخیره:</string>
+    <string name="save_prompt_always_mode">همیشه</string>
+    <string name="save_prompt_never_mode">هرگز</string>
+    <string name="tutorial_toggle_label">راهنما هنگام اجرا:</string>
+    <string name="tutorial_toggle_always">همیشه</string>
+    <string name="tutorial_toggle_never">هرگز</string>
+    <string name="save_to_history_action">ذخیره در تاریخچه</string>
+
+    <!-- Settings Sheet Strings -->
+    <string name="settings_title">تنظیمات</string>
+    <string name="settings_section_appearance">ظاهر</string>
+    <string name="settings_theme_title">پوسته</string>
+    <string name="settings_theme_system">سیستم</string>
+    <string name="settings_theme_light">روشن</string>
+    <string name="settings_theme_dark">تیره</string>
+    <string name="settings_theme_system_desc">پیروی از تنظیمات سیستم دستگاه</string>
+    <string name="settings_theme_light_desc">همیشه استفاده از پوسته روشن</string>
+    <string name="settings_theme_dark_desc">همیشه استفاده از پوسته تیره</string>
+    <string name="settings_dark_mode_title">پوسته تیره</string>
+    <string name="settings_dark_mode_desc">جابه‌جایی بین پوسته‌های بصری روشن و تیره</string>
+    <string name="settings_section_records">سوابق و تاریخچه</string>
+    <string name="settings_history_title">تاریخچه محاسبه انعام</string>
+    <string name="settings_history_desc">بررسی، بارگذاری مجدد یا پاک کردن محاسبات قبلی</string>
+    <string name="settings_section_language">زبان و منطقه</string>
+    <string name="settings_language_title">انتخاب زبان</string>
+    <string name="settings_language_desc">متون بومی‌سازی‌شده آفلاین و استانداردهای ارزی</string>
+    <string name="settings_section_accessibility">دسترس‌پذیری و راهنماها</string>
+    <string name="settings_senior_mode_title">حالت دسترس‌پذیری سالمندان</string>
+    <string name="settings_senior_mode_desc">دکمه‌های بزرگ‌تر، کنتراست بالا و خوانش صوتی</string>
+    <string name="settings_tutorial_title">راهنمای امکانات و آموزش</string>
+    <string name="settings_tutorial_desc">آموزش استفاده از حالت سالمندان، افزودن سریع و تاریخچه</string>
+    <string name="settings_restart_tutorial">اجرای مجدد آموزش</string>
+    <string name="settings_save_prompt_title">پرسش برای ذخیره انعام</string>
+    <string name="settings_save_prompt_desc">هنگام بازنشانی یا اشتراک‌گذاری، برای ذخیره محاسبات سوال شود</string>
+    <string name="settings_footer_info">Locus • ۱۰۰٪ آفلاین و خصوصی • ذخیره‌سازی امن دستگاه</string>
+
+    <!-- Coach Mark Navigation & Additional UI Strings -->
+    <string name="coach_step_counter">مرحله %1$d از %2$d</string>
+    <string name="coach_skip">رد شدن</string>
+    <string name="coach_back">قبلی</string>
+    <string name="coach_next">بعدی</string>
+    <string name="coach_got_it">متوجه شدم!</string>
+    <string name="countries_count_label">%d کشور</string>
+    <string name="active_location_label">موقعیت فعال</string>
+    <string name="search_action">جستجو</string>
+    <string name="clear_search_action">پاک کردن جستجو</string>
+    <string name="selected_indicator">انتخاب‌شده</string>
+    <string name="history_entry_single">۱ مورد</string>
+    <string name="history_entries_count">%d مورد</string>
+    <string name="history_split_people_format">%1$s: %2$d نفر</string>
+    <string name="per_person_amount_format">%s / نفر</string>
+    <string name="each_pays_amount_format">سهم هر نفر %s</string>
+    <string name="loaded_calculation_toast">محاسبه برای %s بارگذاری شد</string>
+    <string name="quick_add_content_desc">افزودن %s به صورت‌حساب</string>
+    <string name="total_calculation_desc">محاسبه کل</string>
+    <string name="active_language_mode_desc">حالت زبان فعال</string>
+    <string name="selected_language_desc">زبان انتخاب‌شده</string>
+    <string name="senior_split_solo">۱ نفر</string>
+    <string name="senior_split_people">%d نفر</string>
+    <string name="country_matrix_rest_format">%1$s • %2$s: %3$s</string>
+
+    <!-- Localized Tip Badge Labels -->
+    <string name="tip_badge_round_up">رُند کردن</string>
+    <string name="tip_badge_small_change">پول خرد</string>
+    <string name="tip_badge_change">باقی پول</string>
+    <string name="tip_badge_small_coins">سکه خرد</string>
+    <string name="tip_badge_small_bill">اسکناس کوچک</string>
+    <string name="tip_badge_large_bill">اسکناس درشت</string>
+    <string name="tip_badge_base_change">خرد پایه</string>
+    <string name="tip_badge_per_drink">برای هر نوشیدنی</string>
+    <string name="tip_badge_drink">نوشیدنی</string>
+
+    <!-- Tablet Currency Converter Strings -->
+    <string name="tablet_currency_converter_label">نمایش به %1$s</string>
+    <string name="tablet_currency_converter_rate">1 %1$s ≈ %2$s %3$s</string>
+    <string name="tablet_currency_converter_offline">نرخ مرجع آفلاین</string>
+    <string name="tablet_currency_swap_action">جابه‌جایی %1$s ↔ %2$s</string>
+
+    <!-- Developer & Debug Tools -->
+    <string name="settings_section_debug">ابزارهای توسعه‌دهنده و اشکال‌زدایی</string>
+    <string name="settings_force_rtl_title">اجبار چیدمان راست‌به‌چپ (RTL)</string>
+    <string name="settings_force_rtl_desc">آینه‌کردن رابط کاربری از راست به چپ برای آزمایش فارسی و عربی</string>
+</resources>

@@ -37,8 +37,9 @@
     <string name="reset_calculator">СБРОСИТЬ</string>
     <string name="search_country_placeholder">Поиск страны, ISO (напр. RU, Япония)...</string>
     <string name="select_language_title">Выберите язык</string>
-    <string name="auto_language_option">Автоматическое офлайн-определение</string>
-    <string name="auto_language_sub">Язык системы и офлайн-карта стран</string>
+    <string name="search_language_placeholder">Поиск языка или кода ISO...</string>
+    <string name="no_language_found">Подходящий язык не найден</string>
+    <string name="languages_count_label">%d языков</string>
     <string name="close_button">Закрыть</string>
     <string name="solo_person">1 человек (один)</string>
     <string name="people_sharing">Разделено на %d чел.</string>
@@ -463,4 +464,9 @@
     <string name="tablet_currency_converter_rate">1 %1$s ≈ %2$s %3$s</string>
     <string name="tablet_currency_converter_offline">Офлайн ориентировочный курс</string>
     <string name="tablet_currency_swap_action">Поменять %1$s ↔ %2$s</string>
+
+    <!-- Developer & Debug Tools -->
+    <string name="settings_section_debug">Инструменты разработчика и отладки</string>
+    <string name="settings_force_rtl_title">Принудительный RTL-макет</string>
+    <string name="settings_force_rtl_desc">Отразить интерфейс справа налево для проверки арабского и фарси</string>
 </resources>

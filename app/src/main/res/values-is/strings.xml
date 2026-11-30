@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Locus</string>
+    <string name="service_restaurant">Veitingastaður</string>
+    <string name="service_delivery">Heimsending</string>
+    <string name="service_takeout">Sótt</string>
+    <string name="service_foodtruck">Matarvagn</string>
+    <string name="service_groceries">Matvörur</string>
+    <string name="service_bar">Bar</string>
+    <string name="bill_amount">Reikningur</string>
+    <string name="enter_bill_amount">SLÁÐU INN UPPHÆÐ REIKNINGS</string>
+    <string name="custom_percentage">Sérsniðin þjórfé %</string>
+    <string name="tip_percent">Þjórfé í prósentum</string>
+    <string name="senior_mode_title">Eldri borgara hamur</string>
+    <string name="senior_mode_desc">Risastórir hnappar &amp; mjög stór texti</string>
+    <string name="standard_tip">Venjulegt</string>
+    <string name="generous_tip">Ríflegt</string>
+    <string name="extremely_generous_tip">Mjög ríflegt</string>
+    <string name="legend_tip">Goðsögn</string>
+    <string name="angel_tip">Englaþjórfé</string>
+    <string name="split_bill">Skipta reikningi</string>
+    <string name="number_of_people">Fjöldi manna</string>
+    <string name="calculated_tip">Þjórfé</string>
+    <string name="calculated_total">Samtals</string>
+    <string name="split_share">Hver greiðir</string>
+    <string name="total_bill_label">Samtals</string>
+    <string name="tip_amount_label">Þjórfé</string>
+    <string name="each_pays_label">Hver greiðir</string>
+    <string name="service_category">Þjónustuflokkur</string>
+    <string name="select_service_category">VELDU ÞJÓNUSTUFLOKK</string>
+    <string name="haptic_state">Snertititringur</string>
+    <string name="clear_button">Hreinsa allt</string>
+    <string name="round_up">Námunda upp</string>
+    <string name="round_down">Námunda niður</string>
+    <string name="custom_slider">Sérsniðin prósentutala</string>
+    <string name="calculated_totals">ÚTREIKNAÐAR UPPHÆÐIR</string>
+    <string name="reset_calculator">ENDURSTILLA REIKNIVÉL</string>
+    <string name="search_country_placeholder">Leita eftir nafni, ISO (t.d. IS, Japan)...</string>
+    <string name="select_language_title">Veldu tungumál</string>
+    <string name="search_language_placeholder">Leita að tungumáli eða ISO-kóða...</string>
+    <string name="no_language_found">Ekkert samsvarandi tungumál fannst</string>
+    <string name="languages_count_label">%d tungumál</string>
+    <string name="close_button">Loka</string>
+    <string name="solo_person">1 manneskja (Ein)</string>
+    <string name="people_sharing">%d manneskjur deila</string>
+    <string name="tipping_tiers_header">ÞJÓRFÉSTIG FYRIR %s</string>
+    <string name="select_currency">VELDU GJALDMIÐIL</string>
+    <string name="all_currencies">Allir (%d)</string>
+    <string name="more_currencies">+ Fleiri...</string>
+    <string name="global_currencies_title">Alþjóðlegir gjaldmiðlar</string>
+    <string name="currencies_count">%d gjaldmiðlar</string>
+    <string name="search_currency_placeholder">Leita að gjaldmiðli, kóða eða landi...</string>
+    <string name="no_currency_found">Enginn samsvarandi gjaldmiðill fannst</string>
+    <string name="select_country_title">Veldu land</string>
+    <string name="regional_matrices_count">192 lönd &amp; svæðisbundnar leiðbeiningar</string>
+    <string name="culture_advice">Menningarráð</string>
+    <string name="iso_label">ISO: %1$s • Stefna: %2$s</string>
+    <string name="selected_toast">Valdi %1$s (%2$s)</string>
+    <string name="toggle_senior_mode">Skipta yfir í hábjartan eldri borgara ham</string>
+    <string name="toggle_theme_mode">Skipta um þemaham</string>
+    <string name="app_description_semantic">Locus, aðgengilega alþjóðlega þjórféreiknivélin</string>
+    <string name="passport_logo_desc">Vegabréfsmerki forritsins</string>
+    <string name="decrease_people">Fækka fólki</string>
+    <string name="increase_people">Fjölga fólki</string>
+    <string name="back_to_calculator">Til baka í reiknivél</string>
+    <string name="share_bill_summary">Deila samantekt</string>
+    <string name="share_bill_summary_title">Samantekt reiknings</string>
+    <string name="tip_calculation_desc">Samtals reikningur: %1$s. Þjórfé er %2$s. Hver manneskja greiðir %3$s</string>
+
+    <string name="service_restaurants">Veitingastaðir</string>
+    <string name="tier_standard">Venjulegt</string>
+    <string name="tier_generous">Ríflegt</string>
+    <string name="tier_legend">Goðsögn</string>
+    <string name="tier_mvp">Englaþjórfé</string>
+
+    <!-- Matrix & Country Tipping Notes -->
+    <string name="note_default_guideline">Staðlaðar leiðbeiningar um þjórfé gilda.</string>
+    <string name="note_matrix_a_restaurant">Þjórfé er mjög ætlast til; reiðufé er best.</string>
+    <string name="note_matrix_a_delivery">Réttu bílstjóranum reiðufé beint.</string>
+    <string name="note_matrix_a_takeout">Ekki ætlast til þegar sótt er við afgreiðsluborð.</string>
+    <string name="note_matrix_a_foodtruck">Valfrjáls þjórfékrukka.</string>
+    <string name="note_matrix_a_groceries">Pökkunaraðilar starfa oft eingöngu fyrir þjórfé.</string>
+    <string name="note_matrix_a_bar">Þjórfé fyrir hverja umferð eða á lokareikning.</string>
+
+    <string name="note_matrix_b_restaurant">Venjuleg vænting við borðþjónustu.</string>
+    <string name="note_matrix_b_delivery">Sendlar kunna að meta lítið þjórfé.</string>
+    <string name="note_matrix_b_takeout">Valfrjáls þjórfékrukka.</string>
+    <string name="note_matrix_b_foodtruck">Algengt að námunda upp.</string>
+    <string name="note_matrix_b_groceries">Engin venja fyrir þjórfé inni í verslunum.</string>
+    <string name="note_matrix_b_bar">Skildu klink eftir á borðinu.</string>
+
+    <string name="note_matrix_c_restaurant">Þjónustugjald er innifalið; þjórfé er bónus.</string>
+    <string name="note_matrix_c_delivery">Algengt í slæmu veðri.</string>
+    <string name="note_matrix_c_takeout">Engin vænting þegar sótt er.</string>
+    <string name="note_matrix_c_foodtruck">Aðeins námundað upp.</string>
+    <string name="note_matrix_c_groceries">Mjög óalgengt.</string>
+    <string name="note_matrix_c_bar">Klink skilið eftir á barborðinu.</string>
+
+    <string name="note_matrix_d_restaurant">Þjórfé er óalgengt eða talið ruglingslegt; góð þjónusta er sjálfsögð.</string>
+    <string name="note_matrix_d_delivery">Ekkert þjórfé vænst.</string>
+    <string name="note_matrix_d_takeout">Ekkert þjórfé vænst.</string>
+    <string name="note_matrix_d_foodtruck">Ekkert þjórfé vænst.</string>
+    <string name="note_matrix_d_groceries">Ekkert þjórfé vænst.</string>
+    <string name="note_matrix_d_bar">Ekkert þjórfé vænst.</string>
+
+    <string name="note_matrix_e_restaurant">Baksheesh er hefðbundið; skildu reiðufé eftir á borðinu.</string>
+    <string name="note_matrix_e_delivery">Sendlar búast við reiðufé í hönd.</string>
+    <string name="note_matrix_e_takeout">Þjórfékassi við afgreiðsluborð.</string>
+    <string name="note_matrix_e_foodtruck">Metið þegar námundað er upp.</string>
+    <string name="note_matrix_e_groceries">Aðstoðarmenn lifa á þessu þjórfé.</string>
+    <string name="note_matrix_e_bar">Vel metið í setustofum hótela.</string>
+
+    <!-- Custom Country Notes -->
+    <string name="note_al_restaurant" formatted="false">Þjórfé er mjög vel þegið og verður sífellt algengara á ferðamannasvæðum.</string>
+    <string name="note_al_delivery">Reiðufé í þjórfé til bílstjóra er mjög velkomið.</string>
+    <string name="note_al_takeout">Ekki ætlast til þegar sótt er.</string>
+    <string name="note_al_foodtruck">Þjórfékrukkur eru valfrjálsar.</string>
+    <string name="note_al_groceries">Engin þjórféhefð.</string>
+    <string name="note_al_bar">Haltu afganginum eða námundaðu upp.</string>
+
+    <string name="note_ar_restaurant" formatted="false">10% þjórfé í reiðufé er venja; reiðufé ákjósanlegra vegna verðbólgu.</string>
+    <string name="note_ar_delivery" formatted="false">5% - 10% í reiðufé til sendils.</string>
+    <string name="note_ar_takeout">Ekki ætlast til.</string>
+    <string name="note_ar_foodtruck">Smáklink í þjórfékrukkuna.</string>
+    <string name="note_ar_groceries">Litlir seðlar fyrir pokapakkara.</string>
+    <string name="note_ar_bar" formatted="false">Námunda upp eða 10% á reikning.</string>
+
+    <string name="note_au_restaurant" formatted="false">Þjórfé er ekki hefð vegna hárra launa; 10% fyrir framúrskarandi þjónustu.</string>
+    <string name="note_au_delivery">Valfrjálst $2 - $5 fyrir sendingu í slæmu veðri.</string>
+    <string name="note_au_takeout">Ekkert þjórfé ætlast til.</string>
+    <string name="note_au_foodtruck">Valfrjáls þjórfékrukka.</string>
+    <string name="note_au_groceries">Ekkert þjórfé.</string>
+    <string name="note_au_bar">Ekkert þjórfé þarf; allt í lagi að skilja afgang eftir.</string>
+
+    <string name="note_at_restaurant" formatted="false">Ætlast er til þjórfés; námundaðu upp eða bættu 5% - 10% við reikninginn.</string>
+    <string name="note_at_delivery">Reiðufé beint til bílstjóra er best (1-2 €).</string>
+    <string name="note_at_takeout">Ekki ætlast til við afgreiðsluborð.</string>
+    <string name="note_at_foodtruck">Námundaðu smáklink upp.</string>
+    <string name="note_at_groceries">Ekkert þjórfé.</string>
+    <string name="note_at_bar">Námundaðu upp í næstu evru.</string>
+
+    <string name="note_be_restaurant" formatted="false">Þjónustugjald er innifalið að lögum; þjórfé (5% - 10%) fyrir framúrskarandi þjónustu.</string>
+    <string name="note_be_delivery">Vel metið í slæmu veðri eða fyrir hraða sendingu (1-2 €).</string>
+    <string name="note_be_takeout">Ekki ætlast til.</string>
+    <string name="note_be_foodtruck">Ekki ætlast til.</string>
+    <string name="note_be_groceries">Ekkert þjórfé.</string>
+    <string name="note_be_bar">Lítið aukaklink er velkomið.</string>
+
+    <string name="note_br_restaurant" formatted="false">10% þjónustugjald er venjulega innifalið; aukalega er valfrjálst.</string>
+    <string name="note_br_delivery">R$2 - R$5 í reiðufé eða í gegnum app.</string>
+    <string name="note_br_takeout">Ekkert þjórfé.</string>
+    <string name="note_br_foodtruck">Ekki þiggja afganginn til baka.</string>
+    <string name="note_br_groceries">R$2 - R$5 fyrir kerrubera.</string>
+    <string name="note_br_bar" formatted="false">10% þjónustugjald á reikning er staðall.</string>
+
+    <string name="note_ca_restaurant" formatted="false">15% - 20% er staðall við borðþjónustu.</string>
+    <string name="note_ca_delivery" formatted="false">10% - 15% í appi eða reiðufé.</string>
+    <string name="note_ca_takeout">Valfrjáls beiðni um þjórfé á posa.</string>
+    <string name="note_ca_foodtruck" formatted="false">10% valkostur eða þjórfékrukka.</string>
+    <string name="note_ca_groceries">Ekkert þjórfé.</string>
+    <string name="note_ca_bar" formatted="false">$1 - $2 á drykk eða 15% - 20% á reikning.</string>
+
+    <string name="note_cn_restaurant" formatted="false">Þjórfé er ekki hefð; 10% þjónustugjald á lúxushótelum.</string>
+    <string name="note_cn_delivery">Ekkert þjórfé ætlast til.</string>
+    <string name="note_cn_takeout">Ekkert þjórfé.</string>
+    <string name="note_cn_foodtruck">Ekkert þjórfé.</string>
+    <string name="note_cn_groceries">Ekkert þjórfé.</string>
+    <string name="note_cn_bar">Ekkert þjórfé.</string>
+
+    <string name="note_co_restaurant" formatted="false">10% valfrjálst þjórfé (Propina Voluntaria) venjulega skráð á reikninginn.</string>
+    <string name="note_co_delivery">2.000 - 5.000 COP í reiðufé til sendils.</string>
+    <string name="note_co_takeout">Ekki venja.</string>
+    <string name="note_co_foodtruck">Aðeins fyrir góða þjónustu.</string>
+    <string name="note_co_groceries">Smáklink fyrir pökkunarfólk.</string>
+    <string name="note_co_bar" formatted="false">10% bætt við eða námundað upp.</string>
+
+    <string name="note_dk_restaurant" formatted="false">Þjónusta er innifalin í reikningnum samkvæmt lögum; þjórfé er sjaldgæft.</string>
+    <string name="note_dk_delivery">Sjaldan ætlast til.</string>
+    <string name="note_dk_takeout">Ekkert þjórfé.</string>
+    <string name="note_dk_foodtruck">Ekkert þjórfé.</string>
+    <string name="note_dk_groceries">Ekkert þjórfé.</string>
+    <string name="note_dk_bar">Engin hefð fyrir þjórfé.</string>
+
+    <string name="note_eg_restaurant" formatted="false">Baksheesh (10% - 15%) er hefð; skildu reiðufé eftir á borðinu.</string>
+    <string name="note_eg_delivery">10 - 20 EGP í reiðufé til sendils.</string>
+    <string name="note_eg_takeout">Smáklink vel þegið.</string>
+    <string name="note_eg_foodtruck">Námundaðu smáklink upp.</string>
+    <string name="note_eg_groceries">5 - 10 EGP fyrir pökkunarfólk.</string>
+    <string name="note_eg_bar" formatted="false">10% - 15% í setustofum.</string>
+
+    <string name="note_fr_restaurant" formatted="false">Þjónusta innifalin (15% að lögum); námundaðu eða 1-2 € aukalega fyrir frábæra þjónustu.</string>
+    <string name="note_fr_delivery">1-2 € í reiðufé fyrir sendil.</string>
+    <string name="note_fr_takeout">Ekkert þjórfé.</string>
+    <string name="note_fr_foodtruck">Námundaðu upp í næstu evru.</string>
+    <string name="note_fr_groceries">Ekkert þjórfé.</string>
+    <string name="note_fr_bar">Námundaðu smáklink upp.</string>
+
+    <string name="note_de_restaurant" formatted="false">Námundaðu upp (5% - 10%) og segðu þjóninum heildarupphæðina beint fyrir greiðslu.</string>
+    <string name="note_de_delivery">1-2 € í reiðufé beint til bílstjóra.</string>
+    <string name="note_de_takeout">Smáklink í þjórfékrukkuna er valfrjálst.</string>
+    <string name="note_de_foodtruck">Algengt er að námunda upp í næstu evru.</string>
+    <string name="note_de_groceries">Ekkert þjórfé í stórmörkuðum.</string>
+    <string name="note_de_bar">Námundaðu upp í næstu evru eða bættu við smáklinki.</string>
+
+    <string name="note_in_restaurant" formatted="false">Athugaðu reikninginn fyrir þjónustugjaldi (5% - 10%); annars 10% reiðufé.</string>
+    <string name="note_in_delivery">₹20 - ₹50 þjórfé til sendils er vel þegið.</string>
+    <string name="note_in_takeout">Lítið þjórfé í krukku er valfrjálst.</string>
+    <string name="note_in_foodtruck">Námundaðu upp í næstu ₹10 eða ₹50.</string>
+    <string name="note_in_groceries">₹20 - ₹50 fyrir pökkunaraðila eða aðstoðarmenn.</string>
+    <string name="note_in_bar" formatted="false">10% þjórfé á drykkjarreikning ef ekkert þjónustugjald er innifalið.</string>
+
+    <string name="note_id_restaurant" formatted="false">Námundaðu upp eða 5% - 10% á ferðamannasvæðum (Balí).</string>
+    <string name="note_id_delivery">5.000 - 10.000 IDR í gegnum app eða reiðufé.</string>
+    <string name="note_id_takeout">Ekki ætlast til.</string>
+    <string name="note_id_foodtruck">Námundaðu upp á warung-sölustöðum.</string>
+    <string name="note_id_groceries">Lítil mynt fyrir bílastæðaverði.</string>
+    <string name="note_id_bar">Námundaðu upp á strandklúbbum.</string>
+
+    <string name="note_ie_restaurant" formatted="false">Athugaðu þjónustugjald fyrst; 10% - 15% er staðall á sitjandi veitingastöðum.</string>
+    <string name="note_ie_delivery">Námundaðu upp / €1-€2 fyrir heimsendingu matar.</string>
+    <string name="note_ie_takeout">Ekki krafist.</string>
+    <string name="note_ie_foodtruck">Ekki krafist.</string>
+    <string name="note_ie_groceries">Ekkert þjórfé.</string>
+    <string name="note_ie_bar">Sjaldgæft fyrir drykki á krám nema borðþjónusta sé veitt.</string>
+
+    <string name="note_it_restaurant">Coperto (borðgjald) er algengt; námundaðu eða 1-2 € á mann fyrir góða þjónustu.</string>
+    <string name="note_it_delivery">1-2 € í reiðufé.</string>
+    <string name="note_it_takeout">Ekkert þjórfé.</string>
+    <string name="note_it_foodtruck">Námundaðu upp.</string>
+    <string name="note_it_groceries">Ekkert þjórfé.</string>
+    <string name="note_it_bar">Lítil mynt á barborðinu fyrir standandi espresso.</string>
+
+    <string name="note_jp_restaurant">Þjórfé þykir ruglingslegt eða móðgandi; frábær þjónusta er sjálfsögð.</string>
+    <string name="note_jp_delivery">Ekkert þjórfé; kurteis hneiging er venja.</string>
+    <string name="note_jp_takeout">Ekkert þjórfé.</string>
+    <string name="note_jp_foodtruck">Nákvæm greiðsla ákjósanleg; ekkert þjórfé.</string>
+    <string name="note_jp_groceries">Ekkert þjórfé.</string>
+    <string name="note_jp_bar">Ekkert þjórfé; sætisgjald (Otoshi) getur bæst við.</string>
+
+    <string name="note_mx_restaurant" formatted="false">10% - 15% propina er venja; reiðufé eða kort áður en reikningi er lokað.</string>
+    <string name="note_mx_delivery">20-50 MXN í reiðufé til sendils.</string>
+    <string name="note_mx_takeout">Valfrjáls þjórfékrukka.</string>
+    <string name="note_mx_foodtruck">Smáklink í þjórfékassa.</string>
+    <string name="note_mx_groceries">5-10 MXN fyrir pökkunarfólk.</string>
+    <string name="note_mx_bar" formatted="false">10% - 15% fyrir umferð eða á lokareikning.</string>
+
+    <string name="note_nl_restaurant" formatted="false">Þjónusta er innifalin en mjög algengt að námunda upp (5% - 10%).</string>
+    <string name="note_nl_delivery">Námunda upp / 1-2 € er vel þegið af sendlum.</string>
+    <string name="note_nl_takeout">Ekki staðall.</string>
+    <string name="note_nl_foodtruck">Valfrjálst klink.</string>
+    <string name="note_nl_groceries">Ekkert þjórfé.</string>
+    <string name="note_nl_bar">Skildu afganginn eftir.</string>
+
+    <string name="note_nz_restaurant" formatted="false">Engin vænting um þjórfé; lágmarkslaun eru há.</string>
+    <string name="note_nz_delivery">Valfrjálst í öppum ($2 - $5).</string>
+    <string name="note_nz_takeout">Ekkert þjórfé.</string>
+    <string name="note_nz_foodtruck">Ekkert þjórfé.</string>
+    <string name="note_nz_groceries">Ekkert þjórfé.</string>
+    <string name="note_nz_bar">Engin þjórfévenja.</string>
+
+    <string name="note_no_restaurant" formatted="false">Þjónustugjald er innifalið að lögum; þjórfé (5% - 10%) er valfrjálst.</string>
+    <string name="note_no_delivery">Valfrjálst í gegnum mataröpp.</string>
+    <string name="note_no_takeout">Ekkert þjórfé vænst.</string>
+    <string name="note_no_foodtruck">Ekkert þjórfé.</string>
+    <string name="note_no_groceries">Ekkert þjórfé.</string>
+    <string name="note_no_bar">Námunda upp fyrir góða þjónustu.</string>
+
+    <string name="note_sg_restaurant" formatted="false">10% þjónustugjald og 9% GST eru innifalin á reikningnum.</string>
+    <string name="note_sg_delivery">Valfrjálst 2 - 5 SGD.</string>
+    <string name="note_sg_takeout">Ekkert þjórfé.</string>
+    <string name="note_sg_foodtruck">Hawker-matarsvæði taka alls ekki við þjórfé.</string>
+    <string name="note_sg_groceries">Ekkert þjórfé.</string>
+    <string name="note_sg_bar">Þjónustugjald er innifalið í reikningnum.</string>
+
+    <string name="note_za_restaurant" formatted="false">10% er staðlað lágmark fyrir þokkalega þjónustu.</string>
+    <string name="note_za_delivery">Námunda upp / R10 - R20 er vel þegið af sendlum.</string>
+    <string name="note_za_takeout">Ekki venja.</string>
+    <string name="note_za_foodtruck">Ekki venja.</string>
+    <string name="note_za_groceries">R5 - R10 fyrir bílastæðaverði og pokapakkara.</string>
+    <string name="note_za_bar" formatted="false">Námunda upp eða 10% á reikning.</string>
+
+    <string name="note_kr_restaurant">Engin þjórfémenning; hágæða þjónusta er innifalin.</string>
+    <string name="note_kr_delivery">Ekkert þjórfé.</string>
+    <string name="note_kr_takeout">Ekkert þjórfé.</string>
+    <string name="note_kr_foodtruck">Ekkert þjórfé.</string>
+    <string name="note_kr_groceries">Ekkert þjórfé.</string>
+    <string name="note_kr_bar">Ekkert þjórfé.</string>
+
+    <string name="note_es_restaurant" formatted="false">Propina er valfrjálst; námundaðu eða skildu eftir 5% - 10% á veitingastöðum.</string>
+    <string name="note_es_delivery">1 € í reiðufé vel þegið.</string>
+    <string name="note_es_takeout">Ekkert þjórfé.</string>
+    <string name="note_es_foodtruck">Námundaðu upp.</string>
+    <string name="note_es_groceries">Ekkert þjórfé.</string>
+    <string name="note_es_bar">Smáklink skilið eftir á undirskálinni.</string>
+
+    <string name="note_se_restaurant" formatted="false">Þjónusta er innifalin; þjórfé er algjörlega valfrjálst.</string>
+    <string name="note_se_delivery">Ekki ætlast til.</string>
+    <string name="note_se_takeout">Ekkert þjórfé.</string>
+    <string name="note_se_foodtruck">Ekkert þjórfé.</string>
+    <string name="note_se_groceries">Ekkert þjórfé.</string>
+    <string name="note_se_bar">Ekki ætlast til.</string>
+
+    <string name="note_ch_restaurant" formatted="false">Þjónusta er innifalin að lögum; eðlilegt að námunda upp (5% - 10%).</string>
+    <string name="note_ch_delivery">Vel metið af sendlum.</string>
+    <string name="note_ch_takeout">Ekki staðall.</string>
+    <string name="note_ch_foodtruck">Ekki staðall.</string>
+    <string name="note_ch_groceries">Ekkert þjórfé.</string>
+    <string name="note_ch_bar">Námundaðu upp í næsta franka.</string>
+
+    <string name="note_th_restaurant" formatted="false">20-50 Baht eða 10% á fínum stöðum; afgangur á einfaldari stöðum.</string>
+    <string name="note_th_delivery">20-40 Baht í reiðufé til sendils.</string>
+    <string name="note_th_takeout">Skildu eftir smáklink.</string>
+    <string name="note_th_foodtruck">Smáklink í þjórfékrukkuna.</string>
+    <string name="note_th_groceries">Ekkert þjórfé ætlast til.</string>
+    <string name="note_th_bar">20-50 Baht á umferð eða skildu eftir mynt.</string>
+
+    <string name="note_tr_restaurant" formatted="false">Bahşiş (5% - 10%) í reiðufé á borðinu (ekki á kort).</string>
+    <string name="note_tr_delivery">20 - 50 TL í reiðufé til sendils.</string>
+    <string name="note_tr_takeout">Þjórfékassi við afgreiðsluborð.</string>
+    <string name="note_tr_foodtruck">Nóg að námunda upp.</string>
+    <string name="note_tr_groceries">10 - 20 TL fyrir að bera poka.</string>
+    <string name="note_tr_bar" formatted="false">Námunda upp eða 10% á umferð.</string>
+
+    <string name="note_ua_bar" formatted="false">10% þjórfé er staðall á börum og krám.</string>
+
+    <string name="note_us_restaurant" formatted="false">Þjórfé er nánast skylda (15% - 20%); þjónar treysta á þjórfé fyrir tekjur.</string>
+    <string name="note_us_delivery" formatted="false">Staðall að gefa sendlum í appi eða reiðufé (10% - 15%).</string>
+    <string name="note_us_takeout">Stafrænir skjáir spyrja um þjórfé, en það er algjörlega valfrjálst.</string>
+    <string name="note_us_foodtruck">Þjórfékrukkur eða skjábeiðnir eru algengar.</string>
+    <string name="note_us_groceries">Valfrjálst fyrir pokapakkara eða útburð ($2 - $5).</string>
+    <string name="note_us_bar" formatted="false">$1 - $2 á drykk eða 15% - 20% á reikning.</string>
+
+    <string name="note_ae_restaurant" formatted="false">Þjónustugjald er oftast innifalið; 10% - 15% aukalega er hefð.</string>
+    <string name="note_ae_delivery">5 - 10 AED í reiðufé eða í gegnum app.</string>
+    <string name="note_ae_takeout">Ekki staðall.</string>
+    <string name="note_ae_foodtruck">Ekki staðall.</string>
+    <string name="note_ae_groceries">5 - 10 AED fyrir burðaraðstoð.</string>
+    <string name="note_ae_bar" formatted="false">Námunda upp eða 10% á lúxussetustofum.</string>
+
+    <string name="note_gb_restaurant" formatted="false">Athugaðu reikninginn fyrir valfrjálsu 12,5% þjónustugjaldi; bættu við 10% - 15% ef það vantar.</string>
+    <string name="note_gb_delivery">£1 - £2 í reiðufé eða í appi er algengt.</string>
+    <string name="note_gb_takeout">Valfrjáls klinkkrukka.</string>
+    <string name="note_gb_foodtruck">Valfrjálsar þjórfékrukkur.</string>
+    <string name="note_gb_groceries">Ekkert þjórfé.</string>
+    <string name="note_gb_bar">Sjaldan ætlast til nema borðþjónusta sé veitt.</string>
+
+    <!-- Text-to-Speech (TTS) accessibility strings for Senior Mode -->
+    <string name="tts_tap_to_read">Ýttu til að hlusta á útreiknaðar upphæðir</string>
+    <string name="tts_tap_to_speak_label">Ýttu til að hlusta</string>
+    <string name="tts_speaking_now">Les heildarupphæð upphátt</string>
+
+    <!-- Cultural Tipping Tip FAB and Modal strings -->
+    <string name="cultural_tip_fab_desc">Menningarráð um þjórfé fyrir %s</string>
+    <string name="cultural_tip_dialog_title">Þjórfésiðir</string>
+    <string name="cultural_tip_understood">Skil</string>
+    <string name="cultural_tip_view_country_details">Skoða öll lönd</string>
+    <string name="unlock_global_explorer_countdown">%d snertingar til að opna Global Explorer</string>
+    <string name="unlock_global_explorer_countdown_one">1 snerting til að opna Global Explorer</string>
+    <string name="unlock_global_explorer_success">🎉 Leyndarmál fannst! Alþjóðlegt landaval opnað</string>
+
+    <!-- General Labels -->
+    <string name="bill_input_label">Reikningur</string>
+    <string name="split_bill_label">Skipta</string>
+
+    <!-- Coach marks & Onboarding -->
+    <string name="senior_mode_subtitle">Hábjartur aðgengishamur</string>
+    <string name="senior_mode_explanation">Stækkar hnappa, eykur birtuskil og les útreikninga upphátt með talgervli.</string>
+    <string name="quick_add_title">Flýtiviðbótarhnappar</string>
+    <string name="quick_add_subtitle">Flýttu fyrir innslætti reiknings</string>
+    <string name="quick_add_description">Ýttu á gjaldmiðilshnappa eins og +$5, +$10 eða +$50 til að bæta við algengum upphæðum án þess að slá inn.</string>
+    <string name="coach_step_history_title">Þjórfésaga &amp; Stillingar</string>
+    <string name="coach_step_history_subtitle">Skoðaðu vistaða útreikninga hvenær sem er</string>
+    <string name="coach_step_history_desc">Fáðu greiðan aðgang að fyrri útreikningum, sérsníddu vistunartilkynningar og endurræstu þessa kennslu hvenær sem er.</string>
+
+    <!-- DataStore Tip History & Save Prompt Strings -->
+    <string name="save_tip_title">Viltu vista þetta?</string>
+    <string name="save_tip_message">Vistaðu þennan þjórféútreikning í sögunni til að skoða eða hlaða honum síðar.</string>
+    <string name="save_button_confirm">Vista þjórfé</string>
+    <string name="save_button_dismiss">Ekki vista</string>
+    <string name="tip_saved_snackbar">Þjórféútreikningur vistaður í sögu</string>
+    <string name="history_button_label">Saga</string>
+    <string name="history_title">Þjórfésaga</string>
+    <string name="history_empty_state">Engir vistaðir útreikningar ennþá</string>
+    <string name="history_clear_all">Hreinsa allt</string>
+    <string name="history_load_action">Hlaða</string>
+    <string name="history_delete_item">Eyða</string>
+    <string name="save_prompt_setting_title">Vistunarfyrirspurn</string>
+    <string name="save_prompt_toggle_label">Spyrja um vistun:</string>
+    <string name="save_prompt_always_mode">Alltaf</string>
+    <string name="save_prompt_never_mode">Aldrei</string>
+    <string name="tutorial_toggle_label">Kennsla við ræsingu:</string>
+    <string name="tutorial_toggle_always">Alltaf</string>
+    <string name="tutorial_toggle_never">Aldrei</string>
+    <string name="save_to_history_action">Vista í sögu</string>
+
+    <!-- Settings Sheet Strings -->
+    <string name="settings_title">Stillingar</string>
+    <string name="settings_section_appearance">Útlit</string>
+    <string name="settings_theme_title">Þema</string>
+    <string name="settings_theme_system">Kerfi</string>
+    <string name="settings_theme_light">Ljóst</string>
+    <string name="settings_theme_dark">Dökkt</string>
+    <string name="settings_theme_system_desc">Fylgir kerfisstillingum tækisins</string>
+    <string name="settings_theme_light_desc">Nota alltaf ljóst þema</string>
+    <string name="settings_theme_dark_desc">Nota alltaf dökkt þema</string>
+    <string name="settings_dark_mode_title">Dökkt þema</string>
+    <string name="settings_dark_mode_desc">Skiptu á milli ljóss og dökks útlitsþema</string>
+    <string name="settings_section_records">Skráningar &amp; Saga</string>
+    <string name="settings_history_title">Saga þjórféútreikninga</string>
+    <string name="settings_history_desc">Skoða, endurhlaða eða hreinsa fyrri útreikninga</string>
+    <string name="settings_section_language">Tungumál &amp; Svæði</string>
+    <string name="settings_language_title">Veldu tungumál</string>
+    <string name="settings_language_desc">Staðfærður texti og gjaldmiðlastaðlar án nettengingar</string>
+    <string name="settings_section_accessibility">Aðgengi &amp; Leiðbeiningar</string>
+    <string name="settings_senior_mode_title">Aðgengishamur fyrir eldri borgara</string>
+    <string name="settings_senior_mode_desc">Stærri hnappar, mikil birtuskil og raddlestur</string>
+    <string name="settings_tutorial_title">Eiginleikahandbók &amp; Kennsla</string>
+    <string name="settings_tutorial_desc">Lærðu hvernig á að nota Eldri borgara ham, Flýtiviðbót og Sögu</string>
+    <string name="settings_restart_tutorial">Endurræsa kennslu</string>
+    <string name="settings_save_prompt_title">Spyrja um að vista þjórfé</string>
+    <string name="settings_save_prompt_desc">Spyrja hvort vista eigi útreikninga við endurstillingu eða deilingu</string>
+    <string name="settings_footer_info">Locus • 100% Ótengt &amp; Einkamál • Örugg geymsla í tæki</string>
+
+    <!-- Coach Mark Navigation & Additional UI Strings -->
+    <string name="coach_step_counter">Skref %1$d af %2$d</string>
+    <string name="coach_skip">Sleppa</string>
+    <string name="coach_back">Til baka</string>
+    <string name="coach_next">Áfram</string>
+    <string name="coach_got_it">Skil!</string>
+    <string name="countries_count_label">%d lönd</string>
+    <string name="active_location_label">VIRK STAÐSETNING</string>
+    <string name="search_action">Leita</string>
+    <string name="clear_search_action">Hreinsa leit</string>
+    <string name="selected_indicator">Valið</string>
+    <string name="history_entry_single">1 færsla</string>
+    <string name="history_entries_count">%d færslur</string>
+    <string name="history_split_people_format">%1$s: %2$d manns</string>
+    <string name="per_person_amount_format">%s / manneskja</string>
+    <string name="each_pays_amount_format">%s hvert</string>
+    <string name="loaded_calculation_toast">Hlaðið útreikningi fyrir %s</string>
+    <string name="quick_add_content_desc">Bæta %s við reikninginn</string>
+    <string name="total_calculation_desc">Heildarútreikningur</string>
+    <string name="active_language_mode_desc">Virkt tungumálakerfi</string>
+    <string name="selected_language_desc">Valið tungumál</string>
+    <string name="senior_split_solo">1 manneskja</string>
+    <string name="senior_split_people">%d manneskjur</string>
+    <string name="country_matrix_rest_format">%1$s • %2$s: %3$s</string>
+
+    <!-- Localized Tip Badge Labels -->
+    <string name="tip_badge_round_up">Námunda</string>
+    <string name="tip_badge_small_change">Smáklink</string>
+    <string name="tip_badge_change">Afgangur</string>
+    <string name="tip_badge_small_coins">Smámynt</string>
+    <string name="tip_badge_small_bill">Lítill seðill</string>
+    <string name="tip_badge_large_bill">Stór seðill</string>
+    <string name="tip_badge_base_change">Grunnafgangur</string>
+    <string name="tip_badge_per_drink">á drykk</string>
+    <string name="tip_badge_drink">Drykkur</string>
+
+    <!-- Tablet Currency Converter Strings -->
+    <string name="tablet_currency_converter_label">Sýna í %1$s</string>
+    <string name="tablet_currency_converter_rate">1 %1$s ≈ %2$s %3$s</string>
+    <string name="tablet_currency_converter_offline">Viðmiðunargengi án nettengingar</string>
+    <string name="tablet_currency_swap_action">Skipta %1$s ↔ %2$s</string>
+
+    <!-- Developer & Debug Tools -->
+    <string name="settings_section_debug">Þróunar- og villuleitarverkfæri</string>
+    <string name="settings_force_rtl_title">Þvinga RTL-útlit</string>
+    <string name="settings_force_rtl_desc">Spegla viðmót frá hægri til vinstri til að prófa arabísku og persnesku</string>
+</resources>

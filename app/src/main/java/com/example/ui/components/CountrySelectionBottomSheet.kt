@@ -114,6 +114,7 @@ object CountryFlagHelper {
  * @param currentLanguage Active 2-letter ISO language code.
  * @param isTabletLayout When true (`> 840dp`), renders as a coordinated side-sheet overlay instead
  *   of a compact modal bottom sheet.
+ * @param forceRtl When `true`, forces Right-to-Left layout direction for localization debugging.
  * @param onDismiss Callback invoked when the user dismisses the bottom sheet.
  * @param onSelectCountry Callback invoked when the user picks a new active nation.
  * =========================================================================================
@@ -126,6 +127,7 @@ fun CountrySelectionBottomSheet(
     allCountries: List<CountryTippingData>,
     currentLanguage: String = "en",
     isTabletLayout: Boolean = false,
+    forceRtl: Boolean = false,
     onDismiss: () -> Unit,
     onSelectCountry: (CountryTippingData) -> Unit
 ) {
@@ -161,14 +163,14 @@ fun CountrySelectionBottomSheet(
     }
 
     val baseContext = LocalContext.current
-    val localizedContext = remember(currentLanguage, baseContext) {
+    val localizedContext = remember(currentLanguage, forceRtl, baseContext) {
         try {
-            LocaleContextWrapper.wrap(baseContext, currentLanguage)
+            LocaleContextWrapper.wrap(baseContext, currentLanguage, forceRtl = forceRtl)
         } catch (_: Throwable) {
             baseContext
         }
     }
-    val layoutDir = if (LanguageResolver.isRtl(currentLanguage)) {
+    val layoutDir = if (forceRtl || LanguageResolver.isRtl(currentLanguage)) {
         LayoutDirection.Rtl
     } else {
         LayoutDirection.Ltr

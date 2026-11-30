@@ -1,0 +1,469 @@
+<resources>
+    <string name="app_name">Locus</string>
+    <string name="service_restaurant">Ресторан</string>
+    <string name="service_delivery">Доставка</string>
+    <string name="service_takeout">З собою</string>
+    <string name="service_foodtruck">Фудтрак</string>
+    <string name="service_groceries">Продукти</string>
+    <string name="service_bar">Бар</string>
+    <string name="bill_amount">Сума рахунку</string>
+    <string name="enter_bill_amount">ВВЕДІТЬ СУМУ РАХУНКУ</string>
+    <string name="custom_percentage">Власні чайові %</string>
+    <string name="tip_percent">Відсоток чайових</string>
+    <string name="senior_mode_title">Режим для старших</string>
+    <string name="senior_mode_desc">Великі кнопки та висококонтрастний текст</string>
+    <string name="standard_tip">Стандарт</string>
+    <string name="generous_tip">Щедро</string>
+    <string name="extremely_generous_tip">Дуже щедро</string>
+    <string name="legend_tip">Легенда</string>
+    <string name="angel_tip">Чайові ангела</string>
+    <string name="split_bill">Розділити рахунок</string>
+    <string name="number_of_people">Кількість осіб</string>
+    <string name="calculated_tip">Сума чайових</string>
+    <string name="calculated_total">Загальний рахунок</string>
+    <string name="split_share">З кожного</string>
+    <string name="total_bill_label">Загальний рахунок</string>
+    <string name="tip_amount_label">Сума чайових</string>
+    <string name="each_pays_label">З кожного</string>
+    <string name="service_category">Категорія послуги</string>
+    <string name="select_service_category">ОБЕРІТЬ КАТЕГОРІЮ ПОСЛУГИ</string>
+    <string name="haptic_state">Тактильна вібрація</string>
+    <string name="clear_button">Очистити все</string>
+    <string name="round_up">Округлити вгору</string>
+    <string name="round_down">Округлити вниз</string>
+    <string name="custom_slider">Власний відсоток чайових</string>
+    <string name="calculated_totals">РОЗРАХОВАНІ ПІДСУМКИ</string>
+    <string name="reset_calculator">СКИНУТИ КАЛЬКУЛЯТОР</string>
+    <string name="search_country_placeholder">Пошук за назвою або ISO (напр. UA, Японія)...</string>
+    <string name="select_language_title">Вибрати мову</string>
+    <string name="search_language_placeholder">Пошук мови або коду ISO...</string>
+    <string name="no_language_found">Відповідну мову не знайдено</string>
+    <string name="languages_count_label">%d мов</string>
+    <string name="close_button">Закрити</string>
+    <string name="solo_person">1 особа (один)</string>
+    <string name="people_sharing">Ділять %d осіб</string>
+    <string name="tipping_tiers_header">РІВНІ ЧАЙОВИХ: %s</string>
+    <string name="select_currency">ОБЕРІТЬ ВАЛЮТУ</string>
+    <string name="all_currencies">Усі (%d)</string>
+    <string name="more_currencies">+ Ще...</string>
+    <string name="global_currencies_title">Світові валюти</string>
+    <string name="currencies_count">%d валют</string>
+    <string name="search_currency_placeholder">Пошук валюти, коду або країни...</string>
+    <string name="no_currency_found">Відповідну валюту не знайдено</string>
+    <string name="select_country_title">Вибрати країну</string>
+    <string name="regional_matrices_count">192 країни та регіональні матриці</string>
+    <string name="culture_advice">Культурна порада</string>
+    <string name="iso_label">ISO: %1$s • Напрямок: %2$s</string>
+    <string name="selected_toast">Обрано %1$s (%2$s)</string>
+    <string name="toggle_senior_mode">Перемкнути висококонтрастний режим</string>
+    <string name="toggle_theme_mode">Перемкнути тему</string>
+    <string name="app_description_semantic">Locus — доступний глобальний калькулятор чайових</string>
+    <string name="passport_logo_desc">Логотип-паспорт додатка</string>
+    <string name="decrease_people">Зменшити кількість осіб</string>
+    <string name="increase_people">Збільшити кількість осіб</string>
+    <string name="back_to_calculator">Повернутися до калькулятора</string>
+    <string name="share_bill_summary">Поділитися підсумком</string>
+    <string name="share_bill_summary_title">Підсумок рахунку</string>
+    <string name="tip_calculation_desc">Загальний рахунок: %1$s. Чайові: %2$s. Кожен сплачує: %3$s</string>
+
+    <string name="service_restaurants">Ресторани</string>
+    <string name="tier_standard">Стандарт</string>
+    <string name="tier_generous">Щедро</string>
+    <string name="tier_legend">Легенда</string>
+    <string name="tier_mvp">Чайові ангела</string>
+
+    <!-- Matrix & Country Tipping Notes -->
+    <string name="note_default_guideline">Діє стандартне правило чайових.</string>
+    <string name="note_matrix_a_restaurant">Чайові дуже очікуються; бажана готівка.</string>
+    <string name="note_matrix_a_delivery">Передайте готівку безпосередньо кур\'єру.</string>
+    <string name="note_matrix_a_takeout">Не очікується при отриманні на стійці.</string>
+    <string name="note_matrix_a_foodtruck">Необов\'язкові баночки для чайових.</string>
+    <string name="note_matrix_a_groceries">Пакувальники часто працюють лише за чайові.</string>
+    <string name="note_matrix_a_bar">Залишайте чайові за напій або на фінальний рахунок.</string>
+
+    <string name="note_matrix_b_restaurant">Стандартне очікування при обслуговуванні за столиком.</string>
+    <string name="note_matrix_b_delivery">Кур\'єри цінують невеликі чайові.</string>
+    <string name="note_matrix_b_takeout">Необов\'язкові баночки для чайових.</string>
+    <string name="note_matrix_b_foodtruck">Зазвичай суму округлюють.</string>
+    <string name="note_matrix_b_groceries">У магазинах чайові не заведено залишати.</string>
+    <string name="note_matrix_b_bar">Залиште решту на барній стійці.</string>
+
+    <string name="note_matrix_c_restaurant">Обслуговування включено; чайові є приємним бонусом.</string>
+    <string name="note_matrix_c_delivery">Поширено у негоду.</string>
+    <string name="note_matrix_c_takeout">Чайові при самовивозі не очікуються.</string>
+    <string name="note_matrix_c_foodtruck">Лише округлення суми.</string>
+    <string name="note_matrix_c_groceries">Вкрай незвично.</string>
+    <string name="note_matrix_c_bar">Решту залишають на стійці бару.</string>
+
+    <string name="note_matrix_d_restaurant">Чайові незвичні або дивують персонал; гарний сервіс є нормою.</string>
+    <string name="note_matrix_d_delivery">Чайові не очікуються.</string>
+    <string name="note_matrix_d_takeout">Чайові не очікуються.</string>
+    <string name="note_matrix_d_foodtruck">Чайові не очікуються.</string>
+    <string name="note_matrix_d_groceries">Чайові не очікуються.</string>
+    <string name="note_matrix_d_bar">Чайові не очікуються.</string>
+
+    <string name="note_matrix_e_restaurant">Бакшиш є традиційним; залиште готівку на столі.</string>
+    <string name="note_matrix_e_delivery">Кур\'єри очікують готівку в руки.</string>
+    <string name="note_matrix_e_takeout">Скринька для чайових біля каси.</string>
+    <string name="note_matrix_e_foodtruck">Округлення вгору вітається.</string>
+    <string name="note_matrix_e_groceries">Помічники покладаються на ці чайові.</string>
+    <string name="note_matrix_e_bar">Цінуються в лаунжах готелів.</string>
+
+    <!-- Custom Country Notes -->
+    <string name="note_al_restaurant" formatted="false">Чайові високо цінуються й стають стандартом у туристичних зонах.</string>
+    <string name="note_al_delivery">Готівкові чайові водіям дуже вітаються.</string>
+    <string name="note_al_takeout">Не очікується при самовивозі.</string>
+    <string name="note_al_foodtruck">Баночки для чайових за бажанням.</string>
+    <string name="note_al_groceries">Стандарту чайових немає.</string>
+    <string name="note_al_bar">Залиште решту або округліть.</string>
+
+    <string name="note_ar_restaurant" formatted="false">10% готівкою є звичаєм; через інфляцію бажана готівка.</string>
+    <string name="note_ar_delivery" formatted="false">5% - 10% готівкою кур\'єру.</string>
+    <string name="note_ar_takeout">Не очікується.</string>
+    <string name="note_ar_foodtruck">Дрібні гроші у банку для чайових.</string>
+    <string name="note_ar_groceries">Дрібні купюри для пакувальників.</string>
+    <string name="note_ar_bar" formatted="false">Округліть або додайте 10% до рахунку.</string>
+
+    <string name="note_au_restaurant" formatted="false">Чайові не заведені; зарплати високі. 10% за винятковий сервіс.</string>
+    <string name="note_au_delivery">За бажанням $2 - $5 за доставку у негоду.</string>
+    <string name="note_au_takeout">Чайові не очікуються.</string>
+    <string name="note_au_foodtruck">Необов\'язкова банка для чайових.</string>
+    <string name="note_au_groceries">Без чайових.</string>
+    <string name="note_au_bar">Чайові не потрібні; можна залишити решту.</string>
+
+    <string name="note_at_restaurant" formatted="false">Чайові очікуються; округліть або додайте 5% - 10% до рахунку.</string>
+    <string name="note_at_delivery">Краще дати готівку безпосередньо водієві (1-2 €).</string>
+    <string name="note_at_takeout">Не очікується при отриманні на касі.</string>
+    <string name="note_at_foodtruck">Округліть дрібну суму.</string>
+    <string name="note_at_groceries">Без чайових.</string>
+    <string name="note_at_bar">Округліть до найближчого євро.</string>
+
+    <string name="note_be_restaurant" formatted="false">Сервіс включено за законом; чайові (5% - 10%) — за виняткове обслуговування.</string>
+    <string name="note_be_delivery">Цінується в погану погоду або за швидку доставку (1-2 €).</string>
+    <string name="note_be_takeout">Не очікується.</string>
+    <string name="note_be_foodtruck">Не очікується.</string>
+    <string name="note_be_groceries">Без чайових.</string>
+    <string name="note_be_bar">Невелика додаткова решта вітається.</string>
+
+    <string name="note_br_restaurant" formatted="false">10% обслуговування зазвичай вже в рахунку; доплата за бажанням.</string>
+    <string name="note_br_delivery">R$2 - R$5 готівкою або через додаток.</string>
+    <string name="note_br_takeout">Без чайових.</string>
+    <string name="note_br_foodtruck">Залиште решту.</string>
+    <string name="note_br_groceries">R$2 - R$5 помічникам з візками.</string>
+    <string name="note_br_bar" formatted="false">10% за обслуговування у рахунку — стандарт.</string>
+
+    <string name="note_ca_restaurant" formatted="false">15% - 20% є стандартом за обслуговування за столиком.</string>
+    <string name="note_ca_delivery" formatted="false">10% - 15% через додаток або готівкою.</string>
+    <string name="note_ca_takeout">Необов\'язковий запит чайових на терміналі.</string>
+    <string name="note_ca_foodtruck" formatted="false">Вибір 10% або баночка для чайових.</string>
+    <string name="note_ca_groceries">Без чайових.</string>
+    <string name="note_ca_bar" formatted="false">$1 - $2 за напій або 15% - 20% від суми.</string>
+
+    <string name="note_cn_restaurant" formatted="false">Чайові не заведені; 10% за обслуговування у розкішних готелях.</string>
+    <string name="note_cn_delivery">Чайові не очікуються.</string>
+    <string name="note_cn_takeout">Без чайових.</string>
+    <string name="note_cn_foodtruck">Без чайових.</string>
+    <string name="note_cn_groceries">Без чайових.</string>
+    <string name="note_cn_bar">Без чайових.</string>
+
+    <string name="note_co_restaurant" formatted="false">10% добровільних чайових зазвичай зазначено у рахунку.</string>
+    <string name="note_co_delivery">2 000 - 5 000 COP готівкою кур\'єру.</string>
+    <string name="note_co_takeout">Не заведено.</string>
+    <string name="note_co_foodtruck">Лише за гарний сервіс.</string>
+    <string name="note_co_groceries">Дрібні гроші для пакувальників.</string>
+    <string name="note_co_bar" formatted="false">Додається 10% або округлення.</string>
+
+    <string name="note_dk_restaurant" formatted="false">Обслуговування включено в рахунок за законом; чайові рідкісні.</string>
+    <string name="note_dk_delivery">Рідко очікуються.</string>
+    <string name="note_dk_takeout">Без чайових.</string>
+    <string name="note_dk_foodtruck">Без чайових.</string>
+    <string name="note_dk_groceries">Без чайових.</string>
+    <string name="note_dk_bar">Немає звичаю чайових.</string>
+
+    <string name="note_eg_restaurant" formatted="false">Бакшиш (10% - 15%) є звичаєм; залиште готівку на столі.</string>
+    <string name="note_eg_delivery">10 - 20 EGP готівкою кур\'єру.</string>
+    <string name="note_eg_takeout">Дрібна решта цінується.</string>
+    <string name="note_eg_foodtruck">Округліть дрібні суми.</string>
+    <string name="note_eg_groceries">5 - 10 EGP для пакувальників.</string>
+    <string name="note_eg_bar" formatted="false">10% - 15% у лаунж-зонах.</string>
+
+    <string name="note_fr_restaurant" formatted="false">Сервіс включено (15% за законом); округліть або додайте 1-2 € за чудовий сервіс.</string>
+    <string name="note_fr_delivery">1-2 € готівкою кур\'єру.</string>
+    <string name="note_fr_takeout">Без чайових.</string>
+    <string name="note_fr_foodtruck">Округліть до наступного євро.</string>
+    <string name="note_fr_groceries">Без чайових.</string>
+    <string name="note_fr_bar">Округліть дрібну решту.</string>
+
+    <string name="note_de_restaurant" formatted="false">Округліть (5% - 10%) та назвіть офіціанту підсумкову суму перед оплатою.</string>
+    <string name="note_de_delivery">1-2 € готівкою безпосередньо кур\'єру.</string>
+    <string name="note_de_takeout">Дрібні у баночку — за бажанням.</string>
+    <string name="note_de_foodtruck">Округлення до наступного євро є стандартом.</string>
+    <string name="note_de_groceries">У супермаркетах чайові не дають.</string>
+    <string name="note_de_bar">Округліть до наступного євро або додайте дрібні.</string>
+
+    <string name="note_in_restaurant" formatted="false">Перевірте наявність сервісного збору (5% - 10%); інакше 10% готівкою.</string>
+    <string name="note_in_delivery">₹20 - ₹50 чайових кур\'єру вітаються.</string>
+    <string name="note_in_takeout">Невеликі чайові в банку за бажанням.</string>
+    <string name="note_in_foodtruck">Округліть до найближчих ₹10 або ₹50.</string>
+    <string name="note_in_groceries">₹20 - ₹50 пакувальникам чи помічникам.</string>
+    <string name="note_in_bar" formatted="false">10% чайових на напої, якщо немає збору за обслуговування.</string>
+
+    <string name="note_id_restaurant" formatted="false">Округліть або залиште 5% - 10% у туристичних місцях (Балі).</string>
+    <string name="note_id_delivery">5 000 - 10 000 IDR через додаток або готівкою.</string>
+    <string name="note_id_takeout">Не очікується.</string>
+    <string name="note_id_foodtruck">Округліть у варунгах.</string>
+    <string name="note_id_groceries">Дрібні монети для паркувальників.</string>
+    <string name="note_id_bar">Округліть у пляжних клубах.</string>
+
+    <string name="note_ie_restaurant" formatted="false">Спочатку перевірте збір за обслуговування; 10% - 15% стандарт у закладах.</string>
+    <string name="note_ie_delivery">Округліть або €1-€2 за місцеву доставку.</string>
+    <string name="note_ie_takeout">Не потрібно.</string>
+    <string name="note_ie_foodtruck">Не потрібно.</string>
+    <string name="note_ie_groceries">Без чайових.</string>
+    <string name="note_ie_bar">Рідко у пабах, якщо немає обслуговування за столиком.</string>
+
+    <string name="note_it_restaurant">Coperto (плата за стіл) є нормою; округліть або 1-2 € з особи за гарний сервіс.</string>
+    <string name="note_it_delivery">1-2 € готівкою.</string>
+    <string name="note_it_takeout">Без чайових.</string>
+    <string name="note_it_foodtruck">Округліть.</string>
+    <string name="note_it_groceries">Без чайових.</string>
+    <string name="note_it_bar">Дрібна монета на стійку за еспресо.</string>
+
+    <string name="note_jp_restaurant">Чайові вважаються незручними чи образливими; бездоганний сервіс є нормою.</string>
+    <string name="note_jp_delivery">Без чайових; ввічливий уклін є традицією.</string>
+    <string name="note_jp_takeout">Без чайових.</string>
+    <string name="note_jp_foodtruck">Бажана точна сума без решти; без чайових.</string>
+    <string name="note_jp_groceries">Без чайових.</string>
+    <string name="note_jp_bar">Без чайових; може стягуватися плата за посадку (Otoshi).</string>
+
+    <string name="note_mx_restaurant" formatted="false">10% - 15% propina є звичаєм; готівкою чи карткою до закриття рахунку.</string>
+    <string name="note_mx_delivery">20-50 MXN готівкою кур\'єру.</string>
+    <string name="note_mx_takeout">Необов\'язкова банка для чайових.</string>
+    <string name="note_mx_foodtruck">Дрібні у скриньку чайових.</string>
+    <string name="note_mx_groceries">5-10 MXN для пакувальників.</string>
+    <string name="note_mx_bar" formatted="false">10% - 15% за замовлення або в кінці.</string>
+
+    <string name="note_nl_restaurant" formatted="false">Обслуговування включено, але округлення (5% - 10%) дуже поширене.</string>
+    <string name="note_nl_delivery">Округлення / 1-2 € вітається кур\'єрами.</string>
+    <string name="note_nl_takeout">Не стандарт.</string>
+    <string name="note_nl_foodtruck">Дрібна решта за бажанням.</string>
+    <string name="note_nl_groceries">Без чайових.</string>
+    <string name="note_nl_bar">Залиште решту.</string>
+
+    <string name="note_nz_restaurant" formatted="false">Очікувань щодо чайових немає; зарплати високі.</string>
+    <string name="note_nz_delivery">За бажанням у додатках ($2 - $5).</string>
+    <string name="note_nz_takeout">Без чайових.</string>
+    <string name="note_nz_foodtruck">Без чайових.</string>
+    <string name="note_nz_groceries">Без чайових.</string>
+    <string name="note_nz_bar">Стандарту чайових немає.</string>
+
+    <string name="note_no_restaurant" formatted="false">Сервісний збір включено за законом; чайові (5% - 10%) за бажанням.</string>
+    <string name="note_no_delivery">За бажанням через додатки доставки.</string>
+    <string name="note_no_takeout">Чайові не очікуються.</string>
+    <string name="note_no_foodtruck">Без чайових.</string>
+    <string name="note_no_groceries">Без чайових.</string>
+    <string name="note_no_bar">Округлення за гарний сервіс.</string>
+
+    <string name="note_sg_restaurant" formatted="false">10% сервісного збору та 9% GST включено до рахунку.</string>
+    <string name="note_sg_delivery">За бажанням 2 - 5 SGD.</string>
+    <string name="note_sg_takeout">Без чайових.</string>
+    <string name="note_sg_foodtruck">У фудкортах Hawker чайові суворо не приймаються.</string>
+    <string name="note_sg_groceries">Без чайових.</string>
+    <string name="note_sg_bar">Збір за обслуговування включено в рахунок.</string>
+
+    <string name="note_za_restaurant" formatted="false">10% — стандартний мінімум за належне обслуговування.</string>
+    <string name="note_za_delivery">Округліть або дайте R10 - R20 кур\'єру.</string>
+    <string name="note_za_takeout">Не заведено.</string>
+    <string name="note_za_foodtruck">Не заведено.</string>
+    <string name="note_za_groceries">R5 - R10 паркувальникам і пакувальникам.</string>
+    <string name="note_za_bar" formatted="false">Округліть або 10% до рахунку.</string>
+
+    <string name="note_kr_restaurant">Культури чайових немає; якісний сервіс включено в ціну.</string>
+    <string name="note_kr_delivery">Без чайових.</string>
+    <string name="note_kr_takeout">Без чайових.</string>
+    <string name="note_kr_foodtruck">Без чайових.</string>
+    <string name="note_kr_groceries">Без чайових.</string>
+    <string name="note_kr_bar">Без чайових.</string>
+
+    <string name="note_es_restaurant" formatted="false">Propina є добровільною; округліть або залиште 5% - 10% у ресторанах.</string>
+    <string name="note_es_delivery">1 € готівкою вітається.</string>
+    <string name="note_es_takeout">Без чайових.</string>
+    <string name="note_es_foodtruck">Округліть.</string>
+    <string name="note_es_groceries">Без чайових.</string>
+    <string name="note_es_bar">Дрібні гроші залишають на блюдці.</string>
+
+    <string name="note_se_restaurant" formatted="false">Обслуговування включено; чайові виключно за бажанням.</string>
+    <string name="note_se_delivery">Не очікується.</string>
+    <string name="note_se_takeout">Без чайових.</string>
+    <string name="note_se_foodtruck">Без чайових.</string>
+    <string name="note_se_groceries">Без чайових.</string>
+    <string name="note_se_bar">Не очікується.</string>
+
+    <string name="note_ch_restaurant" formatted="false">Обслуговування включено за законом; округлення (5% - 10%) є нормою.</string>
+    <string name="note_ch_delivery">Цінується кур\'єрами.</string>
+    <string name="note_ch_takeout">Не стандарт.</string>
+    <string name="note_ch_foodtruck">Не стандарт.</string>
+    <string name="note_ch_groceries">Без чайових.</string>
+    <string name="note_ch_bar">Округліть до найближчого франка.</string>
+
+    <string name="note_th_restaurant" formatted="false">20-50 бат або 10% у дорогих закладах; дрібна решта у звичайних.</string>
+    <string name="note_th_delivery">20-40 бат готівкою кур\'єру.</string>
+    <string name="note_th_takeout">Залиште дрібні гроші.</string>
+    <string name="note_th_foodtruck">Дрібні в баночку для чайових.</string>
+    <string name="note_th_groceries">Чайові не очікуються.</string>
+    <string name="note_th_bar">20-50 бат за напій або залиште монети.</string>
+
+    <string name="note_tr_restaurant" formatted="false">Bahşiş (5% - 10%) готівкою на столі (не карткою).</string>
+    <string name="note_tr_delivery">20 - 50 TL готівкою кур\'єру.</string>
+    <string name="note_tr_takeout">Скринька для чайових біля каси.</string>
+    <string name="note_tr_foodtruck">Достатньо округлити.</string>
+    <string name="note_tr_groceries">10 - 20 TL за допомогу з пакетами.</string>
+    <string name="note_tr_bar" formatted="false">Округліть або 10% за замовлення.</string>
+
+    <string name="note_ua_bar" formatted="false">10% чайових є стандартом у барах і пабах.</string>
+
+    <string name="note_us_restaurant" formatted="false">Чайові практично обов\'язкові (15% - 20%); офіціанти залежать від них.</string>
+    <string name="note_us_delivery" formatted="false">Стандартно давати 10% - 15% через додаток або готівкою.</string>
+    <string name="note_us_takeout">Екрани питають про чайові, але це повністю за бажанням.</string>
+    <string name="note_us_foodtruck">Баночки або підказки на екрані дуже поширені.</string>
+    <string name="note_us_groceries">За бажанням пакувальникам чи при видачі до авто ($2 - $5).</string>
+    <string name="note_us_bar" formatted="false">$1 - $2 за напій або 15% - 20% від рахунку.</string>
+
+    <string name="note_ae_restaurant" formatted="false">Обслуговування зазвичай включено; додаткові 10% - 15% є традицією.</string>
+    <string name="note_ae_delivery">5 - 10 AED готівкою або через додаток.</string>
+    <string name="note_ae_takeout">Не стандарт.</string>
+    <string name="note_ae_foodtruck">Не стандарт.</string>
+    <string name="note_ae_groceries">5 - 10 AED помічникам із завантаженням.</string>
+    <string name="note_ae_bar" formatted="false">Округліть або 10% у розкішних лаунжах.</string>
+
+    <string name="note_gb_restaurant" formatted="false">Перевірте 12,5% добровільного збору в рахунку; додайте 10% - 15%, якщо його немає.</string>
+    <string name="note_gb_delivery">£1 - £2 готівкою або в додатку є нормою.</string>
+    <string name="note_gb_takeout">Необов\'язкова баночка для решти.</string>
+    <string name="note_gb_foodtruck">Необов\'язкові баночки для чайових.</string>
+    <string name="note_gb_groceries">Без чайових.</string>
+    <string name="note_gb_bar">Рідко очікуються, якщо немає обслуговування за столиком.</string>
+
+    <!-- Text-to-Speech (TTS) accessibility strings for Senior Mode -->
+    <string name="tts_tap_to_read">Натисніть, щоб прослухати розраховані підсумки</string>
+    <string name="tts_tap_to_speak_label">Натисніть для прослуховування</string>
+    <string name="tts_speaking_now">Озвучування підсумків</string>
+
+    <!-- Cultural Tipping Tip FAB and Modal strings -->
+    <string name="cultural_tip_fab_desc">Культурна підказка про чайові для: %s</string>
+    <string name="cultural_tip_dialog_title">Етикет чайових</string>
+    <string name="cultural_tip_understood">Зрозуміло</string>
+    <string name="cultural_tip_view_country_details">Переглянути всі країни</string>
+    <string name="unlock_global_explorer_countdown">Залишилося %d натискання, щоб відкрити Global Explorer</string>
+    <string name="unlock_global_explorer_countdown_one">Залишилося 1 натискання, щоб відкрити Global Explorer</string>
+    <string name="unlock_global_explorer_success">🎉 Секрет розкрито! Глобальний вибір країн розблоковано</string>
+
+    <!-- General Labels -->
+    <string name="bill_input_label">Рахунок</string>
+    <string name="split_bill_label">Поділити</string>
+
+    <!-- Coach marks & Onboarding -->
+    <string name="senior_mode_subtitle">Висококонтрастний режим доступності</string>
+    <string name="senior_mode_explanation">Збільшує кнопки, підсилює контраст і озвучує підрахунки вголос.</string>
+    <string name="quick_add_title">Кнопки швидкого додавання</string>
+    <string name="quick_add_subtitle">Прискорте введення суми</string>
+    <string name="quick_add_description">Натискайте кнопки на кшталт +$5, +$10 або +$50, щоб швидко додавати типові суми без набору.</string>
+    <string name="coach_step_history_title">Історія чайових та налаштування</string>
+    <string name="coach_step_history_subtitle">Переглядайте збережені чайові будь-коли</string>
+    <string name="coach_step_history_desc">Легко відкривайте минулі розрахунки, налаштовуйте запити збереження та перезапускайте цей посібник.</string>
+
+    <!-- DataStore Tip History & Save Prompt Strings -->
+    <string name="save_tip_title">Бажаєте зберегти?</string>
+    <string name="save_tip_message">Збережіть цей розрахунок чайових в історії, щоб переглянути або завантажити його пізніше.</string>
+    <string name="save_button_confirm">Зберегти чайові</string>
+    <string name="save_button_dismiss">Не зберігати</string>
+    <string name="tip_saved_snackbar">Розрахунок чайових збережено в історію</string>
+    <string name="history_button_label">Історія</string>
+    <string name="history_title">Історія чайових</string>
+    <string name="history_empty_state">Ще немає збережених розрахунків</string>
+    <string name="history_clear_all">Очистити все</string>
+    <string name="history_load_action">Завантажити</string>
+    <string name="history_delete_item">Видалити</string>
+    <string name="save_prompt_setting_title">Запит збереження</string>
+    <string name="save_prompt_toggle_label">Питати про збереження:</string>
+    <string name="save_prompt_always_mode">Завжди</string>
+    <string name="save_prompt_never_mode">Ніколи</string>
+    <string name="tutorial_toggle_label">Посібник при запуску:</string>
+    <string name="tutorial_toggle_always">Завжди</string>
+    <string name="tutorial_toggle_never">Ніколи</string>
+    <string name="save_to_history_action">Зберегти в історію</string>
+
+    <!-- Settings Sheet Strings -->
+    <string name="settings_title">Налаштування</string>
+    <string name="settings_section_appearance">Вигляд</string>
+    <string name="settings_theme_title">Тема</string>
+    <string name="settings_theme_system">Системна</string>
+    <string name="settings_theme_light">Світла</string>
+    <string name="settings_theme_dark">Темна</string>
+    <string name="settings_theme_system_desc">Слідує системним налаштуванням пристрою</string>
+    <string name="settings_theme_light_desc">Завжди використовувати світлу тему</string>
+    <string name="settings_theme_dark_desc">Завжди використовувати темну тему</string>
+    <string name="settings_dark_mode_title">Темна тема</string>
+    <string name="settings_dark_mode_desc">Перемикання між світлою та темною темами</string>
+    <string name="settings_section_records">Записи та історія</string>
+    <string name="settings_history_title">Історія розрахунків чайових</string>
+    <string name="settings_history_desc">Переглядайте, завантажуйте або очищайте попередні розрахунки</string>
+    <string name="settings_section_language">Мова та регіон</string>
+    <string name="settings_language_title">Вибрати мову</string>
+    <string name="settings_language_desc">Офлайн-локалізовані тексти та валютні стандарти</string>
+    <string name="settings_section_accessibility">Доступність і посібники</string>
+    <string name="settings_senior_mode_title">Режим доступності для старших</string>
+    <string name="settings_senior_mode_desc">Збільшені кнопки, високий контраст та озвучення</string>
+    <string name="settings_tutorial_title">Посібник функцій і навчання</string>
+    <string name="settings_tutorial_desc">Дізнайтеся про режим для старших, швидке додавання та історію</string>
+    <string name="settings_restart_tutorial">Перезапустити навчання</string>
+    <string name="settings_save_prompt_title">Питати про збереження чайових</string>
+    <string name="settings_save_prompt_desc">Питати, чи зберігати розрахунки під час скидання або надсилання</string>
+    <string name="settings_footer_info">Locus • 100% Офлайн і Приватно • Захищене сховище пристрою</string>
+
+    <!-- Coach Mark Navigation & Additional UI Strings -->
+    <string name="coach_step_counter">Крок %1$d з %2$d</string>
+    <string name="coach_skip">Пропустити</string>
+    <string name="coach_back">Назад</string>
+    <string name="coach_next">Далі</string>
+    <string name="coach_got_it">Зрозуміло!</string>
+    <string name="countries_count_label">%d країн</string>
+    <string name="active_location_label">АКТИВНА ЛОКАЦІЯ</string>
+    <string name="search_action">Пошук</string>
+    <string name="clear_search_action">Очистити пошук</string>
+    <string name="selected_indicator">Обрано</string>
+    <string name="history_entry_single">1 запис</string>
+    <string name="history_entries_count">%d записів</string>
+    <string name="history_split_people_format">%1$s: %2$d осіб</string>
+    <string name="per_person_amount_format">%s / особу</string>
+    <string name="each_pays_amount_format">%s з кожного</string>
+    <string name="loaded_calculation_toast">Завантажено розрахунок для: %s</string>
+    <string name="quick_add_content_desc">Додати %s до рахунку</string>
+    <string name="total_calculation_desc">Загальний розрахунок</string>
+    <string name="active_language_mode_desc">Активний режим мови</string>
+    <string name="selected_language_desc">Обрана мова</string>
+    <string name="senior_split_solo">1 особа</string>
+    <string name="senior_split_people">%d осіб</string>
+    <string name="country_matrix_rest_format">%1$s • %2$s: %3$s</string>
+
+    <!-- Localized Tip Badge Labels -->
+    <string name="tip_badge_round_up">Округлити</string>
+    <string name="tip_badge_small_change">Дрібна решта</string>
+    <string name="tip_badge_change">Решта</string>
+    <string name="tip_badge_small_coins">Монети</string>
+    <string name="tip_badge_small_bill">Дрібна купюра</string>
+    <string name="tip_badge_large_bill">Велика купюра</string>
+    <string name="tip_badge_base_change">Базова решта</string>
+    <string name="tip_badge_per_drink">за напій</string>
+    <string name="tip_badge_drink">Напій</string>
+
+    <!-- Tablet Currency Converter Strings -->
+    <string name="tablet_currency_converter_label">Показати у %1$s</string>
+    <string name="tablet_currency_converter_rate">1 %1$s ≈ %2$s %3$s</string>
+    <string name="tablet_currency_converter_offline">Офлайн довідковий курс</string>
+    <string name="tablet_currency_swap_action">Змінити %1$s ↔ %2$s</string>
+
+    <!-- Developer & Debug Tools -->
+    <string name="settings_section_debug">Інструменти розробника та налагодження</string>
+    <string name="settings_force_rtl_title">Примусовий макет RTL</string>
+    <string name="settings_force_rtl_desc">Віддзеркалити інтерфейс справа наліво для перевірки арабської та фарсі</string>
+</resources>

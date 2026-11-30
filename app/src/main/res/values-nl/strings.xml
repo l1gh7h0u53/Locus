@@ -1,0 +1,469 @@
+<resources>
+    <string name="app_name">Locus</string>
+    <string name="service_restaurant">Restaurant</string>
+    <string name="service_delivery">Bezorging</string>
+    <string name="service_takeout">Afhalen</string>
+    <string name="service_foodtruck">Foodtruck</string>
+    <string name="service_groceries">Boodschappen</string>
+    <string name="service_bar">Bar</string>
+    <string name="bill_amount">Rekeningbedrag</string>
+    <string name="enter_bill_amount">VOER REKENINGBEDRAG IN</string>
+    <string name="custom_percentage">Aangepaste fooi %</string>
+    <string name="tip_percent">Fooipercentage</string>
+    <string name="senior_mode_title">Seniorenmodus</string>
+    <string name="senior_mode_desc">Grote knoppen &amp; tekst met hoog contrast</string>
+    <string name="standard_tip">Standaard</string>
+    <string name="generous_tip">Gul</string>
+    <string name="extremely_generous_tip">Extra gul</string>
+    <string name="legend_tip">Legende</string>
+    <string name="angel_tip">Engelenfooi</string>
+    <string name="split_bill">Rekening splitsen</string>
+    <string name="number_of_people">Aantal personen</string>
+    <string name="calculated_tip">Fooibedrag</string>
+    <string name="calculated_total">Totaalbedrag</string>
+    <string name="split_share">Per persoon</string>
+    <string name="total_bill_label">Totaalbedrag</string>
+    <string name="tip_amount_label">Fooibedrag</string>
+    <string name="each_pays_label">Per persoon</string>
+    <string name="service_category">Servicecategorie</string>
+    <string name="select_service_category">KIES SERVICECATEGORIE</string>
+    <string name="haptic_state">Haptische trillingen</string>
+    <string name="clear_button">Alles wissen</string>
+    <string name="round_up">Naar boven afronden</string>
+    <string name="round_down">Naar beneden afronden</string>
+    <string name="custom_slider">Aangepast fooipercentage</string>
+    <string name="calculated_totals">BEREKENDE TOTALEN</string>
+    <string name="reset_calculator">REKENMACHINE RESETTEN</string>
+    <string name="search_country_placeholder">Zoek op naam of ISO (bijv. NL, Japan)...</string>
+    <string name="select_language_title">Taal selecteren</string>
+    <string name="search_language_placeholder">Zoek taal of ISO-code...</string>
+    <string name="no_language_found">Geen overeenkomende taal gevonden</string>
+    <string name="languages_count_label">%d talen</string>
+    <string name="close_button">Sluiten</string>
+    <string name="solo_person">1 persoon (alleen)</string>
+    <string name="people_sharing">%d personen delen</string>
+    <string name="tipping_tiers_header">FOOINIVEAUS VOOR %s</string>
+    <string name="select_currency">VALUTA SELECTEREN</string>
+    <string name="all_currencies">Alle (%d)</string>
+    <string name="more_currencies">+ Meer...</string>
+    <string name="global_currencies_title">Wereldvaluta\'s</string>
+    <string name="currencies_count">%d valuta\'s</string>
+    <string name="search_currency_placeholder">Zoek valuta, code of land...</string>
+    <string name="no_currency_found">Geen overeenkomende valuta gevonden</string>
+    <string name="select_country_title">Land selecteren</string>
+    <string name="regional_matrices_count">192 landen &amp; regionale richtlijnen</string>
+    <string name="culture_advice">Cultureel advies</string>
+    <string name="iso_label">ISO: %1$s • Richting: %2$s</string>
+    <string name="selected_toast">%1$s (%2$s) geselecteerd</string>
+    <string name="toggle_senior_mode">Seniorenmodus met hoog contrast in-/uitschakelen</string>
+    <string name="toggle_theme_mode">Thema wisselen</string>
+    <string name="app_description_semantic">Locus, de toegankelijke wereldwijde fooirekenmachine</string>
+    <string name="passport_logo_desc">Paspoort-applogo</string>
+    <string name="decrease_people">Aantal personen verlagen</string>
+    <string name="increase_people">Aantal personen verhogen</string>
+    <string name="back_to_calculator">Terug naar rekenmachine</string>
+    <string name="share_bill_summary">Samenvatting delen</string>
+    <string name="share_bill_summary_title">Rekeningoverzicht</string>
+    <string name="tip_calculation_desc">Totale rekening: %1$s. Fooi is %2$s. Ieder betaalt %3$s</string>
+
+    <string name="service_restaurants">Restaurants</string>
+    <string name="tier_standard">Standaard</string>
+    <string name="tier_generous">Gul</string>
+    <string name="tier_legend">Legende</string>
+    <string name="tier_mvp">Engelenfooi</string>
+
+    <!-- Matrix & Country Tipping Notes -->
+    <string name="note_default_guideline">Standaard fooirichtlijn is van toepassing.</string>
+    <string name="note_matrix_a_restaurant">Fooi wordt sterk verwacht; contant geld heeft voorkeur.</string>
+    <string name="note_matrix_a_delivery">Geef contant geld rechtstreeks aan de bezorger.</string>
+    <string name="note_matrix_a_takeout">Niet verwacht bij afhalen aan de balie.</string>
+    <string name="note_matrix_a_foodtruck">Optionele fooienpotten.</string>
+    <string name="note_matrix_a_groceries">Inpakmedewerkers werken vaak uitsluitend voor fooi.</string>
+    <string name="note_matrix_a_bar">Geef fooi per drankje of op de eindrekening.</string>
+
+    <string name="note_matrix_b_restaurant">Standaardverwachting voor bediening aan tafel.</string>
+    <string name="note_matrix_b_delivery">Bezorgers waarderen een kleine fooi.</string>
+    <string name="note_matrix_b_takeout">Optionele fooienpotten.</string>
+    <string name="note_matrix_b_foodtruck">Naar boven afronden is gebruikelijk.</string>
+    <string name="note_matrix_b_groceries">Geen fooiengewoonte in winkels.</string>
+    <string name="note_matrix_b_bar">Laat wisselgeld op de bar liggen.</string>
+
+    <string name="note_matrix_c_restaurant">Servicekosten inbegrepen; fooi is een extraatje.</string>
+    <string name="note_matrix_c_delivery">Gebruikelijk bij slecht weer.</string>
+    <string name="note_matrix_c_takeout">Geen verwachting bij afhalen.</string>
+    <string name="note_matrix_c_foodtruck">Alleen naar boven afronden.</string>
+    <string name="note_matrix_c_groceries">Zeer ongebruikelijk.</string>
+    <string name="note_matrix_c_bar">Wisselgeld achterlaten op de bar.</string>
+
+    <string name="note_matrix_d_restaurant">Fooi geven is ongebruikelijk of verwarrend; goede service is standaard.</string>
+    <string name="note_matrix_d_delivery">Geen fooi verwacht.</string>
+    <string name="note_matrix_d_takeout">Geen fooi verwacht.</string>
+    <string name="note_matrix_d_foodtruck">Geen fooi verwacht.</string>
+    <string name="note_matrix_d_groceries">Geen fooi verwacht.</string>
+    <string name="note_matrix_d_bar">Geen fooi verwacht.</string>
+
+    <string name="note_matrix_e_restaurant">Baksjiesj is gebruikelijk; laat contant geld op tafel liggen.</string>
+    <string name="note_matrix_e_delivery">Bezorgers verwachten contant geld.</string>
+    <string name="note_matrix_e_takeout">Fooienpot bij de kassa.</string>
+    <string name="note_matrix_e_foodtruck">Afronden wordt gewaardeerd.</string>
+    <string name="note_matrix_e_groceries">Helpers zijn afhankelijk van deze fooien.</string>
+    <string name="note_matrix_e_bar">Gewaardeerd in hotellounges.</string>
+
+    <!-- Custom Country Notes -->
+    <string name="note_al_restaurant" formatted="false">Fooi wordt zeer gewaardeerd en wordt standaard in toeristische gebieden.</string>
+    <string name="note_al_delivery">Contante fooi aan bezorgers is zeer welkom.</string>
+    <string name="note_al_takeout">Niet verwacht bij afhalen.</string>
+    <string name="note_al_foodtruck">Fooienpotten zijn optioneel.</string>
+    <string name="note_al_groceries">Geen fooiengewoonte.</string>
+    <string name="note_al_bar">Laat het wisselgeld liggen of rond af.</string>
+
+    <string name="note_ar_restaurant" formatted="false">10% contante fooi is gebruikelijk; contant heeft voorkeur door inflatie.</string>
+    <string name="note_ar_delivery" formatted="false">5% - 10% contant aan de bezorger.</string>
+    <string name="note_ar_takeout">Niet verwacht.</string>
+    <string name="note_ar_foodtruck">Kleingeld in de fooienpot.</string>
+    <string name="note_ar_groceries">Kleine biljetten voor inpakkers.</string>
+    <string name="note_ar_bar" formatted="false">Rond af of voeg 10% toe aan de rekening.</string>
+
+    <string name="note_au_restaurant" formatted="false">Fooi is niet gebruikelijk; lonen zijn hoog. 10% voor uitzonderlijke service.</string>
+    <string name="note_au_delivery">Optioneel $2 - $5 voor bezorging bij slecht weer.</string>
+    <string name="note_au_takeout">Geen fooi verwacht.</string>
+    <string name="note_au_foodtruck">Optionele fooienpot.</string>
+    <string name="note_au_groceries">Geen fooi.</string>
+    <string name="note_au_bar">Geen fooi nodig; wisselgeld laten liggen is prima.</string>
+
+    <string name="note_at_restaurant" formatted="false">Fooi wordt verwacht; rond af of voeg 5% - 10% toe aan de rekening.</string>
+    <string name="note_at_delivery">Contant direct aan de bezorger heeft voorkeur (1-2 €).</string>
+    <string name="note_at_takeout">Niet verwacht bij afhalen aan de balie.</string>
+    <string name="note_at_foodtruck">Rond klein geld af.</string>
+    <string name="note_at_groceries">Geen fooi.</string>
+    <string name="note_at_bar">Rond af naar de volgende euro.</string>
+
+    <string name="note_be_restaurant" formatted="false">Servicekosten zijn wettelijk inbegrepen; 5% - 10% voor uitzonderlijke service.</string>
+    <string name="note_be_delivery">Gewaardeerd bij slecht weer of snelle bezorging (1-2 €).</string>
+    <string name="note_be_takeout">Niet verwacht.</string>
+    <string name="note_be_foodtruck">Niet verwacht.</string>
+    <string name="note_be_groceries">Geen fooi.</string>
+    <string name="note_be_bar">Klein extra wisselgeld is welkom.</string>
+
+    <string name="note_br_restaurant" formatted="false">10% servicekosten meestal inbegrepen; extra is optioneel.</string>
+    <string name="note_br_delivery">R$2 - R$5 contant of via de app.</string>
+    <string name="note_br_takeout">Geen fooi.</string>
+    <string name="note_br_foodtruck">Laat het wisselgeld liggen.</string>
+    <string name="note_br_groceries">R$2 - R$5 voor winkelwagenhelpers.</string>
+    <string name="note_br_bar" formatted="false">10% servicekosten op de rekening is standaard.</string>
+
+    <string name="note_ca_restaurant" formatted="false">15% - 20% is standaard voor bediening aan tafel.</string>
+    <string name="note_ca_delivery" formatted="false">10% - 15% via app of contant.</string>
+    <string name="note_ca_takeout">Optionele fooivraag op betaalterminal.</string>
+    <string name="note_ca_foodtruck" formatted="false">10% optie of fooienpot.</string>
+    <string name="note_ca_groceries">Geen fooi.</string>
+    <string name="note_ca_bar" formatted="false">$1 - $2 per drankje of 15% - 20% op de rekening.</string>
+
+    <string name="note_cn_restaurant" formatted="false">Fooi is niet gebruikelijk; 10% servicekosten in luxe hotels.</string>
+    <string name="note_cn_delivery">Geen fooi verwacht.</string>
+    <string name="note_cn_takeout">Geen fooi.</string>
+    <string name="note_cn_foodtruck">Geen fooi.</string>
+    <string name="note_cn_groceries">Geen fooi.</string>
+    <string name="note_cn_bar">Geen fooi.</string>
+
+    <string name="note_co_restaurant" formatted="false">10% vrijwillige fooi staat meestal op de rekening vermeld.</string>
+    <string name="note_co_delivery">2.000 - 5.000 COP contant aan bezorger.</string>
+    <string name="note_co_takeout">Niet gebruikelijk.</string>
+    <string name="note_co_foodtruck">Alleen voor goede service.</string>
+    <string name="note_co_groceries">Kleingeld voor inpakkers.</string>
+    <string name="note_co_bar" formatted="false">10% toegevoegd of afronden.</string>
+
+    <string name="note_dk_restaurant" formatted="false">Service is wettelijk bij de rekening inbegrepen; fooi is zeldzaam.</string>
+    <string name="note_dk_delivery">Zelden verwacht.</string>
+    <string name="note_dk_takeout">Geen fooi.</string>
+    <string name="note_dk_foodtruck">Geen fooi.</string>
+    <string name="note_dk_groceries">Geen fooi.</string>
+    <string name="note_dk_bar">Geen fooienstandaard.</string>
+
+    <string name="note_eg_restaurant" formatted="false">Baksjiesj (10% - 15%) is gebruikelijk; laat contant op tafel liggen.</string>
+    <string name="note_eg_delivery">10 - 20 EGP contant aan bezorger.</string>
+    <string name="note_eg_takeout">Kleingeld wordt gewaardeerd.</string>
+    <string name="note_eg_foodtruck">Rond kleine bedragen af.</string>
+    <string name="note_eg_groceries">5 - 10 EGP voor inpakkers.</string>
+    <string name="note_eg_bar" formatted="false">10% - 15% in lounges.</string>
+
+    <string name="note_fr_restaurant" formatted="false">Service inbegrepen (15% wettelijk); rond af of 1-2 € extra voor geweldige service.</string>
+    <string name="note_fr_delivery">1-2 € contant voor bezorger.</string>
+    <string name="note_fr_takeout">Geen fooi.</string>
+    <string name="note_fr_foodtruck">Rond af naar de volgende euro.</string>
+    <string name="note_fr_groceries">Geen fooi.</string>
+    <string name="note_fr_bar">Rond kleingeld af.</string>
+
+    <string name="note_de_restaurant" formatted="false">Rond af (5% - 10%) en noem het totaalbedrag direct aan de ober voor het betalen.</string>
+    <string name="note_de_delivery">1-2 € contant direct aan de bezorger.</string>
+    <string name="note_de_takeout">Kleingeld in de fooienpot is optioneel.</string>
+    <string name="note_de_foodtruck">Afronden naar de volgende euro is standaard.</string>
+    <string name="note_de_groceries">Geen fooi in supermarkten.</string>
+    <string name="note_de_bar">Rond af naar de volgende euro of voeg kleingeld toe.</string>
+
+    <string name="note_in_restaurant" formatted="false">Controleer de bon op servicekosten (5% - 10%); anders 10% contante fooi.</string>
+    <string name="note_in_delivery">₹20 - ₹50 fooi aan de bezorger wordt gewaardeerd.</string>
+    <string name="note_in_takeout">Kleine fooi in pot optioneel.</string>
+    <string name="note_in_foodtruck">Rond af naar dichtstbijzijnde ₹10 of ₹50.</string>
+    <string name="note_in_groceries">₹20 - ₹50 voor inpakkers of helpers.</string>
+    <string name="note_in_bar" formatted="false">10% fooi op drankjes als er geen servicekosten zijn.</string>
+
+    <string name="note_id_restaurant" formatted="false">Rond af of geef 5% - 10% in toeristische gebieden (Bali).</string>
+    <string name="note_id_delivery">5.000 - 10.000 IDR via app of contant.</string>
+    <string name="note_id_takeout">Niet verwacht.</string>
+    <string name="note_id_foodtruck">Rond af bij warungs.</string>
+    <string name="note_id_groceries">Kleine munten voor parkeerwachters.</string>
+    <string name="note_id_bar">Rond af in beachclubs.</string>
+
+    <string name="note_ie_restaurant" formatted="false">Controleer eerst op servicekosten; 10% - 15% standaard bij tafelbediening.</string>
+    <string name="note_ie_delivery">Rond af / €1-€2 voor lokale maaltijdbezorging.</string>
+    <string name="note_ie_takeout">Niet vereist.</string>
+    <string name="note_ie_foodtruck">Niet vereist.</string>
+    <string name="note_ie_groceries">Geen fooi.</string>
+    <string name="note_ie_bar">Zeldzaam in pubs tenzij er tafelbediening is.</string>
+
+    <string name="note_it_restaurant">Coperto (tafelgeld) gebruikelijk; rond af of 1-2 € per persoon voor goede service.</string>
+    <string name="note_it_delivery">1-2 € contant.</string>
+    <string name="note_it_takeout">Geen fooi.</string>
+    <string name="note_it_foodtruck">Afronden.</string>
+    <string name="note_it_groceries">Geen fooi.</string>
+    <string name="note_it_bar">Muntje op de toonbank voor een espresso aan de bar.</string>
+
+    <string name="note_jp_restaurant">Fooi geven wordt als verwarrend of beledigend gezien; uitstekende service is standaard.</string>
+    <string name="note_jp_delivery">Geen fooi; een beleefde buiging is gebruikelijk.</string>
+    <string name="note_jp_takeout">Geen fooi.</string>
+    <string name="note_jp_foodtruck">Gepast betalen heeft voorkeur; geen fooi.</string>
+    <string name="note_jp_groceries">Geen fooi.</string>
+    <string name="note_jp_bar">Geen fooi; er kunnen zitkosten (Otoshi) gelden.</string>
+
+    <string name="note_mx_restaurant" formatted="false">10% - 15% propina is gebruikelijk; contant of per kaart voor het afrekenen.</string>
+    <string name="note_mx_delivery">20-50 MXN contant aan de bezorger.</string>
+    <string name="note_mx_takeout">Optionele fooienpot.</string>
+    <string name="note_mx_foodtruck">Kleingeld in de fooienpot.</string>
+    <string name="note_mx_groceries">5-10 MXN voor boodschappeninpakkers.</string>
+    <string name="note_mx_bar" formatted="false">10% - 15% per ronde of op de eindrekening.</string>
+
+    <string name="note_nl_restaurant" formatted="false">Service is inbegrepen, maar afronden (5% - 10%) is heel gebruikelijk.</string>
+    <string name="note_nl_delivery">Afronden / 1-2 € wordt gewaardeerd door bezorgers.</string>
+    <string name="note_nl_takeout">Niet standaard.</string>
+    <string name="note_nl_foodtruck">Optioneel wisselgeld.</string>
+    <string name="note_nl_groceries">Geen fooi.</string>
+    <string name="note_nl_bar">Laat het wisselgeld maar zitten.</string>
+
+    <string name="note_nz_restaurant" formatted="false">Geen fooienverwachting; lonen zijn hoog.</string>
+    <string name="note_nz_delivery">Optioneel in apps ($2 - $5).</string>
+    <string name="note_nz_takeout">Geen fooi.</string>
+    <string name="note_nz_foodtruck">Geen fooi.</string>
+    <string name="note_nz_groceries">Geen fooi.</string>
+    <string name="note_nz_bar">Geen fooienstandaard.</string>
+
+    <string name="note_no_restaurant" formatted="false">Servicekosten zijn wettelijk inbegrepen; fooi (5% - 10%) is optioneel.</string>
+    <string name="note_no_delivery">Optioneel via bezorg-apps.</string>
+    <string name="note_no_takeout">Geen fooi verwacht.</string>
+    <string name="note_no_foodtruck">Geen fooi.</string>
+    <string name="note_no_groceries">Geen fooi.</string>
+    <string name="note_no_bar">Afronden bij goede service.</string>
+
+    <string name="note_sg_restaurant" formatted="false">10% servicekosten en 9% GST zijn bij de rekening inbegrepen.</string>
+    <string name="note_sg_delivery">Optioneel 2 - 5 SGD.</string>
+    <string name="note_sg_takeout">Geen fooi.</string>
+    <string name="note_sg_foodtruck">Hawkercentra accepteren absoluut geen fooien.</string>
+    <string name="note_sg_groceries">Geen fooi.</string>
+    <string name="note_sg_bar">Servicekosten inbegrepen op de bon.</string>
+
+    <string name="note_za_restaurant" formatted="false">10% is het standaardminimum voor degelijke service.</string>
+    <string name="note_za_delivery">Rond af / R10 - R20 gewaardeerd door bezorgers.</string>
+    <string name="note_za_takeout">Niet gebruikelijk.</string>
+    <string name="note_za_foodtruck">Niet gebruikelijk.</string>
+    <string name="note_za_groceries">R5 - R10 voor parkeerwachten en inpakkers.</string>
+    <string name="note_za_bar" formatted="false">Rond af of geef 10% op de rekening.</string>
+
+    <string name="note_kr_restaurant">Geen fooiencultuur; service van hoge kwaliteit is inbegrepen.</string>
+    <string name="note_kr_delivery">Geen fooi.</string>
+    <string name="note_kr_takeout">Geen fooi.</string>
+    <string name="note_kr_foodtruck">Geen fooi.</string>
+    <string name="note_kr_groceries">Geen fooi.</string>
+    <string name="note_kr_bar">Geen fooi.</string>
+
+    <string name="note_es_restaurant" formatted="false">Propina is vrijwillig; rond af of laat 5% - 10% achter in restaurants.</string>
+    <string name="note_es_delivery">1 € contant wordt gewaardeerd.</string>
+    <string name="note_es_takeout">Geen fooi.</string>
+    <string name="note_es_foodtruck">Rond af.</string>
+    <string name="note_es_groceries">Geen fooi.</string>
+    <string name="note_es_bar">Klein wisselgeld op het schoteltje achterlaten.</string>
+
+    <string name="note_se_restaurant" formatted="false">Service is inbegrepen; fooi geven is strikt optioneel.</string>
+    <string name="note_se_delivery">Niet verwacht.</string>
+    <string name="note_se_takeout">Geen fooi.</string>
+    <string name="note_se_foodtruck">Geen fooi.</string>
+    <string name="note_se_groceries">Geen fooi.</string>
+    <string name="note_se_bar">Niet verwacht.</string>
+
+    <string name="note_ch_restaurant" formatted="false">Service is wettelijk inbegrepen; afronden (5% - 10%) is normaal.</string>
+    <string name="note_ch_delivery">Gewaardeerd door koeriers.</string>
+    <string name="note_ch_takeout">Niet standaard.</string>
+    <string name="note_ch_foodtruck">Niet standaard.</string>
+    <string name="note_ch_groceries">Geen fooi.</string>
+    <string name="note_ch_bar">Rond af naar de volgende frank.</string>
+
+    <string name="note_th_restaurant" formatted="false">20-50 Baht of 10% in chique zaken; wisselgeld in eenvoudige eetgelegenheden.</string>
+    <string name="note_th_delivery">20-40 Baht contant aan bezorger.</string>
+    <string name="note_th_takeout">Laat kleingeld liggen.</string>
+    <string name="note_th_foodtruck">Kleingeld in fooienpot.</string>
+    <string name="note_th_groceries">Geen fooi verwacht.</string>
+    <string name="note_th_bar">20-50 Baht per ronde of munten laten liggen.</string>
+
+    <string name="note_tr_restaurant" formatted="false">Bahşiş (5% - 10%) contant op tafel (niet per kaart).</string>
+    <string name="note_tr_delivery">20 - 50 TL contant aan bezorger.</string>
+    <string name="note_tr_takeout">Fooienbox bij de kassa.</string>
+    <string name="note_tr_foodtruck">Afronden is voldoende.</string>
+    <string name="note_tr_groceries">10 - 20 TL bij het dragen van tassen.</string>
+    <string name="note_tr_bar" formatted="false">Rond af of 10% per ronde.</string>
+
+    <string name="note_ua_bar" formatted="false">10% fooi is standaard in bars en pubs.</string>
+
+    <string name="note_us_restaurant" formatted="false">Fooi geven is vrijwel verplicht (15% - 20%); obers zijn afhankelijk van fooien.</string>
+    <string name="note_us_delivery" formatted="false">Standaard om bezorgers 10% - 15% via app of contant te geven.</string>
+    <string name="note_us_takeout">Schermen vragen om fooi maar het is geheel optioneel.</string>
+    <string name="note_us_foodtruck">Fooienpotten of digitale schermen zijn gebruikelijk.</string>
+    <string name="note_us_groceries">Optioneel voor inpakkers of afhalen bij de auto ($2 - $5).</string>
+    <string name="note_us_bar" formatted="false">$1 - $2 per drankje of 15% - 20% op de rekening.</string>
+
+    <string name="note_ae_restaurant" formatted="false">Servicekosten meestal inbegrepen; 10% - 15% extra is gebruikelijk voor obers.</string>
+    <string name="note_ae_delivery">5 - 10 AED contant of via app.</string>
+    <string name="note_ae_takeout">Niet standaard.</string>
+    <string name="note_ae_foodtruck">Niet standaard.</string>
+    <string name="note_ae_groceries">5 - 10 AED voor inlaadhulp.</string>
+    <string name="note_ae_bar" formatted="false">Rond af of 10% in luxe lounges.</string>
+
+    <string name="note_gb_restaurant" formatted="false">Controleer de bon op 12,5% vrijwillige servicekosten; voeg 10% - 15% toe indien afwezig.</string>
+    <string name="note_gb_delivery">£1 - £2 contant of via app is gebruikelijk.</string>
+    <string name="note_gb_takeout">Optionele wisselgeldpot.</string>
+    <string name="note_gb_foodtruck">Optionele fooienpotten.</string>
+    <string name="note_gb_groceries">Geen fooi.</string>
+    <string name="note_gb_bar">Zelden verwacht tenzij er tafelbediening is.</string>
+
+    <!-- Text-to-Speech (TTS) accessibility strings for Senior Mode -->
+    <string name="tts_tap_to_read">Tik om de berekende totalen hardop te horen</string>
+    <string name="tts_tap_to_speak_label">Tik om te luisteren</string>
+    <string name="tts_speaking_now">Totalen worden voorgelezen</string>
+
+    <!-- Cultural Tipping Tip FAB and Modal strings -->
+    <string name="cultural_tip_fab_desc">Culturele fooitip voor %s</string>
+    <string name="cultural_tip_dialog_title">Fooienetiquette</string>
+    <string name="cultural_tip_understood">Begrepen</string>
+    <string name="cultural_tip_view_country_details">Alle landen bekijken</string>
+    <string name="unlock_global_explorer_countdown">Nog %d tikken om Global Explorer te ontgrendelen</string>
+    <string name="unlock_global_explorer_countdown_one">Nog 1 tik om Global Explorer te ontgrendelen</string>
+    <string name="unlock_global_explorer_success">🎉 Geheim ontdekt! Wereldwijde landenkiezer ontgrendeld</string>
+
+    <!-- General Labels -->
+    <string name="bill_input_label">Rekening</string>
+    <string name="split_bill_label">Splitsen</string>
+
+    <!-- Coach marks & Onboarding -->
+    <string name="senior_mode_subtitle">Toegankelijkheidsmodus met hoog contrast</string>
+    <string name="senior_mode_explanation">Maakt knoppen groter, verhoogt het contrast en leest berekeningen hardop voor met spraaksynthese.</string>
+    <string name="quick_add_title">Snel-toevoegen-knoppen</string>
+    <string name="quick_add_subtitle">Versnel je invoer</string>
+    <string name="quick_add_description">Tik op bedragchips zoals +$5, +$10 of +$50 om veelvoorkomende bedragen direct op te tellen zonder te typen.</string>
+    <string name="coach_step_history_title">Fooigeschiedenis &amp; Voorkeuren</string>
+    <string name="coach_step_history_subtitle">Bekijk opgeslagen fooien op elk moment</string>
+    <string name="coach_step_history_desc">Open eenvoudig eerdere berekeningen, pas opslagvragen aan en herstart deze rondleiding wanneer je wilt.</string>
+
+    <!-- DataStore Tip History & Save Prompt Strings -->
+    <string name="save_tip_title">Wil je dit opslaan?</string>
+    <string name="save_tip_message">Sla deze fooiberekening op in je geschiedenis om later terug te zien of te laden.</string>
+    <string name="save_button_confirm">Fooi opslaan</string>
+    <string name="save_button_dismiss">Niet opslaan</string>
+    <string name="tip_saved_snackbar">Fooiberekening opgeslagen in geschiedenis</string>
+    <string name="history_button_label">Geschiedenis</string>
+    <string name="history_title">Fooigeschiedenis</string>
+    <string name="history_empty_state">Nog geen opgeslagen berekeningen</string>
+    <string name="history_clear_all">Alles wissen</string>
+    <string name="history_load_action">Laden</string>
+    <string name="history_delete_item">Verwijderen</string>
+    <string name="save_prompt_setting_title">Opslagmelding</string>
+    <string name="save_prompt_toggle_label">Vragen om op te slaan:</string>
+    <string name="save_prompt_always_mode">Altijd</string>
+    <string name="save_prompt_never_mode">Nooit</string>
+    <string name="tutorial_toggle_label">Rondleiding bij start:</string>
+    <string name="tutorial_toggle_always">Altijd</string>
+    <string name="tutorial_toggle_never">Nooit</string>
+    <string name="save_to_history_action">Opslaan in geschiedenis</string>
+
+    <!-- Settings Sheet Strings -->
+    <string name="settings_title">Instellingen</string>
+    <string name="settings_section_appearance">Weergave</string>
+    <string name="settings_theme_title">Thema</string>
+    <string name="settings_theme_system">Systeem</string>
+    <string name="settings_theme_light">Licht</string>
+    <string name="settings_theme_dark">Donker</string>
+    <string name="settings_theme_system_desc">Volgt systeeminstellingen van apparaat</string>
+    <string name="settings_theme_light_desc">Altijd licht thema gebruiken</string>
+    <string name="settings_theme_dark_desc">Altijd donker thema gebruiken</string>
+    <string name="settings_dark_mode_title">Donker thema</string>
+    <string name="settings_dark_mode_desc">Schakelen tussen lichte en donkere thema\'s</string>
+    <string name="settings_section_records">Overzicht &amp; Geschiedenis</string>
+    <string name="settings_history_title">Fooiberekeningsgeschiedenis</string>
+    <string name="settings_history_desc">Eerdere berekeningen bekijken, laden of wissen</string>
+    <string name="settings_section_language">Taal &amp; Regio</string>
+    <string name="settings_language_title">Taal selecteren</string>
+    <string name="settings_language_desc">Offline vertaalde tekst en valutastandaarden</string>
+    <string name="settings_section_accessibility">Toegankelijkheid &amp; Gidsen</string>
+    <string name="settings_senior_mode_title">Senioren-toegankelijkheidsmodus</string>
+    <string name="settings_senior_mode_desc">Vergrote knoppen, hoog contrast en spraakvoorlezing</string>
+    <string name="settings_tutorial_title">Functiegids &amp; Rondleiding</string>
+    <string name="settings_tutorial_desc">Leer werken met Seniorenmodus, Snel toevoegen en Geschiedenis</string>
+    <string name="settings_restart_tutorial">Rondleiding herstarten</string>
+    <string name="settings_save_prompt_title">Vragen om fooien op te slaan</string>
+    <string name="settings_save_prompt_desc">Vragen of berekeningen opgeslagen moeten worden bij resetten of delen</string>
+    <string name="settings_footer_info">Locus • 100% Offline &amp; Privé • Veilige apparaatopslag</string>
+
+    <!-- Coach Mark Navigation & Additional UI Strings -->
+    <string name="coach_step_counter">Stap %1$d van %2$d</string>
+    <string name="coach_skip">Overslaan</string>
+    <string name="coach_back">Vorige</string>
+    <string name="coach_next">Volgende</string>
+    <string name="coach_got_it">Begrepen!</string>
+    <string name="countries_count_label">%d landen</string>
+    <string name="active_location_label">ACTIEVE LOCATIE</string>
+    <string name="search_action">Zoeken</string>
+    <string name="clear_search_action">Zoekopdracht wissen</string>
+    <string name="selected_indicator">Geselecteerd</string>
+    <string name="history_entry_single">1 item</string>
+    <string name="history_entries_count">%d items</string>
+    <string name="history_split_people_format">%1$s: %2$d personen</string>
+    <string name="per_person_amount_format">%s / persoon</string>
+    <string name="each_pays_amount_format">%s per persoon</string>
+    <string name="loaded_calculation_toast">Berekening geladen voor %s</string>
+    <string name="quick_add_content_desc">Voeg %s toe aan rekening</string>
+    <string name="total_calculation_desc">Totale berekening</string>
+    <string name="active_language_mode_desc">Actieve taalmodus</string>
+    <string name="selected_language_desc">Geselecteerde taal</string>
+    <string name="senior_split_solo">1 persoon</string>
+    <string name="senior_split_people">%d personen</string>
+    <string name="country_matrix_rest_format">%1$s • %2$s: %3$s</string>
+
+    <!-- Localized Tip Badge Labels -->
+    <string name="tip_badge_round_up">Afronden</string>
+    <string name="tip_badge_small_change">Kleingeld</string>
+    <string name="tip_badge_change">Wisselgeld</string>
+    <string name="tip_badge_small_coins">Kleine munten</string>
+    <string name="tip_badge_small_bill">Klein biljet</string>
+    <string name="tip_badge_large_bill">Groot biljet</string>
+    <string name="tip_badge_base_change">Basiswisselgeld</string>
+    <string name="tip_badge_per_drink">per drankje</string>
+    <string name="tip_badge_drink">Drankje</string>
+
+    <!-- Tablet Currency Converter Strings -->
+    <string name="tablet_currency_converter_label">Toon in %1$s</string>
+    <string name="tablet_currency_converter_rate">1 %1$s ≈ %2$s %3$s</string>
+    <string name="tablet_currency_converter_offline">Offline referentiekoers</string>
+    <string name="tablet_currency_swap_action">Wissel %1$s ↔ %2$s</string>
+
+    <!-- Developer & Debug Tools -->
+    <string name="settings_section_debug">Ontwikkelaars- &amp; foutopsporingstools</string>
+    <string name="settings_force_rtl_title">RTL-indeling forceren</string>
+    <string name="settings_force_rtl_desc">UI van rechts naar links spiegelen om Arabisch en Farsi te testen</string>
+</resources>

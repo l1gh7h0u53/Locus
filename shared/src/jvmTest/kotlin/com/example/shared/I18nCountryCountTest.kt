@@ -50,7 +50,11 @@ class I18nCountryCountTest {
     fun `all internationalization strings resources reflect 192 countries and zero 193 occurrences`() {
         val root = findWorkspaceRoot()
         val resDir = File(root, "app/src/main/res")
-        val expectedLocales = listOf("en", "ar", "bn", "de", "es", "fr", "hi", "ja", "pt", "ru", "zh")
+        val expectedLocales = listOf(
+            "en", "ar", "bn", "cs", "da", "de", "es", "fa", "fi", "fil",
+            "fr", "hi", "is", "it", "ja", "ko", "nb", "nl", "pl", "pt",
+            "ru", "sv", "th", "tr", "uk", "vi", "zh", "zh-TW"
+        )
 
         val valuesDirs = resDir.listFiles { file ->
             file.isDirectory &&
@@ -61,7 +65,12 @@ class I18nCountryCountTest {
         // Ensure every expected i18n language has a corresponding values*/strings.xml folder
         val discoveredFolderNames = valuesDirs.map { it.name }.toSet()
         for (lang in expectedLocales) {
-            val expectedFolder = if (lang == "en") "values" else "values-$lang"
+            val expectedFolder = when (lang) {
+                "en" -> "values"
+                "fil" -> "values-b+fil"
+                "zh-TW" -> "values-zh-rTW"
+                else -> "values-$lang"
+            }
             assertTrue(
                 discoveredFolderNames.contains(expectedFolder),
                 "Missing i18n resource directory '$expectedFolder' under ${resDir.path}"
@@ -77,11 +86,17 @@ class I18nCountryCountTest {
             val matricesCount = strings["regional_matrices_count"]
             assertNotNull(matricesCount, "Missing regional_matrices_count in ${dir.name}/strings.xml")
             assertTrue(
-                matricesCount.contains("192") || matricesCount.contains("১৯২") || matricesCount.contains("١٩٢"),
+                matricesCount.contains("192") ||
+                    matricesCount.contains("১৯২") ||
+                    matricesCount.contains("١٩٢") ||
+                    matricesCount.contains("۱۹۲"),
                 "Expected '192' (or localized equivalent) in ${dir.name} regional_matrices_count, got: '$matricesCount'"
             )
             assertFalse(
-                matricesCount.contains("193") || matricesCount.contains("১৯৩") || matricesCount.contains("١٩٣"),
+                matricesCount.contains("193") ||
+                    matricesCount.contains("১৯৩") ||
+                    matricesCount.contains("١٩٣") ||
+                    matricesCount.contains("۱۹۳"),
                 "Found stale '193' in ${dir.name} regional_matrices_count: '$matricesCount'"
             )
 
@@ -98,7 +113,10 @@ class I18nCountryCountTest {
             // Guard the entire strings.xml file so no stray 193 exists in any localized resource
             for ((key, value) in strings) {
                 assertFalse(
-                    value.contains("193") || value.contains("১৯৩") || value.contains("١٩٣"),
+                    value.contains("193") ||
+                        value.contains("১৯৩") ||
+                        value.contains("١٩٣") ||
+                        value.contains("۱۹۳"),
                     "Unexpected 193 reference in ${dir.name}/strings.xml key '$key': '$value'"
                 )
             }
@@ -106,7 +124,7 @@ class I18nCountryCountTest {
     }
 
     @Test
-    fun `country data registry countryList defines exactly 192 entries and 11 matrix localizations`() {
+    fun `country data registry countryList defines exactly 192 entries and 28 matrix localizations`() {
         val root = findWorkspaceRoot()
         val registrySource = File(root, "app/src/main/java/com/example/CountryDataRegistry.kt").readText()
         val countryListStart = registrySource.indexOf("private val countryList: List<CountryTippingData>")
@@ -117,9 +135,13 @@ class I18nCountryCountTest {
         val entryCount = Regex("""\bcreateCountry\(""").findAll(countryListBlock).count()
         assertEquals(192, entryCount, "Expected exactly 192 entries in CountryDataRegistry.countryList, found $entryCount")
 
-        // Verify all 11 i18n language keys exist for every tipping matrix (A..E) in GlobalExplorerLocalization
+        // Verify all 28 i18n language keys exist for every tipping matrix (A..E) in GlobalExplorerLocalization
         val localizationSource = File(root, "app/src/main/java/com/example/i18n/GlobalExplorerLocalization.kt").readText()
-        val expectedLocales = listOf("en", "de", "fr", "es", "pt", "ru", "ja", "zh", "ar", "hi", "bn")
+        val expectedLocales = listOf(
+            "en", "ar", "bn", "cs", "da", "de", "es", "fa", "fi", "fil",
+            "fr", "hi", "is", "it", "ja", "ko", "nb", "nl", "pl", "pt",
+            "ru", "sv", "th", "tr", "uk", "vi", "zh", "zh-TW"
+        )
         for (lang in expectedLocales) {
             val matrixLocaleMentions = Regex(""""$lang"\s+to\s+"""").findAll(localizationSource).count()
             assertTrue(

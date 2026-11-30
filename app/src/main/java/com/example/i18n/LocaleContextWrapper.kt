@@ -14,13 +14,14 @@ import java.util.Locale
  *
  * Description:
  * Injects a customized [Configuration] into the Android [Context] hierarchy at runtime.
- * Allows instant, flicker-free language switching (e.g., between English, German, Spanish,
- * French, Arabic, Chinese, Japanese, Russian) without requiring a full process restart.
+ * Allows instant, flicker-free language switching across all 28 supported offline languages
+ * (including Traditional vs. Simplified Chinese, Filipino/Tagalog, Norwegian Bokmål, and RTL
+ * Arabic & Iranian Persian/Farsi) without requiring a full process restart.
  *
  * Capabilities:
  * - API 24+ LocaleList support: Updates Android N+ locale lists and layout direction (LTR/RTL).
  * - Legacy fallback: Sets configuration locale for older Android API levels.
- * - RTL awareness: Automatically flips layout directions for Right-to-Left languages (Arabic).
+ * - RTL awareness: Automatically flips layout directions for Right-to-Left languages (Arabic, Persian).
  * =========================================================================================
  */
 class LocaleContextWrapper(base: Context) : ContextWrapper(base) {
@@ -29,13 +30,24 @@ class LocaleContextWrapper(base: Context) : ContextWrapper(base) {
          * Wraps an existing [Context] with a new [Configuration] tuned to the requested [languageCode].
          *
          * @param context Source Android context.
-         * @param languageCode 2-letter ISO 639-1 language code (e.g. "en", "de", "es", "zh", "ar").
+         * @param languageCode Canonical language tag (e.g. `"en"`, `"zh-TW"`, `"fil"`, `"fa"`, `"ar"`).
+         * @param forceRtl When `true`, forces the wrapped configuration's layout direction to RTL
+         *   while retaining the requested language's strings and regional formatting.
          * @return Wrapped [ContextWrapper] referencing the localized configuration.
          */
-        fun wrap(context: Context, languageCode: String): ContextWrapper {
-            val locale = when (languageCode) {
+        fun wrap(
+            context: Context,
+            languageCode: String,
+            forceRtl: Boolean = false
+        ): ContextWrapper {
+            val normalized = LanguageResolver.normalizeLanguageCode(languageCode)
+            val locale = when (normalized) {
                 "zh" -> Locale.SIMPLIFIED_CHINESE
-                else -> Locale.forLanguageTag(languageCode)
+                "zh-TW" -> Locale.TRADITIONAL_CHINESE
+                "fil" -> Locale.forLanguageTag("fil-PH")
+                "nb" -> Locale.forLanguageTag("nb-NO")
+                "fa" -> Locale.forLanguageTag("fa-IR")
+                else -> Locale.forLanguageTag(normalized)
             }
             Locale.setDefault(locale)
 
@@ -49,7 +61,9 @@ class LocaleContextWrapper(base: Context) : ContextWrapper(base) {
                 configuration.locale = locale
             }
 
-            configuration.setLayoutDirection(locale)
+            // Override layout direction with an RTL locale when Force RTL debug mode is active
+            val directionLocale = if (forceRtl) Locale.forLanguageTag("fa-IR") else locale
+            configuration.setLayoutDirection(directionLocale)
             val newContext = context.createConfigurationContext(configuration)
             return ContextWrapper(newContext)
         }

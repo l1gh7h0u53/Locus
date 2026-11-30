@@ -77,7 +77,8 @@ class ExampleUnitTest {
 
     @Test
     fun testGlobalExplorerUnlockLocalizationAllLanguages() {
-        val languages = listOf("en", "de", "es", "fr", "pt", "ru", "zh", "ja", "ar", "hi", "bn")
+        val languages = com.example.i18n.LanguageResolver.SUPPORTED_LANGUAGES
+        assertEquals(28, languages.size)
         for (lang in languages) {
             val countdownMsg4 = com.example.i18n.GlobalExplorerLocalization.getUnlockCountdownText(4, lang)
             val countdownMsg1 = com.example.i18n.GlobalExplorerLocalization.getUnlockCountdownText(1, lang)
@@ -94,6 +95,21 @@ class ExampleUnitTest {
         assertEquals("Faltan 4 toques para desbloquear el Explorador Global", com.example.i18n.GlobalExplorerLocalization.getUnlockCountdownText(4, "es"))
         assertEquals("Encore 4 appuis pour déverrouiller l'Explorateur Global", com.example.i18n.GlobalExplorerLocalization.getUnlockCountdownText(4, "fr"))
         assertEquals("还需轻触 4 次以解锁全球探索器", com.example.i18n.GlobalExplorerLocalization.getUnlockCountdownText(4, "zh"))
+        assertEquals("還需輕觸 4 次以解鎖全球探索器", com.example.i18n.GlobalExplorerLocalization.getUnlockCountdownText(4, "zh-TW"))
         assertEquals("グローバルエクスプローラー解除まであと 4 回タップ", com.example.i18n.GlobalExplorerLocalization.getUnlockCountdownText(4, "ja"))
+        org.junit.Assert.assertNotEquals(
+            com.example.i18n.GlobalExplorerLocalization.getUnlockCountdownText(4, "en"),
+            com.example.i18n.GlobalExplorerLocalization.getUnlockCountdownText(4, "tr")
+        )
+        org.junit.Assert.assertNotEquals(
+            com.example.i18n.GlobalExplorerLocalization.getUnlockCountdownText(4, "en"),
+            com.example.i18n.GlobalExplorerLocalization.getUnlockCountdownText(4, "fa")
+        )
+
+        // Verify all 28 languages sort alphabetically by localized name in current language
+        val englishSorted = com.example.i18n.LanguageResolver.getSortedLanguagesForLocale("en")
+        assertEquals(28, englishSorted.size)
+        assertEquals("ar", englishSorted.first().code) // "Arabic"
+        assertEquals("vi", englishSorted.last().code)  // "Vietnamese"
     }
 }

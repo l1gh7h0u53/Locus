@@ -1,0 +1,469 @@
+<resources>
+    <string name="app_name">Locus</string>
+    <string name="service_restaurant">Restaurant</string>
+    <string name="service_delivery">Levering</string>
+    <string name="service_takeout">Takeaway</string>
+    <string name="service_foodtruck">Foodtruck</string>
+    <string name="service_groceries">Dagligvarer</string>
+    <string name="service_bar">Bar</string>
+    <string name="bill_amount">Regningsbeløb</string>
+    <string name="enter_bill_amount">INDTAST REGNINGSBELØB</string>
+    <string name="custom_percentage">Brugerdefineret drikkepenge %</string>
+    <string name="tip_percent">Drikkepengeprocent</string>
+    <string name="senior_mode_title">Seniortilstand</string>
+    <string name="senior_mode_desc">Store knapper &amp; tekst med høj kontrast</string>
+    <string name="standard_tip">Standard</string>
+    <string name="generous_tip">Generøs</string>
+    <string name="extremely_generous_tip">Ekstra generøs</string>
+    <string name="legend_tip">Legende</string>
+    <string name="angel_tip">Engledrikkepenge</string>
+    <string name="split_bill">Del regning</string>
+    <string name="number_of_people">Antal personer</string>
+    <string name="calculated_tip">Drikkepengebeløb</string>
+    <string name="calculated_total">Samlet regning</string>
+    <string name="split_share">Hver betaler</string>
+    <string name="total_bill_label">Samlet regning</string>
+    <string name="tip_amount_label">Drikkepengebeløb</string>
+    <string name="each_pays_label">Hver betaler</string>
+    <string name="service_category">Servicekategori</string>
+    <string name="select_service_category">VÆLG SERVICEKATEGORI</string>
+    <string name="haptic_state">Haptisk vibration</string>
+    <string name="clear_button">Ryd alt</string>
+    <string name="round_up">Rund op</string>
+    <string name="round_down">Rund ned</string>
+    <string name="custom_slider">Brugerdefineret procentdel</string>
+    <string name="calculated_totals">BEREGNEDE BELØB</string>
+    <string name="reset_calculator">NULSTIL LOMMEREGNER</string>
+    <string name="search_country_placeholder">Søg efter navn eller ISO (f.eks. DK, Japan)...</string>
+    <string name="select_language_title">Vælg sprog</string>
+    <string name="search_language_placeholder">Søg sprog eller ISO-kode...</string>
+    <string name="no_language_found">Intet matchende sprog fundet</string>
+    <string name="languages_count_label">%d sprog</string>
+    <string name="close_button">Luk</string>
+    <string name="solo_person">1 person (alene)</string>
+    <string name="people_sharing">%d personer deler</string>
+    <string name="tipping_tiers_header">DRIKKEPENGENIVEAUER FOR %s</string>
+    <string name="select_currency">VÆLG VALUTA</string>
+    <string name="all_currencies">Alle (%d)</string>
+    <string name="more_currencies">+ Flere...</string>
+    <string name="global_currencies_title">Globale valutaer</string>
+    <string name="currencies_count">%d valutaer</string>
+    <string name="search_currency_placeholder">Søg valuta, kode eller land...</string>
+    <string name="no_currency_found">Ingen matchende valuta fundet</string>
+    <string name="select_country_title">Vælg land</string>
+    <string name="regional_matrices_count">192 lande &amp; regionale retningslinjer</string>
+    <string name="culture_advice">Kulturelt råd</string>
+    <string name="iso_label">ISO: %1$s • Retning: %2$s</string>
+    <string name="selected_toast">Valgte %1$s (%2$s)</string>
+    <string name="toggle_senior_mode">Slå seniortilstand med høj kontrast til/fra</string>
+    <string name="toggle_theme_mode">Skift tematilstand</string>
+    <string name="app_description_semantic">Locus, den tilgængelige globale drikkepengeberegner</string>
+    <string name="passport_logo_desc">Pas-applogo</string>
+    <string name="decrease_people">Reducer antal personer</string>
+    <string name="increase_people">Forøg antal personer</string>
+    <string name="back_to_calculator">Tilbage til beregner</string>
+    <string name="share_bill_summary">Del oversigt</string>
+    <string name="share_bill_summary_title">Regningsoversigt</string>
+    <string name="tip_calculation_desc">Samlet regning: %1$s. Drikkepenge er %2$s. Hver person betaler %3$s</string>
+
+    <string name="service_restaurants">Restauranter</string>
+    <string name="tier_standard">Standard</string>
+    <string name="tier_generous">Generøs</string>
+    <string name="tier_legend">Legende</string>
+    <string name="tier_mvp">Engledrikkepenge</string>
+
+    <!-- Matrix & Country Tipping Notes -->
+    <string name="note_default_guideline">Standard retningslinje for drikkepenge gælder.</string>
+    <string name="note_matrix_a_restaurant">Drikkepenge forventes stærkt; kontanter foretrækkes.</string>
+    <string name="note_matrix_a_delivery">Giv kontanter direkte til chaufføren.</string>
+    <string name="note_matrix_a_takeout">Forventes ikke ved afhentning ved disken.</string>
+    <string name="note_matrix_a_foodtruck">Valgfri drikkepengeglas.</string>
+    <string name="note_matrix_a_groceries">Pakkehjælpere arbejder ofte udelukkende for drikkepenge.</string>
+    <string name="note_matrix_a_bar">Giv drikkepenge pr. omgang eller på den endelige regning.</string>
+
+    <string name="note_matrix_b_restaurant">Standardforventning ved bordservering.</string>
+    <string name="note_matrix_b_delivery">Bude sætter pris på mindre drikkepenge.</string>
+    <string name="note_matrix_b_takeout">Valgfri drikkepengeglas.</string>
+    <string name="note_matrix_b_foodtruck">Afrunding opad er almindeligt.</string>
+    <string name="note_matrix_b_groceries">Ingen drikkepengeskik i butikker.</string>
+    <string name="note_matrix_b_bar">Efterlad byttepenge på bardisken.</string>
+
+    <string name="note_matrix_c_restaurant">Service er inkluderet; drikkepenge er en bonus.</string>
+    <string name="note_matrix_c_delivery">Almindeligt i dårligt vejr.</string>
+    <string name="note_matrix_c_takeout">Ingen forventning ved afhentning.</string>
+    <string name="note_matrix_c_foodtruck">Kun afrunding opad.</string>
+    <string name="note_matrix_c_groceries">Meget ualmindeligt.</string>
+    <string name="note_matrix_c_bar">Byttepenge efterlades ved bardisken.</string>
+
+    <string name="note_matrix_d_restaurant">Drikkepenge er usædvanligt eller forvirrende; god service er standard.</string>
+    <string name="note_matrix_d_delivery">Ingen drikkepenge forventes.</string>
+    <string name="note_matrix_d_takeout">Ingen drikkepenge forventes.</string>
+    <string name="note_matrix_d_foodtruck">Ingen drikkepenge forventes.</string>
+    <string name="note_matrix_d_groceries">Ingen drikkepenge forventes.</string>
+    <string name="note_matrix_d_bar">Ingen drikkepenge forventes.</string>
+
+    <string name="note_matrix_e_restaurant">Baksheesh er kutyme; efterlad kontanter på bordet.</string>
+    <string name="note_matrix_e_delivery">Bude forventer kontanter i hånden.</string>
+    <string name="note_matrix_e_takeout">Drikkepengebøsse ved kassen.</string>
+    <string name="note_matrix_e_foodtruck">Afrunding opad påskønnes.</string>
+    <string name="note_matrix_e_groceries">Hjælpere lever af disse drikkepenge.</string>
+    <string name="note_matrix_e_bar">Påskønnes i hotellounger.</string>
+
+    <!-- Custom Country Notes -->
+    <string name="note_al_restaurant" formatted="false">Drikkepenge påskønnes meget og er ved at blive standard i turistområder.</string>
+    <string name="note_al_delivery">Kontante drikkepenge til chauffører hilses meget velkommen.</string>
+    <string name="note_al_takeout">Forventes ikke ved afhentning.</string>
+    <string name="note_al_foodtruck">Drikkepengeglas er valgfri.</string>
+    <string name="note_al_groceries">Ingen drikkepengestandard.</string>
+    <string name="note_al_bar">Behold byttepengene eller rund op.</string>
+
+    <string name="note_ar_restaurant" formatted="false">10% kontant propina er kutyme; kontanter foretrækkes pga. inflation.</string>
+    <string name="note_ar_delivery" formatted="false">5% - 10% kontant til buddet.</string>
+    <string name="note_ar_takeout">Forventes ikke.</string>
+    <string name="note_ar_foodtruck">Småpenge i drikkepengeglasset.</string>
+    <string name="note_ar_groceries">Små sedler til pakkehjælpere.</string>
+    <string name="note_ar_bar" formatted="false">Rund op eller læg 10% til regningen.</string>
+
+    <string name="note_au_restaurant" formatted="false">Drikkepenge er ikke kutyme; lønningerne er høje. 10% for enestående service.</string>
+    <string name="note_au_delivery">Valgfrit $2 - $5 for levering i dårligt vejr.</string>
+    <string name="note_au_takeout">Ingen drikkepenge forventes.</string>
+    <string name="note_au_foodtruck">Valgfrit drikkepengeglas.</string>
+    <string name="note_au_groceries">Ingen drikkepenge.</string>
+    <string name="note_au_bar">Ingen drikkepenge nødvendig; lad byttepengene ligge.</string>
+
+    <string name="note_at_restaurant" formatted="false">Drikkepenge forventes; rund op eller læg 5% - 10% til regningen.</string>
+    <string name="note_at_delivery">Kontanter direkte til chaufføren foretrækkes (1-2 €).</string>
+    <string name="note_at_takeout">Forventes ikke ved afhentning ved disken.</string>
+    <string name="note_at_foodtruck">Rund småpenge op.</string>
+    <string name="note_at_groceries">Ingen drikkepenge.</string>
+    <string name="note_at_bar">Rund op til nærmeste euro.</string>
+
+    <string name="note_be_restaurant" formatted="false">Service er inkluderet ved lov; 5% - 10% for enestående service.</string>
+    <string name="note_be_delivery">Påskønnes ved dårligt vejr eller hurtig levering (1-2 €).</string>
+    <string name="note_be_takeout">Forventes ikke.</string>
+    <string name="note_be_foodtruck">Forventes ikke.</string>
+    <string name="note_be_groceries">Ingen drikkepenge.</string>
+    <string name="note_be_bar">Lidt ekstra småpenge er velkomne.</string>
+
+    <string name="note_br_restaurant" formatted="false">10% servicegebyr er normalt inkluderet; ekstra er valgfrit.</string>
+    <string name="note_br_delivery">R$2 - R$5 kontant eller via app.</string>
+    <string name="note_br_takeout">Ingen drikkepenge.</string>
+    <string name="note_br_foodtruck">Lad byttepengene ligge.</string>
+    <string name="note_br_groceries">R$2 - R$5 til indkøbsvognshjælpere.</string>
+    <string name="note_br_bar" formatted="false">10% servicegebyr på regningen er standard.</string>
+
+    <string name="note_ca_restaurant" formatted="false">15% - 20% er standard ved bordservering.</string>
+    <string name="note_ca_delivery" formatted="false">10% - 15% via app eller kontant.</string>
+    <string name="note_ca_takeout">Valgfri drikkepengeprompt på terminalen.</string>
+    <string name="note_ca_foodtruck" formatted="false">10% valg eller drikkepengeglas.</string>
+    <string name="note_ca_groceries">Ingen drikkepenge.</string>
+    <string name="note_ca_bar" formatted="false">$1 - $2 pr. drink eller 15% - 20% på regningen.</string>
+
+    <string name="note_cn_restaurant" formatted="false">Drikkepenge er ikke kutyme; 10% servicegebyr på luksushoteller.</string>
+    <string name="note_cn_delivery">Ingen drikkepenge forventes.</string>
+    <string name="note_cn_takeout">Ingen drikkepenge.</string>
+    <string name="note_cn_foodtruck">Ingen drikkepenge.</string>
+    <string name="note_cn_groceries">Ingen drikkepenge.</string>
+    <string name="note_cn_bar">Ingen drikkepenge.</string>
+
+    <string name="note_co_restaurant" formatted="false">10% frivillig drikkepenge står normalt på regningen.</string>
+    <string name="note_co_delivery">2.000 - 5.000 COP kontant til buddet.</string>
+    <string name="note_co_takeout">Ikke kutyme.</string>
+    <string name="note_co_foodtruck">Kun for god service.</string>
+    <string name="note_co_groceries">Småpenge til pakkehjælpere.</string>
+    <string name="note_co_bar" formatted="false">10% lagt til eller rundet op.</string>
+
+    <string name="note_dk_restaurant" formatted="false">Service er inkluderet i regningen ved lov; drikkepenge er sjældent.</string>
+    <string name="note_dk_delivery">Sjældent forventet.</string>
+    <string name="note_dk_takeout">Ingen drikkepenge.</string>
+    <string name="note_dk_foodtruck">Ingen drikkepenge.</string>
+    <string name="note_dk_groceries">Ingen drikkepenge.</string>
+    <string name="note_dk_bar">Ingen drikkepengestandard.</string>
+
+    <string name="note_eg_restaurant" formatted="false">Baksheesh (10% - 15%) er kutyme; læg kontanter på bordet.</string>
+    <string name="note_eg_delivery">10 - 20 EGP kontant til buddet.</string>
+    <string name="note_eg_takeout">Småpenge påskønnes.</string>
+    <string name="note_eg_foodtruck">Rund småbeløb op.</string>
+    <string name="note_eg_groceries">5 - 10 EGP til pakkere.</string>
+    <string name="note_eg_bar" formatted="false">10% - 15% i lounger.</string>
+
+    <string name="note_fr_restaurant" formatted="false">Service inkluderet (15% ved lov); rund op eller læg 1-2 € for god service.</string>
+    <string name="note_fr_delivery">1-2 € kontant til buddet.</string>
+    <string name="note_fr_takeout">Ingen drikkepenge.</string>
+    <string name="note_fr_foodtruck">Rund op til næste euro.</string>
+    <string name="note_fr_groceries">Ingen drikkepenge.</string>
+    <string name="note_fr_bar">Rund småpenge op.</string>
+
+    <string name="note_de_restaurant" formatted="false">Rund op (5% - 10%) og sig det samlede beløb direkte til tjeneren før betaling.</string>
+    <string name="note_de_delivery">1-2 € kontant direkte til chaufføren.</string>
+    <string name="note_de_takeout">Småpenge i drikkepengeglasset er valgfrit.</string>
+    <string name="note_de_foodtruck">Afrunding til næste euro er standard.</string>
+    <string name="note_de_groceries">Ingen drikkepenge i supermarkeder.</string>
+    <string name="note_de_bar">Rund op til næste euro eller læg småpenge.</string>
+
+    <string name="note_in_restaurant" formatted="false">Tjek regningen for servicegebyr (5% - 10%); ellers 10% kontant.</string>
+    <string name="note_in_delivery">₹20 - ₹50 til buddet påskønnes.</string>
+    <string name="note_in_takeout">Lille drikkepenge i glas valgfrit.</string>
+    <string name="note_in_foodtruck">Rund op til nærmeste ₹10 eller ₹50.</string>
+    <string name="note_in_groceries">₹20 - ₹50 til pakkere eller hjælpere.</string>
+    <string name="note_in_bar" formatted="false">10% på drikkevarer, hvis intet servicegebyr.</string>
+
+    <string name="note_id_restaurant" formatted="false">Rund op eller giv 5% - 10% i turistområder (Bali).</string>
+    <string name="note_id_delivery">5.000 - 10.000 IDR via app eller kontant.</string>
+    <string name="note_id_takeout">Forventes ikke.</string>
+    <string name="note_id_foodtruck">Rund op hos warungs.</string>
+    <string name="note_id_groceries">Småmønter til parkeringsvagter.</string>
+    <string name="note_id_bar">Rund op på strandklubber.</string>
+
+    <string name="note_ie_restaurant" formatted="false">Tjek først for servicegebyr; 10% - 15% standard ved bordservering.</string>
+    <string name="note_ie_delivery">Rund op / €1-€2 for lokal madlevering.</string>
+    <string name="note_ie_takeout">Ikke påkrævet.</string>
+    <string name="note_ie_foodtruck">Ikke påkrævet.</string>
+    <string name="note_ie_groceries">Ingen drikkepenge.</string>
+    <string name="note_ie_bar">Sjældent på pubber medmindre der er bordservering.</string>
+
+    <string name="note_it_restaurant">Coperto (kuvertgebyr) er almindeligt; rund op eller 1-2 € pr. person.</string>
+    <string name="note_it_delivery">1-2 € kontant.</string>
+    <string name="note_it_takeout">Ingen drikkepenge.</string>
+    <string name="note_it_foodtruck">Rund op.</string>
+    <string name="note_it_groceries">Ingen drikkepenge.</string>
+    <string name="note_it_bar">Lille mønt på disken for stående espresso.</string>
+
+    <string name="note_jp_restaurant">Drikkepenge opfattes som forvirrende eller fornærmende; fremragende service er standard.</string>
+    <string name="note_jp_delivery">Ingen drikkepenge; et høfligt buk er kutyme.</string>
+    <string name="note_jp_takeout">Ingen drikkepenge.</string>
+    <string name="note_jp_foodtruck">Lige penge foretrækkes; ingen drikkepenge.</string>
+    <string name="note_jp_groceries">Ingen drikkepenge.</string>
+    <string name="note_jp_bar">Ingen drikkepenge; siddegebyr (Otoshi) kan forekomme.</string>
+
+    <string name="note_mx_restaurant" formatted="false">10% - 15% propina er kutyme; kontant eller kort før afregning.</string>
+    <string name="note_mx_delivery">20-50 MXN kontant til buddet.</string>
+    <string name="note_mx_takeout">Valgfrit drikkepengeglas.</string>
+    <string name="note_mx_foodtruck">Småpenge i drikkepengebøssen.</string>
+    <string name="note_mx_groceries">5-10 MXN til pakkehjælpere.</string>
+    <string name="note_mx_bar" formatted="false">10% - 15% pr. runde eller på slutregningen.</string>
+
+    <string name="note_nl_restaurant" formatted="false">Service er inkluderet, men afrunding (5% - 10%) er meget almindeligt.</string>
+    <string name="note_nl_delivery">Afrunding / 1-2 € påskønnes af madbude.</string>
+    <string name="note_nl_takeout">Ikke standard.</string>
+    <string name="note_nl_foodtruck">Valgfri småpenge.</string>
+    <string name="note_nl_groceries">Ingen drikkepenge.</string>
+    <string name="note_nl_bar">Lad byttepengene ligge.</string>
+
+    <string name="note_nz_restaurant" formatted="false">Ingen forventning om drikkepenge; lønninger er høje.</string>
+    <string name="note_nz_delivery">Valgfrit i apps ($2 - $5).</string>
+    <string name="note_nz_takeout">Ingen drikkepenge.</string>
+    <string name="note_nz_foodtruck">Ingen drikkepenge.</string>
+    <string name="note_nz_groceries">Ingen drikkepenge.</string>
+    <string name="note_nz_bar">Ingen drikkepengestandard.</string>
+
+    <string name="note_no_restaurant" formatted="false">Servicegebyr er inkluderet ved lov; drikkepenge (5% - 10%) er valgfrit.</string>
+    <string name="note_no_delivery">Valgfrit via madapps.</string>
+    <string name="note_no_takeout">Ingen drikkepenge forventes.</string>
+    <string name="note_no_foodtruck">Ingen drikkepenge.</string>
+    <string name="note_no_groceries">Ingen drikkepenge.</string>
+    <string name="note_no_bar">Rund op ved god service.</string>
+
+    <string name="note_sg_restaurant" formatted="false">10% servicegebyr og 9% GST er inkluderet på regningen.</string>
+    <string name="note_sg_delivery">Valgfrit 2 - 5 SGD.</string>
+    <string name="note_sg_takeout">Ingen drikkepenge.</string>
+    <string name="note_sg_foodtruck">Hawker-centre modtager strengt taget ikke drikkepenge.</string>
+    <string name="note_sg_groceries">Ingen drikkepenge.</string>
+    <string name="note_sg_bar">Servicegebyr inkluderet i regningen.</string>
+
+    <string name="note_za_restaurant" formatted="false">10% er standardminimum for god service.</string>
+    <string name="note_za_delivery">Rund op / R10 - R20 påskønnes af bude.</string>
+    <string name="note_za_takeout">Ikke kutyme.</string>
+    <string name="note_za_foodtruck">Ikke kutyme.</string>
+    <string name="note_za_groceries">R5 - R10 til parkeringsvagter og pakkere.</string>
+    <string name="note_za_bar" formatted="false">Rund op eller 10% på regningen.</string>
+
+    <string name="note_kr_restaurant">Ingen drikkepengekultur; høj servicekvalitet er inkluderet.</string>
+    <string name="note_kr_delivery">Ingen drikkepenge.</string>
+    <string name="note_kr_takeout">Ingen drikkepenge.</string>
+    <string name="note_kr_foodtruck">Ingen drikkepenge.</string>
+    <string name="note_kr_groceries">Ingen drikkepenge.</string>
+    <string name="note_kr_bar">Ingen drikkepenge.</string>
+
+    <string name="note_es_restaurant" formatted="false">Propina er frivilligt; rund op eller læg 5% - 10% på restauranter.</string>
+    <string name="note_es_delivery">1 € kontant påskønnes.</string>
+    <string name="note_es_takeout">Ingen drikkepenge.</string>
+    <string name="note_es_foodtruck">Rund op.</string>
+    <string name="note_es_groceries">Ingen drikkepenge.</string>
+    <string name="note_es_bar">Småpenge efterlades på underkoppen.</string>
+
+    <string name="note_se_restaurant" formatted="false">Service er inkluderet; drikkepenge er helt valgfrit.</string>
+    <string name="note_se_delivery">Forventes ikke.</string>
+    <string name="note_se_takeout">Ingen drikkepenge.</string>
+    <string name="note_se_foodtruck">Ingen drikkepenge.</string>
+    <string name="note_se_groceries">Ingen drikkepenge.</string>
+    <string name="note_se_bar">Forventes ikke.</string>
+
+    <string name="note_ch_restaurant" formatted="false">Service er inkluderet ved lov; afrunding (5% - 10%) er normalt.</string>
+    <string name="note_ch_delivery">Påskønnes af kurerer.</string>
+    <string name="note_ch_takeout">Ikke standard.</string>
+    <string name="note_ch_foodtruck">Ikke standard.</string>
+    <string name="note_ch_groceries">Ingen drikkepenge.</string>
+    <string name="note_ch_bar">Rund op til nærmeste franc.</string>
+
+    <string name="note_th_restaurant" formatted="false">20-50 Baht eller 10% på fine steder; byttepenge på afslappede steder.</string>
+    <string name="note_th_delivery">20-40 Baht kontant til buddet.</string>
+    <string name="note_th_takeout">Efterlad småpenge.</string>
+    <string name="note_th_foodtruck">Småpenge i drikkepengeglasset.</string>
+    <string name="note_th_groceries">Ingen drikkepenge forventes.</string>
+    <string name="note_th_bar">20-50 Baht pr. omgang eller lad mønter ligge.</string>
+
+    <string name="note_tr_restaurant" formatted="false">Bahşiş (5% - 10%) kontant på bordet (ikke med kort).</string>
+    <string name="note_tr_delivery">20 - 50 TL kontant til buddet.</string>
+    <string name="note_tr_takeout">Drikkepengebøsse ved kassen.</string>
+    <string name="note_tr_foodtruck">Afrunding er tilstrækkeligt.</string>
+    <string name="note_tr_groceries">10 - 20 TL ved hjælp med poser.</string>
+    <string name="note_tr_bar" formatted="false">Rund op eller 10% pr. omgang.</string>
+
+    <string name="note_ua_bar" formatted="false">10% drikkepenge er standard på barer og pubber.</string>
+
+    <string name="note_us_restaurant" formatted="false">Drikkepenge er nærmest obligatorisk (15% - 20%); tjenere lever af drikkepenge.</string>
+    <string name="note_us_delivery" formatted="false">Standard at give bude 10% - 15% via app eller kontant.</string>
+    <string name="note_us_takeout">Skærme spørger om drikkepenge, men det er helt valgfrit.</string>
+    <string name="note_us_foodtruck">Drikkepengeglas eller skærmprompts er almindelige.</string>
+    <string name="note_us_groceries">Valgfrit til pakkere eller kantstensafhentning ($2 - $5).</string>
+    <string name="note_us_bar" formatted="false">$1 - $2 pr. drink eller 15% - 20% på regningen.</string>
+
+    <string name="note_ae_restaurant" formatted="false">Servicegebyr er oftest inkluderet; 10% - 15% ekstra er traditionelt.</string>
+    <string name="note_ae_delivery">5 - 10 AED kontant eller via app.</string>
+    <string name="note_ae_takeout">Ikke standard.</string>
+    <string name="note_ae_foodtruck">Ikke standard.</string>
+    <string name="note_ae_groceries">5 - 10 AED til pakke- og læssehjælpere.</string>
+    <string name="note_ae_bar" formatted="false">Rund op eller 10% i luksuslounger.</string>
+
+    <string name="note_gb_restaurant" formatted="false">Tjek regningen for frivilligt 12,5% servicegebyr; læg 10% - 15% til hvis udeladt.</string>
+    <string name="note_gb_delivery">£1 - £2 kontant eller app-drikkepenge er almindeligt.</string>
+    <string name="note_gb_takeout">Valgfrit byttepengeglas.</string>
+    <string name="note_gb_foodtruck">Valgfri drikkepengeglas.</string>
+    <string name="note_gb_groceries">Ingen drikkepenge.</string>
+    <string name="note_gb_bar">Sjældent forventet medmindre bordservering.</string>
+
+    <!-- Text-to-Speech (TTS) accessibility strings for Senior Mode -->
+    <string name="tts_tap_to_read">Tryk for at høre beregnede totaler læst højt</string>
+    <string name="tts_tap_to_speak_label">Tryk for at lytte</string>
+    <string name="tts_speaking_now">Læser totaler højt</string>
+
+    <!-- Cultural Tipping Tip FAB and Modal strings -->
+    <string name="cultural_tip_fab_desc">Kulturelt drikkepengetip for %s</string>
+    <string name="cultural_tip_dialog_title">Drikkepengeetikette</string>
+    <string name="cultural_tip_understood">Forstået</string>
+    <string name="cultural_tip_view_country_details">Udforsk alle lande</string>
+    <string name="unlock_global_explorer_countdown">%d tryk tilbage for at låse Global Explorer op</string>
+    <string name="unlock_global_explorer_countdown_one">1 tryk tilbage for at låse Global Explorer op</string>
+    <string name="unlock_global_explorer_success">🎉 Hemmelighed opdaget! Global landevælger låst op</string>
+
+    <!-- General Labels -->
+    <string name="bill_input_label">Regning</string>
+    <string name="split_bill_label">Del</string>
+
+    <!-- Coach marks & Onboarding -->
+    <string name="senior_mode_subtitle">Tilgængelighedstilstand med høj kontrast</string>
+    <string name="senior_mode_explanation">Forstørrer knapper, øger kontrasten og læser beregninger højt med tekst-til-tale.</string>
+    <string name="quick_add_title">Hurtig-tilføj knapper</string>
+    <string name="quick_add_subtitle">Gør regningsindtastningen hurtigere</string>
+    <string name="quick_add_description">Tryk på beløbschips som +$5, +$10 eller +$50 for hurtigt at tilføje almindelige beløb uden at skrive.</string>
+    <string name="coach_step_history_title">Drikkepengehistorik &amp; Præferencer</string>
+    <string name="coach_step_history_subtitle">Gennemse gemte drikkepenge når som helst</string>
+    <string name="coach_step_history_desc">Få let adgang til tidligere beregninger, tilpas gem-prompter og genstart denne guide når som helst.</string>
+
+    <!-- DataStore Tip History & Save Prompt Strings -->
+    <string name="save_tip_title">Vil du gemme den?</string>
+    <string name="save_tip_message">Gem denne drikkepengeberegning i din historik for at se eller indlæse den senere.</string>
+    <string name="save_button_confirm">Gem drikkepenge</string>
+    <string name="save_button_dismiss">Gem ikke</string>
+    <string name="tip_saved_snackbar">Drikkepengeberegning gemt i historikken</string>
+    <string name="history_button_label">Historik</string>
+    <string name="history_title">Drikkepengehistorik</string>
+    <string name="history_empty_state">Ingen gemte beregninger endnu</string>
+    <string name="history_clear_all">Ryd alt</string>
+    <string name="history_load_action">Indlæs</string>
+    <string name="history_delete_item">Slet</string>
+    <string name="save_prompt_setting_title">Gem-prompt</string>
+    <string name="save_prompt_toggle_label">Spørg om at gemme:</string>
+    <string name="save_prompt_always_mode">Altid</string>
+    <string name="save_prompt_never_mode">Aldrig</string>
+    <string name="tutorial_toggle_label">Guide ved opstart:</string>
+    <string name="tutorial_toggle_always">Altid</string>
+    <string name="tutorial_toggle_never">Aldrig</string>
+    <string name="save_to_history_action">Gem i historik</string>
+
+    <!-- Settings Sheet Strings -->
+    <string name="settings_title">Indstillinger</string>
+    <string name="settings_section_appearance">Udseende</string>
+    <string name="settings_theme_title">Tema</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Lyst</string>
+    <string name="settings_theme_dark">Mørkt</string>
+    <string name="settings_theme_system_desc">Følger enhedens systemindstillinger</string>
+    <string name="settings_theme_light_desc">Brug altid lyst tema</string>
+    <string name="settings_theme_dark_desc">Brug altid mørkt tema</string>
+    <string name="settings_dark_mode_title">Mørkt tema</string>
+    <string name="settings_dark_mode_desc">Skift mellem lyst og mørkt visuelt tema</string>
+    <string name="settings_section_records">Poster &amp; Historik</string>
+    <string name="settings_history_title">Drikkepengehistorik</string>
+    <string name="settings_history_desc">Gennemse, genindlæs eller ryd tidligere beregninger</string>
+    <string name="settings_section_language">Sprog &amp; Region</string>
+    <string name="settings_language_title">Vælg sprog</string>
+    <string name="settings_language_desc">Offline lokaliseret tekst og valutastandarder</string>
+    <string name="settings_section_accessibility">Tilgængelighed &amp; Guides</string>
+    <string name="settings_senior_mode_title">Senior-tilgængelighedstilstand</string>
+    <string name="settings_senior_mode_desc">Forstørrede knapper, høj kontrast og oplæsning</string>
+    <string name="settings_tutorial_title">Funktionsguide &amp; Vejledning</string>
+    <string name="settings_tutorial_desc">Lær at bruge Seniortilstand, Hurtig-tilføj og Historik</string>
+    <string name="settings_restart_tutorial">Genstart vejledning</string>
+    <string name="settings_save_prompt_title">Spørg om at gemme drikkepenge</string>
+    <string name="settings_save_prompt_desc">Spørg om beregninger skal gemmes ved nulstilling eller deling</string>
+    <string name="settings_footer_info">Locus • 100% Offline &amp; Privat • Sikker enhedslagring</string>
+
+    <!-- Coach Mark Navigation & Additional UI Strings -->
+    <string name="coach_step_counter">Trin %1$d af %2$d</string>
+    <string name="coach_skip">Spring over</string>
+    <string name="coach_back">Tilbage</string>
+    <string name="coach_next">Næste</string>
+    <string name="coach_got_it">Forstået!</string>
+    <string name="countries_count_label">%d lande</string>
+    <string name="active_location_label">AKTIV PLACERING</string>
+    <string name="search_action">Søg</string>
+    <string name="clear_search_action">Ryd søgning</string>
+    <string name="selected_indicator">Valgt</string>
+    <string name="history_entry_single">1 post</string>
+    <string name="history_entries_count">%d poster</string>
+    <string name="history_split_people_format">%1$s: %2$d personer</string>
+    <string name="per_person_amount_format">%s / person</string>
+    <string name="each_pays_amount_format">%s hver</string>
+    <string name="loaded_calculation_toast">Indlæste beregning for %s</string>
+    <string name="quick_add_content_desc">Tilføj %s til regning</string>
+    <string name="total_calculation_desc">Samlet beregning</string>
+    <string name="active_language_mode_desc">Aktiv sprogtilstand</string>
+    <string name="selected_language_desc">Valgt sprog</string>
+    <string name="senior_split_solo">1 person</string>
+    <string name="senior_split_people">%d personer</string>
+    <string name="country_matrix_rest_format">%1$s • %2$s: %3$s</string>
+
+    <!-- Localized Tip Badge Labels -->
+    <string name="tip_badge_round_up">Rund op</string>
+    <string name="tip_badge_small_change">Småpenge</string>
+    <string name="tip_badge_change">Byttepenge</string>
+    <string name="tip_badge_small_coins">Småmønter</string>
+    <string name="tip_badge_small_bill">Lille seddel</string>
+    <string name="tip_badge_large_bill">Stor seddel</string>
+    <string name="tip_badge_base_change">Grundbyttepenge</string>
+    <string name="tip_badge_per_drink">pr. drink</string>
+    <string name="tip_badge_drink">Drink</string>
+
+    <!-- Tablet Currency Converter Strings -->
+    <string name="tablet_currency_converter_label">Vis i %1$s</string>
+    <string name="tablet_currency_converter_rate">1 %1$s ≈ %2$s %3$s</string>
+    <string name="tablet_currency_converter_offline">Offline referencekurs</string>
+    <string name="tablet_currency_swap_action">Byt %1$s ↔ %2$s</string>
+
+    <!-- Developer & Debug Tools -->
+    <string name="settings_section_debug">Udvikler- og fejlfindingsværktøjer</string>
+    <string name="settings_force_rtl_title">Tving RTL-layout</string>
+    <string name="settings_force_rtl_desc">Spejlvend brugerfladen højre-mod-venstre for at teste arabisk og farsi</string>
+</resources>

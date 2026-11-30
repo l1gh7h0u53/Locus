@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForwardIos
+import androidx.compose.material.icons.automirrored.filled.FormatTextdirectionRToL
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.Accessibility
 import androidx.compose.material.icons.filled.BookmarkBorder
@@ -114,6 +115,8 @@ import com.example.i18n.LocaleContextWrapper
  * @param onToggleSeniorMode Callback invoked to toggle senior accessibility mode.
  * @param onRestartTutorial Callback invoked to re-launch the onboarding coach marks overlay.
  * @param onSavePromptModeChange Callback invoked to update the persistent save prompt preference.
+ * @param isForceRtl Debug toggle forcing Right-to-Left layout direction across all screens.
+ * @param onToggleForceRtl Callback invoked when the user flips the debug Force RTL switch.
  * =========================================================================================
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -137,18 +140,21 @@ fun SettingsBottomSheet(
     onRestartTutorial: () -> Unit = {},
     onSavePromptModeChange: (SavePromptMode) -> Unit = {},
     onEasterEggUnlocked: () -> Unit = {},
-    isTabletLayout: Boolean = false
+    isTabletLayout: Boolean = false,
+    isForceRtl: Boolean = false,
+    onToggleForceRtl: () -> Unit = {}
 ) {
     var themeTapCount by remember { mutableIntStateOf(0) }
     val baseContext = LocalContext.current
-    val localizedContext = remember(currentLanguage, baseContext) {
+    val effectiveRtl = isForceRtl || LanguageResolver.isRtl(currentLanguage)
+    val localizedContext = remember(currentLanguage, isForceRtl, baseContext) {
         try {
-            LocaleContextWrapper.wrap(baseContext, currentLanguage)
+            LocaleContextWrapper.wrap(baseContext, currentLanguage, forceRtl = isForceRtl)
         } catch (_: Throwable) {
             baseContext
         }
     }
-    val layoutDir = if (LanguageResolver.isRtl(currentLanguage)) {
+    val layoutDir = if (effectiveRtl) {
         LayoutDirection.Rtl
     } else {
         LayoutDirection.Ltr
@@ -469,10 +475,12 @@ fun SettingsBottomSheet(
             SettingsSectionHeader(title = stringResource(R.string.settings_section_language))
             Spacer(modifier = Modifier.height(8.dp))
 
-            val currentLangName = if (isManualLanguageOverride) {
-                LanguageResolver.TARGET_LANGUAGES[currentLanguage]?.name ?: currentLanguage.uppercase()
+            val currentLangLocalized = LanguageResolver.getLocalizedLanguageName(currentLanguage, currentLanguage)
+            val currentLangNative = LanguageResolver.TARGET_LANGUAGES[LanguageResolver.normalizeLanguageCode(currentLanguage)]?.name
+            val currentLangName = if (currentLangNative != null && !currentLangNative.equals(currentLangLocalized, ignoreCase = true)) {
+                "$currentLangLocalized • $currentLangNative"
             } else {
-                stringResource(R.string.auto_language_option)
+                currentLangLocalized
             }
 
             SettingsTileCard(
@@ -697,6 +705,62 @@ fun SettingsBottomSheet(
                 },
                 testTag = "settings_restart_tutorial_button",
                 onClick = onRestartTutorial
+            )
+
+            Spacer(modifier = Modifier.height(18.dp))
+
+            // SECTION 5: DEVELOPER & DEBUG TOOLS (RTL Mirroring Verification)
+            SettingsSectionHeader(title = stringResource(R.string.settings_section_debug))
+            Spacer(modifier = Modifier.height(8.dp))
+
+            SettingsTileCard(
+                icon = Icons.AutoMirrored.Filled.FormatTextdirectionRToL,
+                iconTint = if (isForceRtl) {
+                    MaterialTheme.colorScheme.tertiary
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
+                title = stringResource(R.string.settings_force_rtl_title),
+                subtitle = stringResource(R.string.settings_force_rtl_desc),
+                trailingContent = {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = if (isForceRtl) {
+                                MaterialTheme.colorScheme.tertiaryContainer
+                            } else {
+                                MaterialTheme.colorScheme.surfaceVariant
+                            },
+                            modifier = Modifier.testTag("settings_layout_direction_badge")
+                        ) {
+                            Text(
+                                text = if (effectiveRtl) "RTL" else "LTR",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = if (isForceRtl) {
+                                    MaterialTheme.colorScheme.onTertiaryContainer
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                },
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                            )
+                        }
+                        Switch(
+                            checked = isForceRtl,
+                            onCheckedChange = { onToggleForceRtl() },
+                            colors = SwitchDefaults.colors(
+                                checkedThumbColor = MaterialTheme.colorScheme.tertiary,
+                                checkedTrackColor = MaterialTheme.colorScheme.tertiaryContainer
+                            ),
+                            modifier = Modifier.testTag("settings_force_rtl_toggle")
+                        )
+                    }
+                },
+                testTag = "settings_force_rtl_card",
+                onClick = onToggleForceRtl
             )
 
             Spacer(modifier = Modifier.height(24.dp))

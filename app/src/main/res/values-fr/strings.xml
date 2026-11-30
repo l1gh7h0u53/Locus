@@ -37,8 +37,9 @@
     <string name="reset_calculator">RÉINITIALISER</string>
     <string name="search_country_placeholder">Rechercher par pays, code ISO (ex. FR, Japon)...</string>
     <string name="select_language_title">Sélectionner la langue</string>
-    <string name="auto_language_option">Résolution automatique hors ligne</string>
-    <string name="auto_language_sub">Langue système &amp; carte ISO locale</string>
+    <string name="search_language_placeholder">Rechercher une langue ou un code ISO...</string>
+    <string name="no_language_found">Aucune langue correspondante</string>
+    <string name="languages_count_label">%d langues</string>
     <string name="close_button">Fermer</string>
     <string name="solo_person">1 Personne (Solo)</string>
     <string name="people_sharing">%d Personnes se partagent</string>
@@ -463,4 +464,9 @@
     <string name="tablet_currency_converter_rate">1 %1$s ≈ %2$s %3$s</string>
     <string name="tablet_currency_converter_offline">Taux indicatif hors ligne</string>
     <string name="tablet_currency_swap_action">Permuter %1$s ↔ %2$s</string>
+
+    <!-- Developer & Debug Tools -->
+    <string name="settings_section_debug">Outils de développement et débogage</string>
+    <string name="settings_force_rtl_title">Forcer la disposition RTL</string>
+    <string name="settings_force_rtl_desc">Inverser l\'interface de droite à gauche pour tester l\'arabe et le persan</string>
 </resources>

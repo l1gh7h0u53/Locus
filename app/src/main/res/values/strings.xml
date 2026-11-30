@@ -36,8 +36,9 @@
     <string name="reset_calculator">RESET CALCULATOR</string>
     <string name="search_country_placeholder">Search by name, ISO (e.g. US, Japan)...</string>
     <string name="select_language_title">Select Language</string>
-    <string name="auto_language_option">Auto Offline Resolution</string>
-    <string name="auto_language_sub">System Locale &amp; Offline ISO Map</string>
+    <string name="search_language_placeholder">Search language or ISO code...</string>
+    <string name="no_language_found">No matching language found</string>
+    <string name="languages_count_label">%d Languages</string>
     <string name="close_button">Close</string>
     <string name="solo_person">1 Person (Solo)</string>
     <string name="people_sharing">%d People Sharing</string>
@@ -352,6 +353,9 @@
     <string name="cultural_tip_dialog_title">Tipping Etiquette</string>
     <string name="cultural_tip_understood">Got it</string>
     <string name="cultural_tip_view_country_details">Explore all countries</string>
+    <string name="unlock_global_explorer_countdown">%d taps to unlock Global Explorer</string>
+    <string name="unlock_global_explorer_countdown_one">1 tap to unlock Global Explorer</string>
+    <string name="unlock_global_explorer_success">🎉 Secret Discovered! Global Country Selector Unlocked</string>
 
     <!-- General Labels -->
     <string name="bill_input_label">Bill</string>
@@ -457,4 +461,9 @@
     <string name="tablet_currency_converter_rate">1 %1$s ≈ %2$s %3$s</string>
     <string name="tablet_currency_converter_offline">Offline reference rate</string>
     <string name="tablet_currency_swap_action">Swap %1$s ↔ %2$s</string>
+
+    <!-- Developer & Debug Tools -->
+    <string name="settings_section_debug">Developer &amp; Debug Tools</string>
+    <string name="settings_force_rtl_title">Force RTL Layout</string>
+    <string name="settings_force_rtl_desc">Mirror UI right-to-left to test Arabic &amp; Farsi localization</string>
 </resources>

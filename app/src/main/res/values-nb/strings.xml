@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Locus</string>
+    <string name="service_restaurant">Restaurant</string>
+    <string name="service_delivery">Levering</string>
+    <string name="service_takeout">Takeaway</string>
+    <string name="service_foodtruck">Matvogn</string>
+    <string name="service_groceries">Dagligvarer</string>
+    <string name="service_bar">Bar</string>
+    <string name="bill_amount">Regningsbeløp</string>
+    <string name="enter_bill_amount">SKRIV INN REGNINGSBELØP</string>
+    <string name="custom_percentage">Egendefinert tips %</string>
+    <string name="tip_percent">Tipsprosent</string>
+    <string name="senior_mode_title">Seniormodus</string>
+    <string name="senior_mode_desc">Ekstra store knapper &amp; tydelig stor tekst</string>
+    <string name="standard_tip">Standard</string>
+    <string name="generous_tip">Sjenerøs</string>
+    <string name="extremely_generous_tip">Ekstra sjenerøs</string>
+    <string name="legend_tip">Legende</string>
+    <string name="angel_tip">Engletips</string>
+    <string name="split_bill">Del regningen</string>
+    <string name="number_of_people">Antall personer</string>
+    <string name="calculated_tip">Tipsbeløp</string>
+    <string name="calculated_total">Totalbeløp</string>
+    <string name="split_share">Hver betaler</string>
+    <string name="total_bill_label">Totalbeløp</string>
+    <string name="tip_amount_label">Tipsbeløp</string>
+    <string name="each_pays_label">Hver betaler</string>
+    <string name="service_category">Tjenestekategori</string>
+    <string name="select_service_category">VELG TJENESTEKATEGORI</string>
+    <string name="haptic_state">Haptisk vibrasjon</string>
+    <string name="clear_button">Tøm alt</string>
+    <string name="round_up">Rund opp</string>
+    <string name="round_down">Rund ned</string>
+    <string name="custom_slider">Egendefinert tipsprosent</string>
+    <string name="calculated_totals">BEREGNEDE TOTALER</string>
+    <string name="reset_calculator">NULLSTILL KALKULATOR</string>
+    <string name="search_country_placeholder">Søk etter navn, ISO (f.eks. NO, Japan)...</string>
+    <string name="select_language_title">Velg språk</string>
+    <string name="search_language_placeholder">Søk etter språk eller ISO-kode...</string>
+    <string name="no_language_found">Ingen samsvarende språk funnet</string>
+    <string name="languages_count_label">%d språk</string>
+    <string name="close_button">Lukk</string>
+    <string name="solo_person">1 person (Alene)</string>
+    <string name="people_sharing">%d personer deler</string>
+    <string name="tipping_tiers_header">TIPSNIVÅER FOR %s</string>
+    <string name="select_currency">VELG VALUTA</string>
+    <string name="all_currencies">Alle (%d)</string>
+    <string name="more_currencies">+ Flere...</string>
+    <string name="global_currencies_title">Globale valutaer</string>
+    <string name="currencies_count">%d valutaer</string>
+    <string name="search_currency_placeholder">Søk etter valuta, kode eller land...</string>
+    <string name="no_currency_found">Ingen samsvarende valuta funnet</string>
+    <string name="select_country_title">Velg land</string>
+    <string name="regional_matrices_count">192 land &amp; regionale guider</string>
+    <string name="culture_advice">Kulturelle råd</string>
+    <string name="iso_label">ISO: %1$s • Retning: %2$s</string>
+    <string name="selected_toast">Valgt %1$s (%2$s)</string>
+    <string name="toggle_senior_mode">Bytt høykontrast seniormodus</string>
+    <string name="toggle_theme_mode">Bytt temamodus</string>
+    <string name="app_description_semantic">Locus, den tilgjengelige globale tipskalkulatoren</string>
+    <string name="passport_logo_desc">Appens passlogo</string>
+    <string name="decrease_people">Reduser antall personer</string>
+    <string name="increase_people">Øk antall personer</string>
+    <string name="back_to_calculator">Tilbake til kalkulator</string>
+    <string name="share_bill_summary">Del sammendrag</string>
+    <string name="share_bill_summary_title">Regningssammendrag</string>
+    <string name="tip_calculation_desc">Totalregning: %1$s. Tips er %2$s. Hver person betaler %3$s</string>
+
+    <string name="service_restaurants">Restauranter</string>
+    <string name="tier_standard">Standard</string>
+    <string name="tier_generous">Sjenerøs</string>
+    <string name="tier_legend">Legende</string>
+    <string name="tier_mvp">Engletips</string>
+
+    <!-- Matrix & Country Tipping Notes -->
+    <string name="note_default_guideline">Standard retningslinje for tips gjelder.</string>
+    <string name="note_matrix_a_restaurant">Tips er sterkt forventet; kontanter foretrekkes.</string>
+    <string name="note_matrix_a_delivery">Gi kontanter direkte til sjåføren.</string>
+    <string name="note_matrix_a_takeout">Ikke forventet ved henting over disk.</string>
+    <string name="note_matrix_a_foodtruck">Valgfri tipskrukke.</string>
+    <string name="note_matrix_a_groceries">Pakkere jobber ofte utelukkende for tips.</string>
+    <string name="note_matrix_a_bar">Tips per runde eller på sluttregningen.</string>
+
+    <string name="note_matrix_b_restaurant">Standard forventning ved bordservering.</string>
+    <string name="note_matrix_b_delivery">Bud setter pris på en liten tips.</string>
+    <string name="note_matrix_b_takeout">Valgfri tipskrukke.</string>
+    <string name="note_matrix_b_foodtruck">Avrunding oppover er vanlig.</string>
+    <string name="note_matrix_b_groceries">Ingen tipskultur inne i butikker.</string>
+    <string name="note_matrix_b_bar">Legg igjen vekslepenger på disken.</string>
+
+    <string name="note_matrix_c_restaurant">Serviceavgift er inkludert; tips er en bonus.</string>
+    <string name="note_matrix_c_delivery">Vanlig i dårlig vær.</string>
+    <string name="note_matrix_c_takeout">Ingen forventning ved henting.</string>
+    <string name="note_matrix_c_foodtruck">Kun avrunding oppover.</string>
+    <string name="note_matrix_c_groceries">Svært uvanlig.</string>
+    <string name="note_matrix_c_bar">Vekslepenger legges igjen på bardisken.</string>
+
+    <string name="note_matrix_d_restaurant">Tips er uvanlig eller kan virke forvirrende; god service er standard.</string>
+    <string name="note_matrix_d_delivery">Ingen tips forventet.</string>
+    <string name="note_matrix_d_takeout">Ingen tips forventet.</string>
+    <string name="note_matrix_d_foodtruck">Ingen tips forventet.</string>
+    <string name="note_matrix_d_groceries">Ingen tips forventet.</string>
+    <string name="note_matrix_d_bar">Ingen tips forventet.</string>
+
+    <string name="note_matrix_e_restaurant">Baksheesh er vanlig skikk; legg kontanter på bordet.</string>
+    <string name="note_matrix_e_delivery">Bud forventer kontanter i hånden.</string>
+    <string name="note_matrix_e_takeout">Tipsboks ved disken.</string>
+    <string name="note_matrix_e_foodtruck">Avrunding oppover settes pris på.</string>
+    <string name="note_matrix_e_groceries">Hjelpere lever av disse tipsene.</string>
+    <string name="note_matrix_e_bar">Settes pris på i hotellounger.</string>
+
+    <!-- Custom Country Notes -->
+    <string name="note_al_restaurant" formatted="false">Tips settes stor pris på og blir stadig vanligere i turistområder.</string>
+    <string name="note_al_delivery">Kontanttips til sjåfører tas svært godt imot.</string>
+    <string name="note_al_takeout">Ikke forventet ved henting.</string>
+    <string name="note_al_foodtruck">Tipskrukker er valgfrie.</string>
+    <string name="note_al_groceries">Ingen tipstradisjon.</string>
+    <string name="note_al_bar">Behold vekslepengene eller rund opp.</string>
+
+    <string name="note_ar_restaurant" formatted="false">10% kontanttips er vanlig; kontanter foretrekkes grunnet inflasjon.</string>
+    <string name="note_ar_delivery" formatted="false">5% - 10% kontant til budet.</string>
+    <string name="note_ar_takeout">Ikke forventet.</string>
+    <string name="note_ar_foodtruck">Småpenger i tipskrukken.</string>
+    <string name="note_ar_groceries">Små sedler til posepakkere.</string>
+    <string name="note_ar_bar" formatted="false">Rund opp eller 10% på regningen.</string>
+
+    <string name="note_au_restaurant" formatted="false">Tips er ikke vanlig på grunn av høye minstelønner; 10% ved eksepsjonell service.</string>
+    <string name="note_au_delivery">Valgfritt $2 - $5 for levering i dårlig vær.</string>
+    <string name="note_au_takeout">Ingen tips forventet.</string>
+    <string name="note_au_foodtruck">Valgfri tipskrukke.</string>
+    <string name="note_au_groceries">Ingen tips.</string>
+    <string name="note_au_bar">Ingen tips nødvendig; å la vekslepenger ligge er fint.</string>
+
+    <string name="note_at_restaurant" formatted="false">Tips er forventet; rund opp eller legg til 5% - 10% på regningen.</string>
+    <string name="note_at_delivery">Kontanter gitt direkte til sjåføren foretrekkes (1-2 €).</string>
+    <string name="note_at_takeout">Ikke forventet ved henting over disk.</string>
+    <string name="note_at_foodtruck">Rund opp småpenger.</string>
+    <string name="note_at_groceries">Ingen tips.</string>
+    <string name="note_at_bar">Rund opp til nærmeste euro.</string>
+
+    <string name="note_be_restaurant" formatted="false">Serviceavgift er lovpålagt inkludert; tips (5% - 10%) gis ved eksepsjonell service.</string>
+    <string name="note_be_delivery">Settes pris på i dårlig vær eller ved rask levering (1-2 €).</string>
+    <string name="note_be_takeout">Ikke forventet.</string>
+    <string name="note_be_foodtruck">Ikke forventet.</string>
+    <string name="note_be_groceries">Ingen tips.</string>
+    <string name="note_be_bar">Litt ekstra småpenger er velkomment.</string>
+
+    <string name="note_br_restaurant" formatted="false">10% serviceavgift er vanligvis inkludert; ekstra er valgfritt.</string>
+    <string name="note_br_delivery">R$2 - R$5 kontant eller via app.</string>
+    <string name="note_br_takeout">Ingen tips.</string>
+    <string name="note_br_foodtruck">Behold vekslepengene.</string>
+    <string name="note_br_groceries">R$2 - R$5 til handlevognhjelpere.</string>
+    <string name="note_br_bar" formatted="false">10% serviceavgift på regningen er standard.</string>
+
+    <string name="note_ca_restaurant" formatted="false">15% - 20% er standard ved bordservering.</string>
+    <string name="note_ca_delivery" formatted="false">10% - 15% via app eller kontant.</string>
+    <string name="note_ca_takeout">Valgfri tipsforespørsel på terminalen.</string>
+    <string name="note_ca_foodtruck" formatted="false">10% valg eller tipskrukke.</string>
+    <string name="note_ca_groceries">Ingen tips.</string>
+    <string name="note_ca_bar" formatted="false">$1 - $2 per drink eller 15% - 20% på regningen.</string>
+
+    <string name="note_cn_restaurant" formatted="false">Tips er ikke vanlig; 10% serviceavgift på luksushoteller.</string>
+    <string name="note_cn_delivery">Ingen tips forventet.</string>
+    <string name="note_cn_takeout">Ingen tips.</string>
+    <string name="note_cn_foodtruck">Ingen tips.</string>
+    <string name="note_cn_groceries">Ingen tips.</string>
+    <string name="note_cn_bar">Ingen tips.</string>
+
+    <string name="note_co_restaurant" formatted="false">10% frivillig tips står vanligvis oppført på regningen.</string>
+    <string name="note_co_delivery">2 000 - 5 000 COP kontant til budet.</string>
+    <string name="note_co_takeout">Ikke vanlig.</string>
+    <string name="note_co_foodtruck">Kun ved veldig god service.</string>
+    <string name="note_co_groceries">Småpenger til posepakkere.</string>
+    <string name="note_co_bar" formatted="false">10% lagt til eller rund opp.</string>
+
+    <string name="note_dk_restaurant" formatted="false">Service er inkludert i regningen ved lov; tips er sjeldent.</string>
+    <string name="note_dk_delivery">Sjelden forventet.</string>
+    <string name="note_dk_takeout">Ingen tips.</string>
+    <string name="note_dk_foodtruck">Ingen tips.</string>
+    <string name="note_dk_groceries">Ingen tips.</string>
+    <string name="note_dk_bar">Ingen fast tipsstandard.</string>
+
+    <string name="note_eg_restaurant" formatted="false">Baksheesh (10% - 15%) er vanlig; legg kontanter på bordet.</string>
+    <string name="note_eg_delivery">10 - 20 EGP kontant til budet.</string>
+    <string name="note_eg_takeout">Småpenger settes pris på.</string>
+    <string name="note_eg_foodtruck">Rund opp småpenger.</string>
+    <string name="note_eg_groceries">5 - 10 EGP til posepakkere.</string>
+    <string name="note_eg_bar" formatted="false">10% - 15% i lounger.</string>
+
+    <string name="note_fr_restaurant" formatted="false">Service inkludert (15% ved lov); rund opp eller 1-2 € ekstra for god service.</string>
+    <string name="note_fr_delivery">1-2 € kontant til budet.</string>
+    <string name="note_fr_takeout">Ingen tips.</string>
+    <string name="note_fr_foodtruck">Rund opp til nærmeste euro.</string>
+    <string name="note_fr_groceries">Ingen tips.</string>
+    <string name="note_fr_bar">Rund opp småpenger.</string>
+
+    <string name="note_de_restaurant" formatted="false">Rund opp (5% - 10%) og oppgi totalsummen direkte til servitøren før betaling.</string>
+    <string name="note_de_delivery">1-2 € kontant direkte til sjåføren.</string>
+    <string name="note_de_takeout">Småpenger i tipskrukken er valgfritt.</string>
+    <string name="note_de_foodtruck">Avrunding opp til neste euro er standard.</string>
+    <string name="note_de_groceries">Ingen tips i dagligvarebutikker.</string>
+    <string name="note_de_bar">Rund opp til neste euro eller legg igjen småpenger.</string>
+
+    <string name="note_in_restaurant" formatted="false">Sjekk regningen for serviceavgift (5% - 10%); ellers 10% kontanttips.</string>
+    <string name="note_in_delivery">₹20 - ₹50 tips til budet settes pris på.</string>
+    <string name="note_in_takeout">Liten tips i krukken er valgfritt.</string>
+    <string name="note_in_foodtruck">Rund opp til nærmeste ₹10 eller ₹50.</string>
+    <string name="note_in_groceries">₹20 - ₹50 til posepakkere eller hjelpere.</string>
+    <string name="note_in_bar" formatted="false">10% tips på drikkeregning hvis serviceavgift mangler.</string>
+
+    <string name="note_id_restaurant" formatted="false">Rund opp eller 5% - 10% i turistområder (Bali).</string>
+    <string name="note_id_delivery">5 000 - 10 000 IDR via app eller kontant.</string>
+    <string name="note_id_takeout">Ikke forventet.</string>
+    <string name="note_id_foodtruck">Rund opp på lokale warung-steder.</string>
+    <string name="note_id_groceries">Småmynter til parkeringsvakter.</string>
+    <string name="note_id_bar">Rund opp på strandklubber.</string>
+
+    <string name="note_ie_restaurant" formatted="false">Sjekk for serviceavgift først; 10% - 15% standard ved bordservering.</string>
+    <string name="note_ie_delivery">Rund opp / €1-€2 for lokal matlevering.</string>
+    <string name="note_ie_takeout">Ikke påkrevd.</string>
+    <string name="note_ie_foodtruck">Ikke påkrevd.</string>
+    <string name="note_ie_groceries">Ingen tips.</string>
+    <string name="note_ie_bar">Sjelden for pubdrinker med mindre det er bordservering.</string>
+
+    <string name="note_it_restaurant">Coperto (kuvertavgift) er vanlig; rund opp eller 1-2 € per person ved god service.</string>
+    <string name="note_it_delivery">1-2 € kontant.</string>
+    <string name="note_it_takeout">Ingen tips.</string>
+    <string name="note_it_foodtruck">Rund opp.</string>
+    <string name="note_it_groceries">Ingen tips.</string>
+    <string name="note_it_bar">En liten mynt på disken for stående espresso.</string>
+
+    <string name="note_jp_restaurant">Tips regnes som forvirrende eller uhøflig; eksepsjonell service er standard.</string>
+    <string name="note_jp_delivery">Ingen tips; et høflig bukk er vanlig.</string>
+    <string name="note_jp_takeout">Ingen tips.</string>
+    <string name="note_jp_foodtruck">Nøyaktig betaling foretrekkes; ingen tips.</string>
+    <string name="note_jp_groceries">Ingen tips.</string>
+    <string name="note_jp_bar">Ingen tips; sitteavgift (Otoshi) kan påløpe.</string>
+
+    <string name="note_mx_restaurant" formatted="false">10% - 15% propina er vanlig; kontant eller kort før regningen avsluttes.</string>
+    <string name="note_mx_delivery">20-50 MXN kontant til budet.</string>
+    <string name="note_mx_takeout">Valgfri tipskrukke.</string>
+    <string name="note_mx_foodtruck">Småpenger i tipsboksen.</string>
+    <string name="note_mx_groceries">5-10 MXN til posepakkere.</string>
+    <string name="note_mx_bar" formatted="false">10% - 15% per runde eller på sluttregningen.</string>
+
+    <string name="note_nl_restaurant" formatted="false">Service er inkludert, men avrunding (5% - 10%) er svært vanlig.</string>
+    <string name="note_nl_delivery">Rund opp / 1-2 € settes pris på av matbud.</string>
+    <string name="note_nl_takeout">Ikke standard.</string>
+    <string name="note_nl_foodtruck">Valgfrie småpenger.</string>
+    <string name="note_nl_groceries">Ingen tips.</string>
+    <string name="note_nl_bar">Behold vekslepengene.</string>
+
+    <string name="note_nz_restaurant" formatted="false">Ingen forventning om tips; lønningene er gode.</string>
+    <string name="note_nz_delivery">Valgfritt i apper ($2 - $5).</string>
+    <string name="note_nz_takeout">Ingen tips.</string>
+    <string name="note_nz_foodtruck">Ingen tips.</string>
+    <string name="note_nz_groceries">Ingen tips.</string>
+    <string name="note_nz_bar">Ingen tipstradisjon.</string>
+
+    <string name="note_no_restaurant" formatted="false">Serviceavgift er lovpålagt inkludert; tips (5% - 10%) er valgfritt.</string>
+    <string name="note_no_delivery">Valgfritt via matapper.</string>
+    <string name="note_no_takeout">Ingen tips forventet.</string>
+    <string name="note_no_foodtruck">Ingen tips.</string>
+    <string name="note_no_groceries">Ingen tips.</string>
+    <string name="note_no_bar">Avrunding oppover ved god service.</string>
+
+    <string name="note_sg_restaurant" formatted="false">10% serviceavgift og 9% GST er inkludert på regningen.</string>
+    <string name="note_sg_delivery">Valgfritt 2 - 5 SGD.</string>
+    <string name="note_sg_takeout">Ingen tips.</string>
+    <string name="note_sg_foodtruck">Hawker-sentre tar strengt tatt ikke imot tips.</string>
+    <string name="note_sg_groceries">Ingen tips.</string>
+    <string name="note_sg_bar">Serviceavgift er inkludert i regningen.</string>
+
+    <string name="note_za_restaurant" formatted="false">10% er standard minimum for god service.</string>
+    <string name="note_za_delivery">Rund opp / R10 - R20 settes pris på av bud.</string>
+    <string name="note_za_takeout">Ikke vanlig.</string>
+    <string name="note_za_foodtruck">Ikke vanlig.</string>
+    <string name="note_za_groceries">R5 - R10 til parkeringsvakter og posepakkere.</string>
+    <string name="note_za_bar" formatted="false">Rund opp eller 10% på regningen.</string>
+
+    <string name="note_kr_restaurant">Ingen tipskultur; høy servicekvalitet er inkludert.</string>
+    <string name="note_kr_delivery">Ingen tips.</string>
+    <string name="note_kr_takeout">Ingen tips.</string>
+    <string name="note_kr_foodtruck">Ingen tips.</string>
+    <string name="note_kr_groceries">Ingen tips.</string>
+    <string name="note_kr_bar">Ingen tips.</string>
+
+    <string name="note_es_restaurant" formatted="false">Propina er frivillig; rund opp eller legg igjen 5% - 10% på restauranter.</string>
+    <string name="note_es_delivery">1 € kontant settes pris på.</string>
+    <string name="note_es_takeout">Ingen tips.</string>
+    <string name="note_es_foodtruck">Rund opp.</string>
+    <string name="note_es_groceries">Ingen tips.</string>
+    <string name="note_es_bar">Småpenger legges igjen på skålen.</string>
+
+    <string name="note_se_restaurant" formatted="false">Service er inkludert; tips er helt valgfritt.</string>
+    <string name="note_se_delivery">Ikke forventet.</string>
+    <string name="note_se_takeout">Ingen tips.</string>
+    <string name="note_se_foodtruck">Ingen tips.</string>
+    <string name="note_se_groceries">Ingen tips.</string>
+    <string name="note_se_bar">Ikke forventet.</string>
+
+    <string name="note_ch_restaurant" formatted="false">Service er lovpålagt inkludert; avrunding (5% - 10%) er normalt.</string>
+    <string name="note_ch_delivery">Settes pris på av bud.</string>
+    <string name="note_ch_takeout">Ikke standard.</string>
+    <string name="note_ch_foodtruck">Ikke standard.</string>
+    <string name="note_ch_groceries">Ingen tips.</string>
+    <string name="note_ch_bar">Rund opp til nærmeste franc.</string>
+
+    <string name="note_th_restaurant" formatted="false">20-50 Baht eller 10% på eksklusive steder; småpenger på enkle steder.</string>
+    <string name="note_th_delivery">20-40 Baht kontant til budet.</string>
+    <string name="note_th_takeout">Legg igjen små vekslepenger.</string>
+    <string name="note_th_foodtruck">Småpenger i tipskrukken.</string>
+    <string name="note_th_groceries">Ingen tips forventet.</string>
+    <string name="note_th_bar">20-50 Baht per runde eller legg igjen mynter.</string>
+
+    <string name="note_tr_restaurant" formatted="false">Bahşiş (5% - 10%) kontant på bordet (ikke på kort).</string>
+    <string name="note_tr_delivery">20 - 50 TL kontant til budet.</string>
+    <string name="note_tr_takeout">Tipsboks ved disken.</string>
+    <string name="note_tr_foodtruck">Avrunding oppover er tilstrekkelig.</string>
+    <string name="note_tr_groceries">10 - 20 TL ved hjelp til å bære poser.</string>
+    <string name="note_tr_bar" formatted="false">Rund opp eller 10% per runde.</string>
+
+    <string name="note_ua_bar" formatted="false">10% tips er standard på barer og puber.</string>
+
+    <string name="note_us_restaurant" formatted="false">Tips er nærmest obligatorisk (15% - 20%); servitører er avhengige av tips.</string>
+    <string name="note_us_delivery" formatted="false">Standard å tipse matbud via app eller kontant (10% - 15%).</string>
+    <string name="note_us_takeout">Digitale skjermer ber om tips, men det er helt valgfritt.</string>
+    <string name="note_us_foodtruck">Tipskrukker eller digitale valg er vanlige.</string>
+    <string name="note_us_groceries">Valgfritt for posepakkere eller henting ved fortauskant ($2 - $5).</string>
+    <string name="note_us_bar" formatted="false">$1 - $2 per drink eller 15% - 20% på regningen.</string>
+
+    <string name="note_ae_restaurant" formatted="false">Serviceavgift er vanligvis inkludert; 10% - 15% ekstra er tradisjonelt.</string>
+    <string name="note_ae_delivery">5 - 10 AED kontant eller via app.</string>
+    <string name="note_ae_takeout">Ikke standard.</string>
+    <string name="note_ae_foodtruck">Ikke standard.</string>
+    <string name="note_ae_groceries">5 - 10 AED til bærehjelp.</string>
+    <string name="note_ae_bar" formatted="false">Rund opp eller 10% i luksuslounger.</string>
+
+    <string name="note_gb_restaurant" formatted="false">Sjekk regningen for frivillig 12,5% serviceavgift; legg til 10% - 15% hvis den mangler.</string>
+    <string name="note_gb_delivery">£1 - £2 kontant eller i app er vanlig.</string>
+    <string name="note_gb_takeout">Valgfri vekslepengkrukke.</string>
+    <string name="note_gb_foodtruck">Valgfrie tipskrukker.</string>
+    <string name="note_gb_groceries">Ingen tips.</string>
+    <string name="note_gb_bar">Sjelden forventet med mindre det er bordservering.</string>
+
+    <!-- Text-to-Speech (TTS) accessibility strings for Senior Mode -->
+    <string name="tts_tap_to_read">Trykk for å høre beregnede totaler lest opp</string>
+    <string name="tts_tap_to_speak_label">Trykk for å lytte</string>
+    <string name="tts_speaking_now">Leser opp totaler høyt</string>
+
+    <!-- Cultural Tipping Tip FAB and Modal strings -->
+    <string name="cultural_tip_fab_desc">Kulturelt tipseråd for %s</string>
+    <string name="cultural_tip_dialog_title">Tipseskikk</string>
+    <string name="cultural_tip_understood">Forstått</string>
+    <string name="cultural_tip_view_country_details">Utforsk alle land</string>
+    <string name="unlock_global_explorer_countdown">%d trykk igjen for å låse opp Global Explorer</string>
+    <string name="unlock_global_explorer_countdown_one">1 trykk igjen for å låse opp Global Explorer</string>
+    <string name="unlock_global_explorer_success">🎉 Hemmelighet oppdaget! Global landvelger låst opp</string>
+
+    <!-- General Labels -->
+    <string name="bill_input_label">Regning</string>
+    <string name="split_bill_label">Del</string>
+
+    <!-- Coach marks & Onboarding -->
+    <string name="senior_mode_subtitle">Høykontrast tilgjengelighetsmodus</string>
+    <string name="senior_mode_explanation">Forstørrer knapper, øker kontrasten og leser opp beregninger høyt med tale.</string>
+    <string name="quick_add_title">Hurtigtillegg-knapper</string>
+    <string name="quick_add_subtitle">Få fortgang på regningsbeløpet</string>
+    <string name="quick_add_description">Trykk på valutabrikker som +$5, +$10 eller +$50 for å legge til vanlige beløp uten å skrive.</string>
+    <string name="coach_step_history_title">Tipshistorikk &amp; Innstillinger</string>
+    <string name="coach_step_history_subtitle">Se lagrede tips når som helst</string>
+    <string name="coach_step_history_desc">Få enkel tilgang til tidligere beregninger, tilpass lagringsvarsler og start denne veiledningen på nytt når du vil.</string>
+
+    <!-- DataStore Tip History & Save Prompt Strings -->
+    <string name="save_tip_title">Vil du lagre den?</string>
+    <string name="save_tip_message">Lagre denne tipsberegningen i historikken for å se eller hente den senere.</string>
+    <string name="save_button_confirm">Lagre tips</string>
+    <string name="save_button_dismiss">Ikke lagre</string>
+    <string name="tip_saved_snackbar">Tipsberegning lagret i historikken</string>
+    <string name="history_button_label">Historikk</string>
+    <string name="history_title">Tipshistorikk</string>
+    <string name="history_empty_state">Ingen lagrede beregninger ennå</string>
+    <string name="history_clear_all">Tøm alle</string>
+    <string name="history_load_action">Last inn</string>
+    <string name="history_delete_item">Slett</string>
+    <string name="save_prompt_setting_title">Lagringsvarsel</string>
+    <string name="save_prompt_toggle_label">Spør om å lagre:</string>
+    <string name="save_prompt_always_mode">Alltid</string>
+    <string name="save_prompt_never_mode">Aldri</string>
+    <string name="tutorial_toggle_label">Veiledning ved oppstart:</string>
+    <string name="tutorial_toggle_always">Alltid</string>
+    <string name="tutorial_toggle_never">Aldri</string>
+    <string name="save_to_history_action">Lagre i historikk</string>
+
+    <!-- Settings Sheet Strings -->
+    <string name="settings_title">Innstillinger</string>
+    <string name="settings_section_appearance">Utseende</string>
+    <string name="settings_theme_title">Tema</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Lys</string>
+    <string name="settings_theme_dark">Mørk</string>
+    <string name="settings_theme_system_desc">Følger enhetens systeminnstillinger</string>
+    <string name="settings_theme_light_desc">Bruk alltid lyst tema</string>
+    <string name="settings_theme_dark_desc">Bruk alltid mørkt tema</string>
+    <string name="settings_dark_mode_title">Mørkt tema</string>
+    <string name="settings_dark_mode_desc">Bytt mellom lyse og mørke visuelle temaer</string>
+    <string name="settings_section_records">Oppføringer &amp; Historikk</string>
+    <string name="settings_history_title">Tipshistorikk</string>
+    <string name="settings_history_desc">Se gjennom, last inn på nytt eller tøm tidligere beregninger</string>
+    <string name="settings_section_language">Språk &amp; Region</string>
+    <string name="settings_language_title">Velg språk</string>
+    <string name="settings_language_desc">Frakoblet lokalisert tekst og valutastandarder</string>
+    <string name="settings_section_accessibility">Tilgjengelighet &amp; Veiledninger</string>
+    <string name="settings_senior_mode_title">Seniortilgjengelighetsmodus</string>
+    <string name="settings_senior_mode_desc">Forstørrede knapper, høy kontrast og opplesning</string>
+    <string name="settings_tutorial_title">Funksjonsguide &amp; Veiledning</string>
+    <string name="settings_tutorial_desc">Lær hvordan du bruker Seniormodus, Hurtigtillegg og Historikk</string>
+    <string name="settings_restart_tutorial">Start veiledning på nytt</string>
+    <string name="settings_save_prompt_title">Spør om å lagre tips</string>
+    <string name="settings_save_prompt_desc">Spør om beregninger skal lagres ved nullstilling eller deling</string>
+    <string name="settings_footer_info">Locus • 100% Frakoblet &amp; Privat • Sikker lokal lagring</string>
+
+    <!-- Coach Mark Navigation & Additional UI Strings -->
+    <string name="coach_step_counter">Steg %1$d av %2$d</string>
+    <string name="coach_skip">Hopp over</string>
+    <string name="coach_back">Tilbake</string>
+    <string name="coach_next">Neste</string>
+    <string name="coach_got_it">Forstått!</string>
+    <string name="countries_count_label">%d land</string>
+    <string name="active_location_label">AKTIV POSISJON</string>
+    <string name="search_action">Søk</string>
+    <string name="clear_search_action">Tøm søk</string>
+    <string name="selected_indicator">Valgt</string>
+    <string name="history_entry_single">1 oppføring</string>
+    <string name="history_entries_count">%d oppføringer</string>
+    <string name="history_split_people_format">%1$s: %2$d personer</string>
+    <string name="per_person_amount_format">%s / person</string>
+    <string name="each_pays_amount_format">%s hver</string>
+    <string name="loaded_calculation_toast">Lastet inn beregning for %s</string>
+    <string name="quick_add_content_desc">Legg til %s på regningen</string>
+    <string name="total_calculation_desc">Totalberegning</string>
+    <string name="active_language_mode_desc">Aktiv språkmodus</string>
+    <string name="selected_language_desc">Valgt språk</string>
+    <string name="senior_split_solo">1 person</string>
+    <string name="senior_split_people">%d personer</string>
+    <string name="country_matrix_rest_format">%1$s • %2$s: %3$s</string>
+
+    <!-- Localized Tip Badge Labels -->
+    <string name="tip_badge_round_up">Rund opp</string>
+    <string name="tip_badge_small_change">Litt småpenger</string>
+    <string name="tip_badge_change">Vekslepenger</string>
+    <string name="tip_badge_small_coins">Små mynter</string>
+    <string name="tip_badge_small_bill">Liten seddel</string>
+    <string name="tip_badge_large_bill">Stor seddel</string>
+    <string name="tip_badge_base_change">Grunnbeløp</string>
+    <string name="tip_badge_per_drink">per drink</string>
+    <string name="tip_badge_drink">Drink</string>
+
+    <!-- Tablet Currency Converter Strings -->
+    <string name="tablet_currency_converter_label">Vis i %1$s</string>
+    <string name="tablet_currency_converter_rate">1 %1$s ≈ %2$s %3$s</string>
+    <string name="tablet_currency_converter_offline">Frakoblet referansekurs</string>
+    <string name="tablet_currency_swap_action">Bytt %1$s ↔ %2$s</string>
+
+    <!-- Developer & Debug Tools -->
+    <string name="settings_section_debug">Utvikler- og feilsøkingsverktøy</string>
+    <string name="settings_force_rtl_title">Tving RTL-oppsett</string>
+    <string name="settings_force_rtl_desc">Speilvend grensesnittet høyre-til-venstre for å teste arabisk og farsi</string>
+</resources>

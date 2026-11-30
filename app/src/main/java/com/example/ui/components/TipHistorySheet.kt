@@ -90,6 +90,8 @@ import java.util.Locale
  * @param onDeleteTransaction Callback invoked when user deletes an individual transaction by ID.
  * @param onClearAll Callback invoked when user clears all saved transactions.
  * @param onDismiss Callback invoked to close the bottom sheet.
+ * @param isTabletLayout When true (`> 840dp`), renders inside a coordinated tablet side-sheet overlay.
+ * @param forceRtl When `true`, forces Right-to-Left layout direction for localization debugging.
  * =========================================================================================
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -103,18 +105,19 @@ fun TipHistorySheet(
     onDeleteTransaction: (String) -> Unit,
     onClearAll: () -> Unit,
     onDismiss: () -> Unit,
-    isTabletLayout: Boolean = false
+    isTabletLayout: Boolean = false,
+    forceRtl: Boolean = false
 ) {
     val isLongText = LanguageResolver.isLongTextLanguage(currentLanguage)
     val baseContext = LocalContext.current
-    val localizedContext = remember(currentLanguage, baseContext) {
+    val localizedContext = remember(currentLanguage, forceRtl, baseContext) {
         try {
-            LocaleContextWrapper.wrap(baseContext, currentLanguage)
+            LocaleContextWrapper.wrap(baseContext, currentLanguage, forceRtl = forceRtl)
         } catch (_: Throwable) {
             baseContext
         }
     }
-    val layoutDir = if (LanguageResolver.isRtl(currentLanguage)) {
+    val layoutDir = if (forceRtl || LanguageResolver.isRtl(currentLanguage)) {
         LayoutDirection.Rtl
     } else {
         LayoutDirection.Ltr

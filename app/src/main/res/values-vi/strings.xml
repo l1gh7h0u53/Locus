@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Locus</string>
+    <string name="service_restaurant">Nhà hàng</string>
+    <string name="service_delivery">Giao hàng</string>
+    <string name="service_takeout">Mang đi</string>
+    <string name="service_foodtruck">Xe bán đồ ăn</string>
+    <string name="service_groceries">Tạp hóa</string>
+    <string name="service_bar">Quán bar</string>
+    <string name="bill_amount">Số tiền hóa đơn</string>
+    <string name="enter_bill_amount">NHẬP SỐ TIỀN HÓA ĐƠN</string>
+    <string name="custom_percentage">Tùy chỉnh % tiền boa</string>
+    <string name="tip_percent">Phần trăm tiền boa</string>
+    <string name="senior_mode_title">Chế độ Người cao tuổi</string>
+    <string name="senior_mode_desc">Nút bấm siêu lớn &amp; chữ to rõ ràng</string>
+    <string name="standard_tip">Tiêu chuẩn</string>
+    <string name="generous_tip">Hào phóng</string>
+    <string name="extremely_generous_tip">Rất hào phóng</string>
+    <string name="legend_tip">Huyền thoại</string>
+    <string name="angel_tip">Tiền boa Thiên thần</string>
+    <string name="split_bill">Chia hóa đơn</string>
+    <string name="number_of_people">Số người</string>
+    <string name="calculated_tip">Tiền boa</string>
+    <string name="calculated_total">Tổng hóa đơn</string>
+    <string name="split_share">Mỗi người trả</string>
+    <string name="total_bill_label">Tổng hóa đơn</string>
+    <string name="tip_amount_label">Tiền boa</string>
+    <string name="each_pays_label">Mỗi người trả</string>
+    <string name="service_category">Loại dịch vụ</string>
+    <string name="select_service_category">CHỌN LOẠI DỊCH VỤ</string>
+    <string name="haptic_state">Phản hồi rung</string>
+    <string name="clear_button">Xóa tất cả</string>
+    <string name="round_up">Làm tròn lên</string>
+    <string name="round_down">Làm tròn xuống</string>
+    <string name="custom_slider">Tỷ lệ % tiền boa tùy chỉnh</string>
+    <string name="calculated_totals">TỔNG CỘNG ĐÃ TÍNH</string>
+    <string name="reset_calculator">ĐẶT LẠI MÁY TÍNH</string>
+    <string name="search_country_placeholder">Tìm theo tên, mã ISO (vd. VN, Mỹ)...</string>
+    <string name="select_language_title">Chọn ngôn ngữ</string>
+    <string name="search_language_placeholder">Tìm tên ngôn ngữ hoặc mã ISO...</string>
+    <string name="no_language_found">Không tìm thấy ngôn ngữ phù hợp</string>
+    <string name="languages_count_label">%d ngôn ngữ</string>
+    <string name="close_button">Đóng</string>
+    <string name="solo_person">1 người (Một mình)</string>
+    <string name="people_sharing">%d người chia chung</string>
+    <string name="tipping_tiers_header">MỨC TIỀN BOA %s</string>
+    <string name="select_currency">CHỌN ĐƠN VỊ TIỀN TỆ</string>
+    <string name="all_currencies">Tất cả (%d)</string>
+    <string name="more_currencies">+ Thêm...</string>
+    <string name="global_currencies_title">Tiền tệ toàn cầu</string>
+    <string name="currencies_count">%d loại tiền tệ</string>
+    <string name="search_currency_placeholder">Tìm tiền tệ, mã hoặc quốc gia...</string>
+    <string name="no_currency_found">Không tìm thấy tiền tệ phù hợp</string>
+    <string name="select_country_title">Chọn quốc gia</string>
+    <string name="regional_matrices_count">192 quốc gia &amp; hướng dẫn khu vực</string>
+    <string name="culture_advice">Lưu ý văn hóa</string>
+    <string name="iso_label">ISO: %1$s • Hướng dẫn: %2$s</string>
+    <string name="selected_toast">Đã chọn %1$s (%2$s)</string>
+    <string name="toggle_senior_mode">Bật/tắt chế độ chữ lớn</string>
+    <string name="toggle_theme_mode">Chuyển đổi giao diện</string>
+    <string name="app_description_semantic">Locus, ứng dụng tính tiền boa toàn cầu dễ sử dụng</string>
+    <string name="passport_logo_desc">Biểu tượng hộ chiếu của ứng dụng</string>
+    <string name="decrease_people">Giảm số người</string>
+    <string name="increase_people">Tăng số người</string>
+    <string name="back_to_calculator">Quay lại máy tính</string>
+    <string name="share_bill_summary">Chia sẻ tóm tắt</string>
+    <string name="share_bill_summary_title">Tóm tắt hóa đơn</string>
+    <string name="tip_calculation_desc">Tổng hóa đơn: %1$s. Tiền boa là %2$s. Mỗi người trả %3$s</string>
+
+    <string name="service_restaurants">Nhà hàng</string>
+    <string name="tier_standard">Tiêu chuẩn</string>
+    <string name="tier_generous">Hào phóng</string>
+    <string name="tier_legend">Huyền thoại</string>
+    <string name="tier_mvp">Tiền boa Thiên thần</string>
+
+    <!-- Matrix & Country Tipping Notes -->
+    <string name="note_default_guideline">Áp dụng quy tắc tiền boa tiêu chuẩn.</string>
+    <string name="note_matrix_a_restaurant">Tiền boa rất được mong đợi; nên dùng tiền mặt.</string>
+    <string name="note_matrix_a_delivery">Đưa tiền mặt trực tiếp cho tài xế.</string>
+    <string name="note_matrix_a_takeout">Không bắt buộc khi tự lấy tại quầy.</string>
+    <string name="note_matrix_a_foodtruck">Hũ tiền boa tùy tâm.</string>
+    <string name="note_matrix_a_groceries">Nhân viên đóng túi thường chỉ sống bằng tiền boa.</string>
+    <string name="note_matrix_a_bar">Boa theo từng lượt gọi hoặc trên hóa đơn cuối.</string>
+
+    <string name="note_matrix_b_restaurant">Mức phổ biến cho dịch vụ phục vụ tại bàn.</string>
+    <string name="note_matrix_b_delivery">Người giao hàng rất trân trọng tiền boa nhỏ.</string>
+    <string name="note_matrix_b_takeout">Hũ tiền boa tự nguyện.</string>
+    <string name="note_matrix_b_foodtruck">Làm tròn tiền thừa là phổ biến.</string>
+    <string name="note_matrix_b_groceries">Không có thông lệ boa trong siêu thị.</string>
+    <string name="note_matrix_b_bar">Để lại tiền lẻ trên quầy.</string>
+
+    <string name="note_matrix_c_restaurant">Phí dịch vụ đã bao gồm; tiền boa là phần thưởng thêm.</string>
+    <string name="note_matrix_c_delivery">Phổ biến khi thời tiết xấu.</string>
+    <string name="note_matrix_c_takeout">Không cần boa khi tự lấy.</string>
+    <string name="note_matrix_c_foodtruck">Chỉ cần làm tròn tiền.</string>
+    <string name="note_matrix_c_groceries">Rất hiếm khi boa.</string>
+    <string name="note_matrix_c_bar">Để lại tiền thừa tại quầy bar.</string>
+
+    <string name="note_matrix_d_restaurant">Không có văn hóa tiền boa hoặc dễ gây hiểu lầm; phục vụ tốt là tiêu chuẩn.</string>
+    <string name="note_matrix_d_delivery">Không cần tiền boa.</string>
+    <string name="note_matrix_d_takeout">Không cần tiền boa.</string>
+    <string name="note_matrix_d_foodtruck">Không cần tiền boa.</string>
+    <string name="note_matrix_d_groceries">Không cần tiền boa.</string>
+    <string name="note_matrix_d_bar">Không cần tiền boa.</string>
+
+    <string name="note_matrix_e_restaurant">Tiền boa (Baksheesh) là phong tục quen thuộc; để tiền mặt trên bàn.</string>
+    <string name="note_matrix_e_delivery">Người giao hàng mong nhận tiền mặt tận tay.</string>
+    <string name="note_matrix_e_takeout">Có hộp tiền boa tại quầy.</string>
+    <string name="note_matrix_e_foodtruck">Làm tròn lên rất được trân trọng.</string>
+    <string name="note_matrix_e_groceries">Người phụ giúp dựa vào các khoản boa này.</string>
+    <string name="note_matrix_e_bar">Được đánh giá cao tại các sảnh khách sạn.</string>
+
+    <!-- Custom Country Notes -->
+    <string name="note_al_restaurant" formatted="false">Tiền boa rất được hoan nghênh và dần phổ biến tại khu du lịch.</string>
+    <string name="note_al_delivery">Tiền mặt boa cho tài xế rất được chào đón.</string>
+    <string name="note_al_takeout">Không cần khi tự lấy.</string>
+    <string name="note_al_foodtruck">Hũ tiền boa là tùy chọn.</string>
+    <string name="note_al_groceries">Không có thông lệ tiền boa.</string>
+    <string name="note_al_bar">Để lại tiền lẻ hoặc làm tròn lên.</string>
+
+    <string name="note_ar_restaurant" formatted="false">Tiền boa 10% tiền mặt là thông lệ; nên trả tiền mặt do lạm phát.</string>
+    <string name="note_ar_delivery" formatted="false">5% - 10% tiền mặt cho người giao hàng.</string>
+    <string name="note_ar_takeout">Không cần boa.</string>
+    <string name="note_ar_foodtruck">Tiền lẻ vào hũ boa.</string>
+    <string name="note_ar_groceries">Tiền lẻ cho người đóng gói đồ.</string>
+    <string name="note_ar_bar" formatted="false">Làm tròn lên hoặc 10% hóa đơn.</string>
+
+    <string name="note_au_restaurant" formatted="false">Không bắt buộc boa vì lương cơ bản cao; boa 10% nếu phục vụ xuất sắc.</string>
+    <string name="note_au_delivery">Tùy chọn $2 - $5 khi giao hàng thời tiết xấu.</string>
+    <string name="note_au_takeout">Không cần boa.</string>
+    <string name="note_au_foodtruck">Hũ tiền boa tùy tâm.</string>
+    <string name="note_au_groceries">Không cần boa.</string>
+    <string name="note_au_bar">Không cần boa; không lấy tiền thừa là được.</string>
+
+    <string name="note_at_restaurant" formatted="false">Nên boa; làm tròn lên hoặc cộng thêm 5% - 10% vào hóa đơn.</string>
+    <string name="note_at_delivery">Nên đưa tiền mặt trực tiếp cho tài xế (1-2 €).</string>
+    <string name="note_at_takeout">Không cần khi nhận tại quầy.</string>
+    <string name="note_at_foodtruck">Làm tròn tiền lẻ.</string>
+    <string name="note_at_groceries">Không cần boa.</string>
+    <string name="note_at_bar">Làm tròn lên đồng Euro gần nhất.</string>
+
+    <string name="note_be_restaurant" formatted="false">Phí dịch vụ đã được tính theo luật; boa 5% - 10% khi phục vụ xuất sắc.</string>
+    <string name="note_be_delivery">Được trân trọng khi thời tiết xấu hoặc giao nhanh (1-2 €).</string>
+    <string name="note_be_takeout">Không cần boa.</string>
+    <string name="note_be_foodtruck">Không cần boa.</string>
+    <string name="note_be_groceries">Không cần boa.</string>
+    <string name="note_be_bar">Hoan nghênh để lại một ít tiền lẻ.</string>
+
+    <string name="note_br_restaurant" formatted="false">Thường đã tính sẵn 10% phí dịch vụ; boa thêm là tùy chọn.</string>
+    <string name="note_br_delivery">R$2 - R$5 tiền mặt hoặc qua ứng dụng.</string>
+    <string name="note_br_takeout">Không boa.</string>
+    <string name="note_br_foodtruck">Không cần trả lại tiền thừa.</string>
+    <string name="note_br_groceries">R$2 - R$5 cho người hỗ trợ xe đẩy.</string>
+    <string name="note_br_bar" formatted="false">10% phí dịch vụ trên hóa đơn là tiêu chuẩn.</string>
+
+    <string name="note_ca_restaurant" formatted="false">Tiêu chuẩn 15% - 20% khi phục vụ tại bàn.</string>
+    <string name="note_ca_delivery" formatted="false">10% - 15% qua ứng dụng hoặc tiền mặt.</string>
+    <string name="note_ca_takeout">Gợi ý tiền boa trên máy POS là tùy chọn.</string>
+    <string name="note_ca_foodtruck" formatted="false">Chọn 10% hoặc bỏ vào hũ tiền boa.</string>
+    <string name="note_ca_groceries">Không cần boa.</string>
+    <string name="note_ca_bar" formatted="false">$1 - $2 mỗi ly hoặc 15% - 20% tổng hóa đơn.</string>
+
+    <string name="note_cn_restaurant" formatted="false">Không có phong tục boa; khách sạn cao cấp thường cộng 10% phí phục vụ.</string>
+    <string name="note_cn_delivery">Không cần boa.</string>
+    <string name="note_cn_takeout">Không boa.</string>
+    <string name="note_cn_foodtruck">Không boa.</string>
+    <string name="note_cn_groceries">Không boa.</string>
+    <string name="note_cn_bar">Không boa.</string>
+
+    <string name="note_co_restaurant" formatted="false">Thường ghi 10% tiền boa tự nguyện (Propina Voluntaria) trên hóa đơn.</string>
+    <string name="note_co_delivery">2.000 - 5.000 COP tiền mặt cho tài xế.</string>
+    <string name="note_co_takeout">Không phổ biến.</string>
+    <string name="note_co_foodtruck">Chỉ khi phục vụ rất tốt.</string>
+    <string name="note_co_groceries">Tiền lẻ cho nhân viên đóng gói.</string>
+    <string name="note_co_bar" formatted="false">Cộng thêm 10% hoặc làm tròn lên.</string>
+
+    <string name="note_dk_restaurant" formatted="false">Phí dịch vụ đã tính trong hóa đơn theo luật; rất hiếm khi boa.</string>
+    <string name="note_dk_delivery">Hiếm khi được mong đợi.</string>
+    <string name="note_dk_takeout">Không boa.</string>
+    <string name="note_dk_foodtruck">Không boa.</string>
+    <string name="note_dk_groceries">Không boa.</string>
+    <string name="note_dk_bar">Không có thông lệ boa.</string>
+
+    <string name="note_eg_restaurant" formatted="false">Tiền boa (10% - 15%) là thông lệ; để tiền mặt trên bàn.</string>
+    <string name="note_eg_delivery">10 - 20 EGP tiền mặt cho người giao.</string>
+    <string name="note_eg_takeout">Tiền lẻ nhỏ được trân trọng.</string>
+    <string name="note_eg_foodtruck">Làm tròn số tiền lẻ.</string>
+    <string name="note_eg_groceries">5 - 10 EGP cho người đóng gói.</string>
+    <string name="note_eg_bar" formatted="false">10% - 15% tại các phòng chờ.</string>
+
+    <string name="note_fr_restaurant" formatted="false">Đã gồm 15% phí dịch vụ theo luật; làm tròn hoặc thêm 1-2 € nếu hài lòng.</string>
+    <string name="note_fr_delivery">1-2 € tiền mặt cho người giao.</string>
+    <string name="note_fr_takeout">Không boa.</string>
+    <string name="note_fr_foodtruck">Làm tròn lên đồng Euro tiếp theo.</string>
+    <string name="note_fr_groceries">Không boa.</string>
+    <string name="note_fr_bar">Làm tròn tiền lẻ.</string>
+
+    <string name="note_de_restaurant" formatted="false">Làm tròn lên (5% - 10%) và báo tổng số tiền trực tiếp cho nhân viên trước khi trả.</string>
+    <string name="note_de_delivery">1-2 € tiền mặt trực tiếp cho tài xế.</string>
+    <string name="note_de_takeout">Tiền lẻ vào hũ boa là tùy chọn.</string>
+    <string name="note_de_foodtruck">Làm tròn lên đồng Euro tiếp theo là phổ biến.</string>
+    <string name="note_de_groceries">Không boa trong siêu thị.</string>
+    <string name="note_de_bar">Làm tròn lên đồng Euro tiếp theo hoặc để lại tiền lẻ.</string>
+
+    <string name="note_in_restaurant" formatted="false">Kiểm tra phí dịch vụ (5% - 10%); nếu chưa có thì boa 10% tiền mặt.</string>
+    <string name="note_in_delivery">Boa ₹20 - ₹50 cho người giao rất được trân trọng.</string>
+    <string name="note_in_takeout">Tiền boa nhỏ trong hũ là tùy chọn.</string>
+    <string name="note_in_foodtruck">Làm tròn lên mức ₹10 hoặc ₹50 gần nhất.</string>
+    <string name="note_in_groceries">₹20 - ₹50 cho người đóng gói hoặc hỗ trợ.</string>
+    <string name="note_in_bar" formatted="false">Boa 10% hóa đơn đồ uống nếu chưa tính phí dịch vụ.</string>
+
+    <string name="note_id_restaurant" formatted="false">Làm tròn lên hoặc boa 5% - 10% tại khu du lịch (như Bali).</string>
+    <string name="note_id_delivery">5.000 - 10.000 IDR qua ứng dụng hoặc tiền mặt.</string>
+    <string name="note_id_takeout">Không cần boa.</string>
+    <string name="note_id_foodtruck">Làm tròn lên tại quán ăn bình dân (warung).</string>
+    <string name="note_id_groceries">Tiền lẻ cho nhân viên trông xe.</string>
+    <string name="note_id_bar">Làm tròn lên tại các câu lạc bộ bãi biển.</string>
+
+    <string name="note_ie_restaurant" formatted="false">Kiểm tra phí dịch vụ trước; 10% - 15% là tiêu chuẩn khi ăn tại bàn.</string>
+    <string name="note_ie_delivery">Làm tròn hoặc €1-€2 cho giao đồ ăn địa phương.</string>
+    <string name="note_ie_takeout">Không bắt buộc.</string>
+    <string name="note_ie_foodtruck">Không bắt buộc.</string>
+    <string name="note_ie_groceries">Không boa.</string>
+    <string name="note_ie_bar">Hiếm khi boa ở quầy pub trừ khi có phục vụ bàn.</string>
+
+    <string name="note_it_restaurant">Thường có phí chỗ ngồi (Coperto); làm tròn hoặc 1-2 € mỗi người nếu phục vụ tốt.</string>
+    <string name="note_it_delivery">1-2 € tiền mặt.</string>
+    <string name="note_it_takeout">Không boa.</string>
+    <string name="note_it_foodtruck">Làm tròn lên.</string>
+    <string name="note_it_groceries">Không boa.</string>
+    <string name="note_it_bar">Để một đồng xu nhỏ trên quầy khi uống espresso đứng.</string>
+
+    <string name="note_jp_restaurant">Tiền boa bị coi là khó hiểu hoặc khiếm nhã; phục vụ tận tâm là tiêu chuẩn.</string>
+    <string name="note_jp_delivery">Không boa; cúi chào lịch sự là đủ.</string>
+    <string name="note_jp_takeout">Không boa.</string>
+    <string name="note_jp_foodtruck">Ưu tiên trả đúng số tiền; không nhận tiền boa.</string>
+    <string name="note_jp_groceries">Không boa.</string>
+    <string name="note_jp_bar">Không boa; có thể có phí chỗ ngồi (Otoshi).</string>
+
+    <string name="note_mx_restaurant" formatted="false">10% - 15% là thông lệ; trả tiền mặt hoặc thẻ trước khi đóng hóa đơn.</string>
+    <string name="note_mx_delivery">20-50 MXN tiền mặt cho người giao.</string>
+    <string name="note_mx_takeout">Hũ tiền boa tùy chọn.</string>
+    <string name="note_mx_foodtruck">Tiền lẻ vào hộp boa.</string>
+    <string name="note_mx_groceries">5-10 MXN cho nhân viên đóng gói.</string>
+    <string name="note_mx_bar" formatted="false">10% - 15% mỗi lượt hoặc trên tổng hóa đơn.</string>
+
+    <string name="note_nl_restaurant" formatted="false">Phí dịch vụ đã bao gồm nhưng làm tròn lên (5% - 10%) rất phổ biến.</string>
+    <string name="note_nl_delivery">Làm tròn / 1-2 € rất được tài xế trân trọng.</string>
+    <string name="note_nl_takeout">Không phổ biến.</string>
+    <string name="note_nl_foodtruck">Tiền lẻ tùy tâm.</string>
+    <string name="note_nl_groceries">Không boa.</string>
+    <string name="note_nl_bar">Không cần lấy tiền thừa.</string>
+
+    <string name="note_nz_restaurant" formatted="false">Không mong đợi tiền boa vì mức lương sống cao.</string>
+    <string name="note_nz_delivery">Tùy chọn trên ứng dụng ($2 - $5).</string>
+    <string name="note_nz_takeout">Không boa.</string>
+    <string name="note_nz_foodtruck">Không boa.</string>
+    <string name="note_nz_groceries">Không boa.</string>
+    <string name="note_nz_bar">Không có thông lệ boa.</string>
+
+    <string name="note_no_restaurant" formatted="false">Phí dịch vụ đã gồm theo luật; boa (5% - 10%) là tùy chọn.</string>
+    <string name="note_no_delivery">Tùy chọn qua ứng dụng giao đồ ăn.</string>
+    <string name="note_no_takeout">Không cần boa.</string>
+    <string name="note_no_foodtruck">Không boa.</string>
+    <string name="note_no_groceries">Không boa.</string>
+    <string name="note_no_bar">Làm tròn lên nếu phục vụ tốt.</string>
+
+    <string name="note_sg_restaurant" formatted="false">Hóa đơn đã bao gồm 10% phí dịch vụ và 9% thuế GST.</string>
+    <string name="note_sg_delivery">Tùy chọn 2 - 5 SGD.</string>
+    <string name="note_sg_takeout">Không boa.</string>
+    <string name="note_sg_foodtruck">Các khu ẩm thực (Hawker) tuyệt đối không nhận tiền boa.</string>
+    <string name="note_sg_groceries">Không boa.</string>
+    <string name="note_sg_bar">Phí dịch vụ đã tính trong hóa đơn.</string>
+
+    <string name="note_za_restaurant" formatted="false">10% là mức tối thiểu tiêu chuẩn cho phục vụ ổn.</string>
+    <string name="note_za_delivery">Làm tròn / R10 - R20 được tài xế đánh giá cao.</string>
+    <string name="note_za_takeout">Không phổ biến.</string>
+    <string name="note_za_foodtruck">Không phổ biến.</string>
+    <string name="note_za_groceries">R5 - R10 cho người trông xe và đóng gói đồ.</string>
+    <string name="note_za_bar" formatted="false">Làm tròn lên hoặc 10% trên hóa đơn.</string>
+
+    <string name="note_kr_restaurant">Không có văn hóa tiền boa; dịch vụ chất lượng cao đã bao gồm.</string>
+    <string name="note_kr_delivery">Không boa.</string>
+    <string name="note_kr_takeout">Không boa.</string>
+    <string name="note_kr_foodtruck">Không boa.</string>
+    <string name="note_kr_groceries">Không boa.</string>
+    <string name="note_kr_bar">Không boa.</string>
+
+    <string name="note_es_restaurant" formatted="false">Tiền boa là tự nguyện; làm tròn hoặc để 5% - 10% tại nhà hàng ngồi bàn.</string>
+    <string name="note_es_delivery">1 € tiền mặt được trân trọng.</string>
+    <string name="note_es_takeout">Không boa.</string>
+    <string name="note_es_foodtruck">Làm tròn lên.</string>
+    <string name="note_es_groceries">Không boa.</string>
+    <string name="note_es_bar">Để lại tiền lẻ trên đĩa nhỏ.</string>
+
+    <string name="note_se_restaurant" formatted="false">Phí dịch vụ đã bao gồm; tiền boa hoàn toàn tự nguyện.</string>
+    <string name="note_se_delivery">Không cần boa.</string>
+    <string name="note_se_takeout">Không boa.</string>
+    <string name="note_se_foodtruck">Không boa.</string>
+    <string name="note_se_groceries">Không boa.</string>
+    <string name="note_se_bar">Không cần boa.</string>
+
+    <string name="note_ch_restaurant" formatted="false">Phí dịch vụ đã gồm theo luật; làm tròn lên (5% - 10%) là bình thường.</string>
+    <string name="note_ch_delivery">Được nhân viên giao hàng trân trọng.</string>
+    <string name="note_ch_takeout">Không phổ biến.</string>
+    <string name="note_ch_foodtruck">Không phổ biến.</string>
+    <string name="note_ch_groceries">Không boa.</string>
+    <string name="note_ch_bar">Làm tròn lên đồng Franc gần nhất.</string>
+
+    <string name="note_th_restaurant" formatted="false">20-50 Baht hoặc 10% ở nơi sang trọng; để lại tiền lẻ tại quán bình dân.</string>
+    <string name="note_th_delivery">20-40 Baht tiền mặt cho tài xế.</string>
+    <string name="note_th_takeout">Để lại tiền lẻ thừa.</string>
+    <string name="note_th_foodtruck">Tiền lẻ vào hũ boa.</string>
+    <string name="note_th_groceries">Không cần boa.</string>
+    <string name="note_th_bar">20-50 Baht mỗi lượt hoặc để lại tiền xu.</string>
+
+    <string name="note_tr_restaurant" formatted="false">Tiền boa (5% - 10%) bằng tiền mặt trên bàn (không quẹt thẻ).</string>
+    <string name="note_tr_delivery">20 - 50 TL tiền mặt cho người giao.</string>
+    <string name="note_tr_takeout">Hộp boa tại quầy.</string>
+    <string name="note_tr_foodtruck">Làm tròn lên là đủ.</string>
+    <string name="note_tr_groceries">10 - 20 TL nếu có người xách đồ giúp.</string>
+    <string name="note_tr_bar" formatted="false">Làm tròn lên hoặc 10% mỗi lượt.</string>
+
+    <string name="note_ua_bar" formatted="false">Boa 10% là tiêu chuẩn tại các quán bar và pub.</string>
+
+    <string name="note_us_restaurant" formatted="false">Tiền boa gần như bắt buộc (15% - 20%); thu nhập nhân viên dựa vào tiền boa.</string>
+    <string name="note_us_delivery" formatted="false">Thường boa tài xế qua ứng dụng hoặc tiền mặt (10% - 15%).</string>
+    <string name="note_us_takeout">Màn hình thanh toán gợi ý boa là hoàn toàn tùy chọn.</string>
+    <string name="note_us_foodtruck">Hũ boa hoặc gợi ý trên màn hình rất phổ biến.</string>
+    <string name="note_us_groceries">Tùy chọn cho người đóng gói hoặc giao ra xe ($2 - $5).</string>
+    <string name="note_us_bar" formatted="false">$1 - $2 mỗi ly hoặc 15% - 20% hóa đơn.</string>
+
+    <string name="note_ae_restaurant" formatted="false">Thường đã có phí dịch vụ; boa thêm 10% - 15% là nét truyền thống.</string>
+    <string name="note_ae_delivery">5 - 10 AED tiền mặt hoặc qua ứng dụng.</string>
+    <string name="note_ae_takeout">Không phổ biến.</string>
+    <string name="note_ae_foodtruck">Không phổ biến.</string>
+    <string name="note_ae_groceries">5 - 10 AED cho người hỗ trợ mang đồ.</string>
+    <string name="note_ae_bar" formatted="false">Làm tròn lên hoặc 10% tại sảnh sang trọng.</string>
+
+    <string name="note_gb_restaurant" formatted="false">Kiểm tra phí dịch vụ tùy chọn 12,5%; nếu chưa có hãy thêm 10% - 15%.</string>
+    <string name="note_gb_delivery">£1 - £2 tiền mặt hoặc qua ứng dụng là phổ biến.</string>
+    <string name="note_gb_takeout">Hũ tiền lẻ tùy chọn.</string>
+    <string name="note_gb_foodtruck">Hũ boa tùy chọn.</string>
+    <string name="note_gb_groceries">Không boa.</string>
+    <string name="note_gb_bar">Hiếm khi cần trừ khi được phục vụ tận bàn.</string>
+
+    <!-- Text-to-Speech (TTS) accessibility strings for Senior Mode -->
+    <string name="tts_tap_to_read">Chạm để nghe đọc kết quả đã tính</string>
+    <string name="tts_tap_to_speak_label">Chạm để nghe</string>
+    <string name="tts_speaking_now">Đang đọc to tổng số tiền</string>
+
+    <!-- Cultural Tipping Tip FAB and Modal strings -->
+    <string name="cultural_tip_fab_desc">Mẹo văn hóa tiền boa cho %s</string>
+    <string name="cultural_tip_dialog_title">Văn hóa Tiền boa</string>
+    <string name="cultural_tip_understood">Đã hiểu</string>
+    <string name="cultural_tip_view_country_details">Khám phá tất cả quốc gia</string>
+    <string name="unlock_global_explorer_countdown">Còn %d lần chạm để mở khóa Global Explorer</string>
+    <string name="unlock_global_explorer_countdown_one">Còn 1 lần chạm để mở khóa Global Explorer</string>
+    <string name="unlock_global_explorer_success">🎉 Khám phá bí mật! Đã mở khóa Bộ chọn Quốc gia Toàn cầu</string>
+
+    <!-- General Labels -->
+    <string name="bill_input_label">Hóa đơn</string>
+    <string name="split_bill_label">Chia</string>
+
+    <!-- Coach marks & Onboarding -->
+    <string name="senior_mode_subtitle">Chế độ trợ năng tương phản cao</string>
+    <string name="senior_mode_explanation">Phóng to nút bấm, tăng độ tương phản và đọc to kết quả bằng giọng nói.</string>
+    <string name="quick_add_title">Nút Thêm Nhanh</string>
+    <string name="quick_add_subtitle">Nhập số tiền hóa đơn nhanh hơn</string>
+    <string name="quick_add_description">Chạm vào các thẻ tiền tệ như +$5, +$10 hoặc +$50 để cộng nhanh số tiền phổ biến mà không cần gõ.</string>
+    <string name="coach_step_history_title">Lịch sử Tiền boa &amp; Tùy chọn</string>
+    <string name="coach_step_history_subtitle">Xem lại các khoản boa đã lưu bất cứ lúc nào</string>
+    <string name="coach_step_history_desc">Dễ dàng xem lại các lần tính trước, tùy chỉnh lời nhắc lưu và mở lại hướng dẫn này bất kỳ lúc nào.</string>
+
+    <!-- DataStore Tip History & Save Prompt Strings -->
+    <string name="save_tip_title">Bạn có muốn lưu lại không?</string>
+    <string name="save_tip_message">Lưu phép tính tiền boa này vào lịch sử để xem lại hoặc tải lại sau.</string>
+    <string name="save_button_confirm">Lưu tiền boa</string>
+    <string name="save_button_dismiss">Không lưu</string>
+    <string name="tip_saved_snackbar">Đã lưu phép tính tiền boa vào lịch sử</string>
+    <string name="history_button_label">Lịch sử</string>
+    <string name="history_title">Lịch sử Tiền boa</string>
+    <string name="history_empty_state">Chưa có phép tính nào được lưu</string>
+    <string name="history_clear_all">Xóa tất cả</string>
+    <string name="history_load_action">Tải</string>
+    <string name="history_delete_item">Xóa</string>
+    <string name="save_prompt_setting_title">Lời nhắc lưu</string>
+    <string name="save_prompt_toggle_label">Hỏi trước khi lưu:</string>
+    <string name="save_prompt_always_mode">Luôn luôn</string>
+    <string name="save_prompt_never_mode">Không bao giờ</string>
+    <string name="tutorial_toggle_label">Hướng dẫn khi mở:</string>
+    <string name="tutorial_toggle_always">Luôn luôn</string>
+    <string name="tutorial_toggle_never">Không bao giờ</string>
+    <string name="save_to_history_action">Lưu vào Lịch sử</string>
+
+    <!-- Settings Sheet Strings -->
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_section_appearance">Giao diện</string>
+    <string name="settings_theme_title">Chủ đề</string>
+    <string name="settings_theme_system">Hệ thống</string>
+    <string name="settings_theme_light">Sáng</string>
+    <string name="settings_theme_dark">Tối</string>
+    <string name="settings_theme_system_desc">Theo cài đặt hệ thống thiết bị</string>
+    <string name="settings_theme_light_desc">Luôn dùng giao diện sáng</string>
+    <string name="settings_theme_dark_desc">Luôn dùng giao diện tối</string>
+    <string name="settings_dark_mode_title">Giao diện Tối</string>
+    <string name="settings_dark_mode_desc">Chuyển đổi giữa giao diện sáng và tối</string>
+    <string name="settings_section_records">Lưu trữ &amp; Lịch sử</string>
+    <string name="settings_history_title">Lịch sử Tính tiền boa</string>
+    <string name="settings_history_desc">Xem lại, tải lại hoặc xóa các phép tính trước đó</string>
+    <string name="settings_section_language">Ngôn ngữ &amp; Khu vực</string>
+    <string name="settings_language_title">Chọn ngôn ngữ</string>
+    <string name="settings_language_desc">Ngôn ngữ và chuẩn tiền tệ ngoại tuyến</string>
+    <string name="settings_section_accessibility">Trợ năng &amp; Hướng dẫn</string>
+    <string name="settings_senior_mode_title">Chế độ Người cao tuổi</string>
+    <string name="settings_senior_mode_desc">Nút bấm lớn, tương phản cao và đọc bằng giọng nói</string>
+    <string name="settings_tutorial_title">Hướng dẫn Tính năng</string>
+    <string name="settings_tutorial_desc">Tìm hiểu cách dùng Chế độ Người cao tuổi, Thêm nhanh và Lịch sử</string>
+    <string name="settings_restart_tutorial">Khởi động lại Hướng dẫn</string>
+    <string name="settings_save_prompt_title">Hỏi lưu tiền boa</string>
+    <string name="settings_save_prompt_desc">Hỏi lưu phép tính khi đặt lại hoặc chia sẻ</string>
+    <string name="settings_footer_info">Locus • 100% Ngoại tuyến &amp; Riêng tư • Lưu trữ an toàn trên máy</string>
+
+    <!-- Coach Mark Navigation & Additional UI Strings -->
+    <string name="coach_step_counter">Bước %1$d / %2$d</string>
+    <string name="coach_skip">Bỏ qua</string>
+    <string name="coach_back">Quay lại</string>
+    <string name="coach_next">Tiếp theo</string>
+    <string name="coach_got_it">Đã hiểu!</string>
+    <string name="countries_count_label">%d quốc gia</string>
+    <string name="active_location_label">VỊ TRÍ HIỆN TẠI</string>
+    <string name="search_action">Tìm kiếm</string>
+    <string name="clear_search_action">Xóa tìm kiếm</string>
+    <string name="selected_indicator">Đã chọn</string>
+    <string name="history_entry_single">1 mục</string>
+    <string name="history_entries_count">%d mục</string>
+    <string name="history_split_people_format">%1$s: %2$d người</string>
+    <string name="per_person_amount_format">%s / người</string>
+    <string name="each_pays_amount_format">Mỗi người %s</string>
+    <string name="loaded_calculation_toast">Đã tải phép tính cho %s</string>
+    <string name="quick_add_content_desc">Thêm %s vào hóa đơn</string>
+    <string name="total_calculation_desc">Tính tổng cộng</string>
+    <string name="active_language_mode_desc">Chế độ ngôn ngữ hiện tại</string>
+    <string name="selected_language_desc">Ngôn ngữ đã chọn</string>
+    <string name="senior_split_solo">1 người</string>
+    <string name="senior_split_people">%d người</string>
+    <string name="country_matrix_rest_format">%1$s • %2$s: %3$s</string>
+
+    <!-- Localized Tip Badge Labels -->
+    <string name="tip_badge_round_up">Làm tròn</string>
+    <string name="tip_badge_small_change">Tiền lẻ ít</string>
+    <string name="tip_badge_change">Tiền lẻ</string>
+    <string name="tip_badge_small_coins">Tiền xu nhỏ</string>
+    <string name="tip_badge_small_bill">Tiền giấy nhỏ</string>
+    <string name="tip_badge_large_bill">Tiền giấy lớn</string>
+    <string name="tip_badge_base_change">Tiền lẻ cơ bản</string>
+    <string name="tip_badge_per_drink">mỗi ly</string>
+    <string name="tip_badge_drink">Đồ uống</string>
+
+    <!-- Tablet Currency Converter Strings -->
+    <string name="tablet_currency_converter_label">Hiển thị bằng %1$s</string>
+    <string name="tablet_currency_converter_rate">1 %1$s ≈ %2$s %3$s</string>
+    <string name="tablet_currency_converter_offline">Tỷ giá tham khảo ngoại tuyến</string>
+    <string name="tablet_currency_swap_action">Đổi %1$s ↔ %2$s</string>
+
+    <!-- Developer & Debug Tools -->
+    <string name="settings_section_debug">Công cụ nhà phát triển &amp; gỡ lỗi</string>
+    <string name="settings_force_rtl_title">Buộc bố cục RTL</string>
+    <string name="settings_force_rtl_desc">Đảo ngược giao diện từ phải sang trái để kiểm tra tiếng Ả Rập và Ba Tư</string>
+</resources>

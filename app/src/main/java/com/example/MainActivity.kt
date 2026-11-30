@@ -280,17 +280,21 @@ class MainActivity : ComponentActivity() {
                     null -> isSystemInDarkTheme()
                 }
 
-                // Create localized context dynamically for the active language
-                val localizedContext = remember(uiState.currentLanguage, context) {
+                // Create localized context dynamically for the active language and optional debug Force RTL override
+                val localizedContext = remember(uiState.currentLanguage, uiState.isForceRtl, context) {
                     try {
-                        LocaleContextWrapper.wrap(context, uiState.currentLanguage)
+                        LocaleContextWrapper.wrap(
+                            context = context,
+                            languageCode = uiState.currentLanguage,
+                            forceRtl = uiState.isForceRtl
+                        )
                     } catch (e: Throwable) {
                         Log.e(TAG, "Failed to wrap locale context for ${uiState.currentLanguage}", e)
                         context
                     }
                 }
 
-                val layoutDir = if (LanguageResolver.isRtl(uiState.currentLanguage)) {
+                val layoutDir = if (uiState.isRtlActive) {
                     LayoutDirection.Rtl
                 } else {
                     LayoutDirection.Ltr
@@ -378,14 +382,18 @@ fun TippyMainHost(
     currentDarkTheme: Boolean
 ) {
     val baseContext = LocalContext.current
-    val localizedHostContext = remember(uiState.currentLanguage, baseContext) {
+    val localizedHostContext = remember(uiState.currentLanguage, uiState.isForceRtl, baseContext) {
         try {
-            LocaleContextWrapper.wrap(baseContext, uiState.currentLanguage)
+            LocaleContextWrapper.wrap(
+                context = baseContext,
+                languageCode = uiState.currentLanguage,
+                forceRtl = uiState.isForceRtl
+            )
         } catch (_: Throwable) {
             baseContext
         }
     }
-    val hostLayoutDir = if (LanguageResolver.isRtl(uiState.currentLanguage)) {
+    val hostLayoutDir = if (uiState.isRtlActive) {
         LayoutDirection.Rtl
     } else {
         LayoutDirection.Ltr
@@ -428,143 +436,17 @@ fun TippyMainHost(
         HapticFeedbackManager.tick(view)
     }
 
-    if (showLanguageDialog) {
-        AlertDialog(
-            onDismissRequest = { showLanguageDialog = false },
-            title = {
-                Text(
-                    text = stringResource(R.string.select_language_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold
-                )
-            },
-            text = {
-                LazyColumn(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(340.dp)
-                ) {
-                    item {
-                        // Reset to Auto (Telephony & System Locale Offline Lookup)
-                        val isAutoSelected = !uiState.isManualLanguageOverride
-                        Card(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 4.dp)
-                                .clickable(
-                                    role = Role.RadioButton,
-                                    onClickLabel = stringResource(R.string.auto_language_option)
-                                ) {
-                                    triggerHaptic()
-                                    viewModel.setLanguage(context, null)
-                                    showLanguageDialog = false
-                                }
-                                .semantics {
-                                    selected = isAutoSelected
-                                },
-                            colors = CardDefaults.cardColors(
-                                containerColor = if (isAutoSelected) {
-                                    MaterialTheme.colorScheme.primaryContainer
-                                } else {
-                                    MaterialTheme.colorScheme.surfaceVariant
-                                }
-                            ),
-                            shape = RoundedCornerShape(12.dp)
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(14.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = stringResource(R.string.auto_language_option),
-                                        style = MaterialTheme.typography.titleMedium,
-                                        fontWeight = FontWeight.Bold
-                                    )
-                                    Text(
-                                        text = stringResource(R.string.auto_language_sub),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                                if (!uiState.isManualLanguageOverride) {
-                                    Icon(
-                                        imageVector = Icons.Default.Check,
-                                        contentDescription = stringResource(R.string.active_language_mode_desc),
-                                        tint = MaterialTheme.colorScheme.primary
-                                    )
-                                }
-                            }
-                        }
-                    }
-
-                    items(LanguageResolver.TARGET_LANGUAGES.values.toList()) { langInfo ->
-                        val isSelected = uiState.isManualLanguageOverride && uiState.currentLanguage == langInfo.code
-                        Card(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 4.dp)
-                                .clickable(
-                                    role = Role.RadioButton,
-                                    onClickLabel = langInfo.name
-                                ) {
-                                    triggerHaptic()
-                                    viewModel.setLanguage(context, langInfo.code)
-                                    showLanguageDialog = false
-                                }
-                                .semantics {
-                                    selected = isSelected
-                                },
-                            colors = CardDefaults.cardColors(
-                                containerColor = if (isSelected) {
-                                    MaterialTheme.colorScheme.primaryContainer
-                                } else {
-                                    MaterialTheme.colorScheme.surfaceVariant
-                                }
-                            ),
-                            shape = RoundedCornerShape(12.dp)
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(14.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = langInfo.name,
-                                        style = MaterialTheme.typography.titleMedium,
-                                        fontWeight = FontWeight.Bold
-                                    )
-                                    Text(
-                                        text = stringResource(R.string.iso_label, langInfo.code.uppercase(), langInfo.dir.uppercase()),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                                if (isSelected) {
-                                    Icon(
-                                        imageVector = Icons.Default.Check,
-                                        contentDescription = stringResource(R.string.selected_language_desc),
-                                        tint = MaterialTheme.colorScheme.primary
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = { showLanguageDialog = false }) {
-                    Text(stringResource(R.string.close_button))
-                }
-            }
-        )
-    }
+    com.example.ui.components.LanguageSelectionDialog(
+        visible = showLanguageDialog,
+        currentLanguage = uiState.currentLanguage,
+        forceRtl = uiState.isForceRtl,
+        onDismiss = { showLanguageDialog = false },
+        onSelectLanguage = { selectedCode ->
+            triggerHaptic()
+            viewModel.setLanguage(context, selectedCode)
+            showLanguageDialog = false
+        }
+    )
 
     // Intercept back button when country selection view is open
     BackHandler(enabled = screenMode == AppScreenMode.COUNTRY_SELECTOR) {
@@ -790,6 +672,7 @@ fun TippyMainHost(
         isSeniorMode = uiState.isSeniorMode,
         currentLanguage = uiState.currentLanguage,
         isTabletLayout = isTabletModal,
+        forceRtl = uiState.isForceRtl,
         onLoadTransaction = { tx ->
             viewModel.updateBillAmount(tx.billAmount.toString())
             showHistorySheet = false
@@ -821,6 +704,7 @@ fun TippyMainHost(
         allCountries = remember { CountryDataRegistry.getAllCountries() },
         currentLanguage = uiState.currentLanguage,
         isTabletLayout = isTabletModal,
+        forceRtl = uiState.isForceRtl,
         onDismiss = { showCountrySheet = false },
         onSelectCountry = { country ->
             showCountrySheet = false
@@ -840,6 +724,11 @@ fun TippyMainHost(
         selectedCurrency = uiState.selectedCurrency,
         savePromptMode = savePromptMode,
         isTabletLayout = isTabletModal,
+        isForceRtl = uiState.isForceRtl,
+        onToggleForceRtl = {
+            triggerHaptic()
+            viewModel.toggleForceRtl(context)
+        },
         onDismiss = { showSettingsSheet = false },
         onSelectCurrency = { currency ->
             triggerHaptic()

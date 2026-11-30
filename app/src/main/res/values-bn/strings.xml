@@ -37,8 +37,9 @@
     <string name="reset_calculator">রিসেট করুন</string>
     <string name="search_country_placeholder">দেশ বা কোড খুঁজুন (যেমন BD, US)...</string>
     <string name="select_language_title">ভাষা নির্বাচন করুন</string>
-    <string name="auto_language_option">অফলাইন স্বয়ংক্রিয় শনাক্তকরণ</string>
-    <string name="auto_language_sub">সিস্টেম ভাষা ও অফলাইন মানচিত্র</string>
+    <string name="search_language_placeholder">ভাষা বা ISO কোড খুঁজুন...</string>
+    <string name="no_language_found">কোনো ভাষা পাওয়া যায়নি</string>
+    <string name="languages_count_label">%dটি ভাষা</string>
     <string name="close_button">বন্ধ করুন</string>
     <string name="solo_person">১ জন ব্যক্তি (একক)</string>
     <string name="people_sharing">%d জন ভাগ করছেন</string>
@@ -463,4 +464,9 @@
     <string name="tablet_currency_converter_rate">1 %1$s ≈ %2$s %3$s</string>
     <string name="tablet_currency_converter_offline">অফলাইন নির্দেশক হার</string>
     <string name="tablet_currency_swap_action">%1$s ↔ %2$s অদলবদল করুন</string>
+
+    <!-- Developer & Debug Tools -->
+    <string name="settings_section_debug">ডেভেলপার ও ডিবাগ টুলস</string>
+    <string name="settings_force_rtl_title">RTL লেআউট জোরপূর্বক চালু করুন</string>
+    <string name="settings_force_rtl_desc">আরবি ও ফার্সি লোকালাইজেশন পরীক্ষা করতে UI ডান-থেকে-বামে মিরর করুন</string>
 </resources>

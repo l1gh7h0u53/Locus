@@ -43,19 +43,36 @@
 
 ## 🌐 Supported Languages
 
-Locus is fully localized in **11 major world languages**:
+Locus is fully localized in **28 world languages**:
 
-* 🇬🇧 **English**
-* 🇨🇳 **Mandarin Chinese** (简体中文)
-* 🇮🇳 **Hindi** (हिन्दी)
-* 🇪🇸 **Spanish** (Español)
-* 🇫🇷 **French** (Français)
 * 🇦🇪 / 🇸🇦 **Arabic** (العربية)
 * 🇧🇩 **Bengali** (বাংলা)
+* 🇨🇳 **Chinese (Simplified)** (简体中文)
+* 🇹🇼 / 🇭🇰 **Chinese (Traditional)** (繁體中文)
+* 🇨🇿 **Czech** (Čeština)
+* 🇩🇰 **Danish** (Dansk)
+* 🇳🇱 **Dutch** (Nederlands)
+* 🇬🇧 **English**
+* 🇵🇭 **Filipino (Tagalog)**
+* 🇫🇮 **Finnish** (Suomi)
+* 🇫🇷 **French** (Français)
+* 🇩🇪 **German** (Deutsch)
+* 🇮🇳 **Hindi** (हिन्दी)
+* 🇮🇸 **Icelandic** (Íslenska)
+* 🇮🇹 **Italian** (Italiano)
+* 🇯🇵 **Japanese** (日本語)
+* 🇰🇷 **Korean** (한국어)
+* 🇳🇴 **Norwegian** (Norsk bokmål)
+* 🇮🇷 **Persian (Farsi)** (فارسی)
+* 🇵🇱 **Polish** (Polski)
 * 🇵🇹 **Portuguese** (Português)
 * 🇷🇺 **Russian** (Русский)
-* 🇩🇪 **German** (Deutsch)
-* 🇯🇵 **Japanese** (日本語)
+* 🇪🇸 **Spanish** (Español)
+* 🇸🇪 **Swedish** (Svenska)
+* 🇹🇭 **Thai** (ไทย)
+* 🇹🇷 **Turkish** (Türkçe)
+* 🇺🇦 **Ukrainian** (Українська)
+* 🇻🇳 **Vietnamese** (Tiếng Việt)
 
 ---
 

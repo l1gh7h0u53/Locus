@@ -46,6 +46,7 @@ import java.util.Locale
  * @property homeCurrency Remembered traveler home currency used for one-tap currency swapping.
  * @property currentLanguage Active 2-letter language code ("en", "de", "es", "fr", etc.).
  * @property isManualLanguageOverride True if user explicitly selected language in UI.
+ * @property isForceRtl Debug flag forcing Right-to-Left (RTL) layout direction across all screens.
  *
  * Dependencies:
  * - [CountryTippingData], [CountryDataRegistry], [ServiceRule], [ServiceType], [CurrencyOption].
@@ -69,7 +70,8 @@ data class TippyUiState(
     val selectedCurrency: CurrencyOption = CurrencyOption.USD,
     val homeCurrency: CurrencyOption = CurrencyOption.USD,
     val currentLanguage: String = "en",
-    val isManualLanguageOverride: Boolean = false
+    val isManualLanguageOverride: Boolean = false,
+    val isForceRtl: Boolean = false
 ) {
     /** Official local currency for the currently selected destination country */
     val destinationCurrency: CurrencyOption
@@ -91,6 +93,10 @@ data class TippyUiState(
     /** True when Round Down can lower the total bill without going below the bill subtotal */
     val isRoundDownEnabled: Boolean
         get() = TipCalculator.isRoundDownEnabled(billAmountInput.toDoubleOrNull() ?: 0.0, totalBill)
+
+    /** True when the UI should render Right-to-Left (either natively for Arabic/Farsi or via debug Force RTL). */
+    val isRtlActive: Boolean
+        get() = isForceRtl || LanguageResolver.isRtl(currentLanguage)
 }
 
 /**
@@ -177,19 +183,21 @@ class TippyViewModel : ViewModel() {
                 }
             }
 
-            // Initialize language
+            // Initialize language & debug RTL override
             val prefs = LanguagePreferences(appContext)
+            val forceRtl = prefs.isForceRtlEnabled()
             val override = prefs.getLanguageOverride()
-            val (resolvedLang, isOverride) = if (override != null && LanguageResolver.SUPPORTED_LANGUAGES.contains(override)) {
-                Pair(override, true)
+            val (resolvedLang, isOverride) = if (override != null && LanguageResolver.SUPPORTED_LANGUAGES.contains(LanguageResolver.normalizeLanguageCode(override))) {
+                Pair(LanguageResolver.normalizeLanguageCode(override), true)
             } else {
-                val systemLang = Locale.getDefault().language
+                val systemLang = Locale.getDefault().toLanguageTag()
                 Pair(LanguageResolver.resolveLanguage(systemLang, iso), false)
             }
             withContext(Dispatchers.Main) {
                 _uiState.value = _uiState.value.copy(
                     currentLanguage = resolvedLang,
-                    isManualLanguageOverride = isOverride
+                    isManualLanguageOverride = isOverride,
+                    isForceRtl = forceRtl
                 )
             }
         }
@@ -198,7 +206,7 @@ class TippyViewModel : ViewModel() {
     /**
      * Resolves language offline checking:
      * 1. In-app manual override in SharedPreferences
-     * 2. System Locale (if in supported 10 languages)
+     * 2. System Locale (if matching any of the 28 supported languages)
      * 3. Country ISO mapping lookup (Telephony SIM / Locale country)
      * 4. Hard fallback to "en"
      *
@@ -210,18 +218,22 @@ class TippyViewModel : ViewModel() {
      */
     fun initLanguage(context: Context, countryIso: String?) {
         val prefs = LanguagePreferences(context.applicationContext)
+        val forceRtl = prefs.isForceRtlEnabled()
         val override = prefs.getLanguageOverride()
-        if (override != null && LanguageResolver.SUPPORTED_LANGUAGES.contains(override)) {
+        val normalizedOverride = override?.let { LanguageResolver.normalizeLanguageCode(it) }
+        if (normalizedOverride != null && LanguageResolver.SUPPORTED_LANGUAGES.contains(normalizedOverride)) {
             _uiState.value = _uiState.value.copy(
-                currentLanguage = override,
-                isManualLanguageOverride = true
+                currentLanguage = normalizedOverride,
+                isManualLanguageOverride = true,
+                isForceRtl = forceRtl
             )
         } else {
-            val systemLang = Locale.getDefault().language
+            val systemLang = Locale.getDefault().toLanguageTag()
             val resolved = LanguageResolver.resolveLanguage(systemLang, countryIso)
             _uiState.value = _uiState.value.copy(
                 currentLanguage = resolved,
-                isManualLanguageOverride = false
+                isManualLanguageOverride = false,
+                isForceRtl = forceRtl
             )
         }
     }
@@ -234,15 +246,16 @@ class TippyViewModel : ViewModel() {
      * - [LanguageResolver.resolveLanguage].
      *
      * @param context Application context.
-     * @param languageCode ISO language code (e.g. "en", "es", "de") or null to reset to automatic.
+     * @param languageCode Canonical language tag (e.g. "en", "es", "de", "zh-TW", "fa") or null to reset.
      */
     fun setLanguage(context: Context, languageCode: String?) {
         val appContext = context.applicationContext
         val prefs = LanguagePreferences(appContext)
-        prefs.setLanguageOverride(languageCode)
-        if (languageCode != null && LanguageResolver.SUPPORTED_LANGUAGES.contains(languageCode)) {
+        val normalizedCode = languageCode?.let { LanguageResolver.normalizeLanguageCode(it) }
+        prefs.setLanguageOverride(normalizedCode)
+        if (normalizedCode != null && LanguageResolver.SUPPORTED_LANGUAGES.contains(normalizedCode)) {
             _uiState.value = _uiState.value.copy(
-                currentLanguage = languageCode,
+                currentLanguage = normalizedCode,
                 isManualLanguageOverride = true
             )
         } else {
@@ -250,13 +263,36 @@ class TippyViewModel : ViewModel() {
             val iso = brainRepo.getNetworkCountryIso().ifEmpty {
                 Locale.getDefault().country
             }
-            val systemLang = Locale.getDefault().language
+            val systemLang = Locale.getDefault().toLanguageTag()
             val resolved = LanguageResolver.resolveLanguage(systemLang, iso)
             _uiState.value = _uiState.value.copy(
                 currentLanguage = resolved,
                 isManualLanguageOverride = false
             )
         }
+    }
+
+    /**
+     * Enables or disables the debug Force-RTL layout direction override and persists the setting
+     * in [LanguagePreferences] so localization testers can inspect RTL mirroring on any screen.
+     *
+     * @param context Android context used to persist the preference.
+     * @param enabled `true` to force RTL layout direction across the UI, `false` to restore
+     *   the active language's natural direction.
+     */
+    fun setForceRtl(context: Context, enabled: Boolean) {
+        val prefs = LanguagePreferences(context.applicationContext)
+        prefs.setForceRtlEnabled(enabled)
+        _uiState.value = _uiState.value.copy(isForceRtl = enabled)
+    }
+
+    /**
+     * Toggles the debug Force-RTL layout direction override between enabled and disabled.
+     *
+     * @param context Android context used to persist the updated preference.
+     */
+    fun toggleForceRtl(context: Context) {
+        setForceRtl(context, !_uiState.value.isForceRtl)
     }
 
     /**

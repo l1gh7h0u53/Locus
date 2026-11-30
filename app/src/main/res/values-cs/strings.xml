@@ -1,0 +1,469 @@
+<resources>
+    <string name="app_name">Locus</string>
+    <string name="service_restaurant">Restaurace</string>
+    <string name="service_delivery">Rozvoz</string>
+    <string name="service_takeout">S sebou</string>
+    <string name="service_foodtruck">Food truck</string>
+    <string name="service_groceries">Potraviny</string>
+    <string name="service_bar">Bar</string>
+    <string name="bill_amount">Částka účtu</string>
+    <string name="enter_bill_amount">ZADEJTE ČÁSTKU ÚČTU</string>
+    <string name="custom_percentage">Vlastní spropitné %</string>
+    <string name="tip_percent">Procento spropitného</string>
+    <string name="senior_mode_title">Režim pro seniory</string>
+    <string name="senior_mode_desc">Velká tlačítka a vysoce kontrastní text</string>
+    <string name="standard_tip">Standardní</string>
+    <string name="generous_tip">Štědré</string>
+    <string name="extremely_generous_tip">Velmi štědré</string>
+    <string name="legend_tip">Legenda</string>
+    <string name="angel_tip">Andělské spropitné</string>
+    <string name="split_bill">Rozdělit účet</string>
+    <string name="number_of_people">Počet osob</string>
+    <string name="calculated_tip">Výše spropitného</string>
+    <string name="calculated_total">Celkový účet</string>
+    <string name="split_share">Každý platí</string>
+    <string name="total_bill_label">Celkový účet</string>
+    <string name="tip_amount_label">Výše spropitného</string>
+    <string name="each_pays_label">Každý platí</string>
+    <string name="service_category">Kategorie služby</string>
+    <string name="select_service_category">VYBERTE KATEGORII SLUŽBY</string>
+    <string name="haptic_state">Haptické vibrace</string>
+    <string name="clear_button">Vymazat vše</string>
+    <string name="round_up">Zaokrouhlit nahoru</string>
+    <string name="round_down">Zaokrouhlit dolů</string>
+    <string name="custom_slider">Vlastní procento spropitného</string>
+    <string name="calculated_totals">VYPOČÍTANÉ SOUČTY</string>
+    <string name="reset_calculator">RESETOVAT KALKULAČKU</string>
+    <string name="search_country_placeholder">Hledat podle názvu nebo ISO (např. CZ, Japonsko)...</string>
+    <string name="select_language_title">Vybrat jazyk</string>
+    <string name="search_language_placeholder">Hledat jazyk nebo kód ISO...</string>
+    <string name="no_language_found">Nebyl nalezen žádný odpovídající jazyk</string>
+    <string name="languages_count_label">%d jazyků</string>
+    <string name="close_button">Zavřít</string>
+    <string name="solo_person">1 osoba (sám)</string>
+    <string name="people_sharing">Sdílí %d osob</string>
+    <string name="tipping_tiers_header">ÚROVNĚ SPROPITNÉHO: %s</string>
+    <string name="select_currency">VYBRAT MĚNU</string>
+    <string name="all_currencies">Vše (%d)</string>
+    <string name="more_currencies">+ Další...</string>
+    <string name="global_currencies_title">Světové měny</string>
+    <string name="currencies_count">%d měn</string>
+    <string name="search_currency_placeholder">Hledat měnu, kód nebo zemi...</string>
+    <string name="no_currency_found">Nebyla nalezena žádná odpovídající měna</string>
+    <string name="select_country_title">Vybrat zemi</string>
+    <string name="regional_matrices_count">192 zemí a regionálních matic</string>
+    <string name="culture_advice">Kulturní rada</string>
+    <string name="iso_label">ISO: %1$s • Směr: %2$s</string>
+    <string name="selected_toast">Vybráno: %1$s (%2$s)</string>
+    <string name="toggle_senior_mode">Přepnout režim vysokého kontrastu pro seniory</string>
+    <string name="toggle_theme_mode">Přepnout motiv vzhledu</string>
+    <string name="app_description_semantic">Locus, přístupná globální kalkulačka spropitného</string>
+    <string name="passport_logo_desc">Pasové logo aplikace</string>
+    <string name="decrease_people">Snížit počet osob</string>
+    <string name="increase_people">Zvýšit počet osob</string>
+    <string name="back_to_calculator">Zpět do kalkulačky</string>
+    <string name="share_bill_summary">Sdílet souhrn</string>
+    <string name="share_bill_summary_title">Souhrn účtu</string>
+    <string name="tip_calculation_desc">Celková částka účtu: %1$s. Spropitné je %2$s. Každá osoba platí %3$s</string>
+
+    <string name="service_restaurants">Restaurace</string>
+    <string name="tier_standard">Standardní</string>
+    <string name="tier_generous">Štědré</string>
+    <string name="tier_legend">Legenda</string>
+    <string name="tier_mvp">Andělské spropitné</string>
+
+    <!-- Matrix & Country Tipping Notes -->
+    <string name="note_default_guideline">Platí standardní pravidlo pro spropitné.</string>
+    <string name="note_matrix_a_restaurant">Spropitné se silně očekává; upřednostňuje se hotovost.</string>
+    <string name="note_matrix_a_delivery">Předejte hotovost přímo řidiči.</string>
+    <string name="note_matrix_a_takeout">Neočekává se při vyzvednutí u pultu.</string>
+    <string name="note_matrix_a_foodtruck">Volitelné sklenice na spropitné.</string>
+    <string name="note_matrix_a_groceries">Balící pracovníci často spoléhají jen na spropitné.</string>
+    <string name="note_matrix_a_bar">Dejte spropitné za rundu nebo na konci účtu.</string>
+
+    <string name="note_matrix_b_restaurant">Standardní očekávání při obsluze u stolu.</string>
+    <string name="note_matrix_b_delivery">Kurýři ocení malé spropitné.</string>
+    <string name="note_matrix_b_takeout">Volitelné nádoby na spropitné.</string>
+    <string name="note_matrix_b_foodtruck">Zaokrouhlování nahoru je běžné.</string>
+    <string name="note_matrix_b_groceries">V obchodech se spropitné nedává.</string>
+    <string name="note_matrix_b_bar">Nechte drobné na pultu.</string>
+
+    <string name="note_matrix_c_restaurant">Obsluha je zahrnuta; spropitné je bonus navíc.</string>
+    <string name="note_matrix_c_delivery">Běžné za špatného počasí.</string>
+    <string name="note_matrix_c_takeout">Při vyzvednutí se neočekává.</string>
+    <string name="note_matrix_c_foodtruck">Pouze zaokrouhlení nahoru.</string>
+    <string name="note_matrix_c_groceries">Zcela neobvyklé.</string>
+    <string name="note_matrix_c_bar">Drobné zanechané na barovém pultu.</string>
+
+    <string name="note_matrix_d_restaurant">Spropitné je neobvyklé nebo matoucí; dobrá obsluha je samozřejmost.</string>
+    <string name="note_matrix_d_delivery">Spropitné se neočekává.</string>
+    <string name="note_matrix_d_takeout">Spropitné se neočekává.</string>
+    <string name="note_matrix_d_foodtruck">Spropitné se neočekává.</string>
+    <string name="note_matrix_d_groceries">Spropitné se neočekává.</string>
+    <string name="note_matrix_d_bar">Spropitné se neočekává.</string>
+
+    <string name="note_matrix_e_restaurant">Bakšiš je zvykem; nechte hotovost na stole.</string>
+    <string name="note_matrix_e_delivery">Kurýři očekávají hotovost do ruky.</string>
+    <string name="note_matrix_e_takeout">Kasička na spropitné u pokladny.</string>
+    <string name="note_matrix_e_foodtruck">Zaokrouhlení nahoru se cení.</string>
+    <string name="note_matrix_e_groceries">Pomocníci z tohoto spropitného žijí.</string>
+    <string name="note_matrix_e_bar">Oceňováno v hotelových saloncích.</string>
+
+    <!-- Custom Country Notes -->
+    <string name="note_al_restaurant" formatted="false">Spropitné je velmi vítáno a v turistických oblastech se stává standardem.</string>
+    <string name="note_al_delivery">Hotovostní spropitné řidičům je velmi vítáno.</string>
+    <string name="note_al_takeout">Při osobním vyzvednutí se neočekává.</string>
+    <string name="note_al_foodtruck">Nádoby na spropitné jsou volitelné.</string>
+    <string name="note_al_groceries">Žádný standard spropitného.</string>
+    <string name="note_al_bar">Nechte drobné nebo zaokrouhlete.</string>
+
+    <string name="note_ar_restaurant" formatted="false">10% hotovostní propina je zvykem; kvůli inflaci se preferuje hotovost.</string>
+    <string name="note_ar_delivery" formatted="false">5% - 10% v hotovosti kurýrovi.</string>
+    <string name="note_ar_takeout">Neočekává se.</string>
+    <string name="note_ar_foodtruck">Drobné do sklenice na spropitné.</string>
+    <string name="note_ar_groceries">Malé bankovky pro balící pracovníky.</string>
+    <string name="note_ar_bar" formatted="false">Zaokrouhlete nebo přidejte 10% k účtu.</string>
+
+    <string name="note_au_restaurant" formatted="false">Spropitné není zvykem; mzdy jsou vysoké. 10% za mimořádnou obsluhu.</string>
+    <string name="note_au_delivery">Volitelně $2 - $5 za doručení v nepřízni počasí.</string>
+    <string name="note_au_takeout">Žádné spropitné se neočekává.</string>
+    <string name="note_au_foodtruck">Volitelná sklenice na spropitné.</string>
+    <string name="note_au_groceries">Žádné spropitné.</string>
+    <string name="note_au_bar">Spropitné není nutné; nechat drobné stačí.</string>
+
+    <string name="note_at_restaurant" formatted="false">Spropitné se očekává; zaokrouhlete nebo přidejte 5% - 10% k účtu.</string>
+    <string name="note_at_delivery">Preferuje se hotovost přímo řidiči (1-2 €).</string>
+    <string name="note_at_takeout">U pultu se neočekává.</string>
+    <string name="note_at_foodtruck">Zaokrouhlete drobné.</string>
+    <string name="note_at_groceries">Žádné spropitné.</string>
+    <string name="note_at_bar">Zaokrouhlete na nejbližší euro.</string>
+
+    <string name="note_be_restaurant" formatted="false">Obsluha je zahrnuta ze zákona; spropitné (5% - 10%) za výjimečnou obsluhu.</string>
+    <string name="note_be_delivery">Oceňováno za špatného počasí nebo rychlého doručení (1-2 €).</string>
+    <string name="note_be_takeout">Neočekává se.</string>
+    <string name="note_be_foodtruck">Neočekává se.</string>
+    <string name="note_be_groceries">Žádné spropitné.</string>
+    <string name="note_be_bar">Malé drobné navíc potěší.</string>
+
+    <string name="note_br_restaurant" formatted="false">10% poplatek za obsluhu bývá na účtu; příplatek je dobrovolný.</string>
+    <string name="note_br_delivery">R$2 - R$5 v hotovosti nebo přes aplikaci.</string>
+    <string name="note_br_takeout">Žádné spropitné.</string>
+    <string name="note_br_foodtruck">Nechte si drobné.</string>
+    <string name="note_br_groceries">R$2 - R$5 pro pomocníky s vozíky.</string>
+    <string name="note_br_bar" formatted="false">10% za obsluhu na účtu je standard.</string>
+
+    <string name="note_ca_restaurant" formatted="false">15% - 20% je standardem při obsluze u stolu.</string>
+    <string name="note_ca_delivery" formatted="false">10% - 15% přes aplikaci nebo hotově.</string>
+    <string name="note_ca_takeout">Volitelná výzva ke spropitnému na terminálu.</string>
+    <string name="note_ca_foodtruck" formatted="false">Volba 10% nebo sklenice na spropitné.</string>
+    <string name="note_ca_groceries">Žádné spropitné.</string>
+    <string name="note_ca_bar" formatted="false">$1 - $2 za nápoj nebo 15% - 20% z účtu.</string>
+
+    <string name="note_cn_restaurant" formatted="false">Spropitné není zvykem; v luxusních hotelech bývá 10% servisní poplatek.</string>
+    <string name="note_cn_delivery">Spropitné se neočekává.</string>
+    <string name="note_cn_takeout">Žádné spropitné.</string>
+    <string name="note_cn_foodtruck">Žádné spropitné.</string>
+    <string name="note_cn_groceries">Žádné spropitné.</string>
+    <string name="note_cn_bar">Žádné spropitné.</string>
+
+    <string name="note_co_restaurant" formatted="false">10% dobrovolné spropitné bývá obvykle uvedeno na účtu.</string>
+    <string name="note_co_delivery">2 000 - 5 000 COP v hotovosti kurýrovi.</string>
+    <string name="note_co_takeout">Není zvykem.</string>
+    <string name="note_co_foodtruck">Pouze za skvělou obsluhu.</string>
+    <string name="note_co_groceries">Drobné pro balící pracovníky.</string>
+    <string name="note_co_bar" formatted="false">Přidáno 10% nebo zaokrouhleno.</string>
+
+    <string name="note_dk_restaurant" formatted="false">Obsluha je v účtu zahrnuta ze zákona; spropitné je vzácné.</string>
+    <string name="note_dk_delivery">Zřídka očekáváno.</string>
+    <string name="note_dk_takeout">Žádné spropitné.</string>
+    <string name="note_dk_foodtruck">Žádné spropitné.</string>
+    <string name="note_dk_groceries">Žádné spropitné.</string>
+    <string name="note_dk_bar">Žádný standard spropitného.</string>
+
+    <string name="note_eg_restaurant" formatted="false">Bakšiš (10% - 15%) je zvykem; nechte hotovost na stole.</string>
+    <string name="note_eg_delivery">10 - 20 EGP v hotovosti kurýrovi.</string>
+    <string name="note_eg_takeout">Drobné se cení.</string>
+    <string name="note_eg_foodtruck">Zaokrouhlete drobné.</string>
+    <string name="note_eg_groceries">5 - 10 EGP pro balící pracovníky.</string>
+    <string name="note_eg_bar" formatted="false">10% - 15% v saloncích.</string>
+
+    <string name="note_fr_restaurant" formatted="false">Obsluha v ceně (15% ze zákona); zaokrouhlete nebo přidejte 1-2 € za skvělý servis.</string>
+    <string name="note_fr_delivery">1-2 € v hotovosti kurýrovi.</string>
+    <string name="note_fr_takeout">Žádné spropitné.</string>
+    <string name="note_fr_foodtruck">Zaokrouhlete na další euro.</string>
+    <string name="note_fr_groceries">Žádné spropitné.</string>
+    <string name="note_fr_bar">Zaokrouhlete drobné.</string>
+
+    <string name="note_de_restaurant" formatted="false">Zaokrouhlete (5% - 10%) a před placením řekněte obsluze celkovou částku.</string>
+    <string name="note_de_delivery">1-2 € v hotovosti přímo řidiči.</string>
+    <string name="note_de_takeout">Drobné do sklenice jsou dobrovolné.</string>
+    <string name="note_de_foodtruck">Zaokrouhlení na další euro je standardem.</string>
+    <string name="note_de_groceries">V supermarketech se spropitné nedává.</string>
+    <string name="note_de_bar">Zaokrouhlete na další euro nebo přidejte drobné.</string>
+
+    <string name="note_in_restaurant" formatted="false">Zkontrolujte servisní poplatek (5% - 10%) na účtu; jinak 10% v hotovosti.</string>
+    <string name="note_in_delivery">Spropitné ₹20 - ₹50 kurýrovi se cení.</string>
+    <string name="note_in_takeout">Malé spropitné do sklenice je volitelné.</string>
+    <string name="note_in_foodtruck">Zaokrouhlete na nejbližších ₹10 nebo ₹50.</string>
+    <string name="note_in_groceries">₹20 - ₹50 pro balící pracovníky či pomocníky.</string>
+    <string name="note_in_bar" formatted="false">10% z účtu za nápoje, pokud není servisní poplatek.</string>
+
+    <string name="note_id_restaurant" formatted="false">Zaokrouhlete nebo dejte 5% - 10% v turistických oblastech (Bali).</string>
+    <string name="note_id_delivery">5 000 - 10 000 IDR přes aplikaci nebo hotově.</string>
+    <string name="note_id_takeout">Neočekává se.</string>
+    <string name="note_id_foodtruck">Zaokrouhlete ve warunzích.</string>
+    <string name="note_id_groceries">Drobné mince pro hlídače parkoviště.</string>
+    <string name="note_id_bar">Zaokrouhlete v plážových klubech.</string>
+
+    <string name="note_ie_restaurant" formatted="false">Nejprve zkontrolujte servisní poplatky; 10% - 15% běžné při obsluze u stolu.</string>
+    <string name="note_ie_delivery">Zaokrouhlete / €1-€2 pro místní rozvoz jídel.</string>
+    <string name="note_ie_takeout">Nevyžaduje se.</string>
+    <string name="note_ie_foodtruck">Nevyžaduje se.</string>
+    <string name="note_ie_groceries">Žádné spropitné.</string>
+    <string name="note_ie_bar">V hospodách vzácné, pokud není obsluha u stolu.</string>
+
+    <string name="note_it_restaurant">Coperto (poplatek za prostření) je běžné; zaokrouhlete nebo 1-2 € na osobu.</string>
+    <string name="note_it_delivery">1-2 € v hotovosti.</string>
+    <string name="note_it_takeout">Žádné spropitné.</string>
+    <string name="note_it_foodtruck">Zaokrouhlit.</string>
+    <string name="note_it_groceries">Žádné spropitné.</string>
+    <string name="note_it_bar">Drobná mince na pult za espresso na stojáka.</string>
+
+    <string name="note_jp_restaurant">Spropitné se považuje za matoucí nebo urážlivé; špičkový servis je normou.</string>
+    <string name="note_jp_delivery">Bez spropitného; zdvořilá úklona je zvykem.</string>
+    <string name="note_jp_takeout">Žádné spropitné.</string>
+    <string name="note_jp_foodtruck">Preferuje se přesná částka; bez spropitného.</string>
+    <string name="note_jp_groceries">Žádné spropitné.</string>
+    <string name="note_jp_bar">Bez spropitného; může být účtován poplatek za místo (Otoshi).</string>
+
+    <string name="note_mx_restaurant" formatted="false">10% - 15% propina je zvykem; hotově nebo kartou před uzavřením účtu.</string>
+    <string name="note_mx_delivery">20-50 MXN v hotovosti doručovateli.</string>
+    <string name="note_mx_takeout">Volitelná nádoba na spropitné.</string>
+    <string name="note_mx_foodtruck">Drobné do krabičky na spropitné.</string>
+    <string name="note_mx_groceries">5-10 MXN pro balící pracovníky.</string>
+    <string name="note_mx_bar" formatted="false">10% - 15% za rundu nebo na konečném účtu.</string>
+
+    <string name="note_nl_restaurant" formatted="false">Obsluha je zahrnuta, ale zaokrouhlení (5% - 10%) je velmi běžné.</string>
+    <string name="note_nl_delivery">Zaokrouhlení / 1-2 € kurýři ocení.</string>
+    <string name="note_nl_takeout">Není standardní.</string>
+    <string name="note_nl_foodtruck">Volitelné drobné.</string>
+    <string name="note_nl_groceries">Žádné spropitné.</string>
+    <string name="note_nl_bar">Drobné ponechte.</string>
+
+    <string name="note_nz_restaurant" formatted="false">Spropitné se neočekává; životní mzdy jsou vysoké.</string>
+    <string name="note_nz_delivery">Volitelné v aplikacích ($2 - $5).</string>
+    <string name="note_nz_takeout">Žádné spropitné.</string>
+    <string name="note_nz_foodtruck">Žádné spropitné.</string>
+    <string name="note_nz_groceries">Žádné spropitné.</string>
+    <string name="note_nz_bar">Žádný standard spropitného.</string>
+
+    <string name="note_no_restaurant" formatted="false">Servisní poplatek je zahrnut ze zákona; spropitné (5% - 10%) je dobrovolné.</string>
+    <string name="note_no_delivery">Volitelné přes rozvozové aplikace.</string>
+    <string name="note_no_takeout">Spropitné se neočekává.</string>
+    <string name="note_no_foodtruck">Žádné spropitné.</string>
+    <string name="note_no_groceries">Žádné spropitné.</string>
+    <string name="note_no_bar">Zaokrouhlení za dobrou obsluhu.</string>
+
+    <string name="note_sg_restaurant" formatted="false">10% servisní poplatek a 9% GST jsou zahrnuty na účtu.</string>
+    <string name="note_sg_delivery">Volitelně 2 - 5 SGD.</string>
+    <string name="note_sg_takeout">Žádné spropitné.</string>
+    <string name="note_sg_foodtruck">Hawker centra zásadně nepřijímají spropitné.</string>
+    <string name="note_sg_groceries">Žádné spropitné.</string>
+    <string name="note_sg_bar">Servisní poplatek zahrnut v účtu.</string>
+
+    <string name="note_za_restaurant" formatted="false">10% je standardní minimum za slušnou obsluhu.</string>
+    <string name="note_za_delivery">Zaokrouhlit / R10 - R20 ocení doručovatelé.</string>
+    <string name="note_za_takeout">Není zvykem.</string>
+    <string name="note_za_foodtruck">Není zvykem.</string>
+    <string name="note_za_groceries">R5 - R10 pro hlídače parkoviště a balící pracovníky.</string>
+    <string name="note_za_bar" formatted="false">Zaokrouhlit nebo 10% k účtu.</string>
+
+    <string name="note_kr_restaurant">Žádná kultura spropitného; vysoká kvalita obsluhy je v ceně.</string>
+    <string name="note_kr_delivery">Žádné spropitné.</string>
+    <string name="note_kr_takeout">Žádné spropitné.</string>
+    <string name="note_kr_foodtruck">Žádné spropitné.</string>
+    <string name="note_kr_groceries">Žádné spropitné.</string>
+    <string name="note_kr_bar">Žádné spropitné.</string>
+
+    <string name="note_es_restaurant" formatted="false">Propina je dobrovolná; zaokrouhlete nebo nechte 5% - 10% v restauracích.</string>
+    <string name="note_es_delivery">1 € v hotovosti se cení.</string>
+    <string name="note_es_takeout">Žádné spropitné.</string>
+    <string name="note_es_foodtruck">Zaokrouhlit.</string>
+    <string name="note_es_groceries">Žádné spropitné.</string>
+    <string name="note_es_bar">Drobné zanechané na podšálku.</string>
+
+    <string name="note_se_restaurant" formatted="false">Obsluha je v ceně; spropitné je čistě dobrovolné.</string>
+    <string name="note_se_delivery">Neočekává se.</string>
+    <string name="note_se_takeout">Žádné spropitné.</string>
+    <string name="note_se_foodtruck">Žádné spropitné.</string>
+    <string name="note_se_groceries">Žádné spropitné.</string>
+    <string name="note_se_bar">Neočekává se.</string>
+
+    <string name="note_ch_restaurant" formatted="false">Obsluha je ze zákona zahrnuta; zaokrouhlení (5% - 10%) je normální.</string>
+    <string name="note_ch_delivery">Kurýři spropitné ocení.</string>
+    <string name="note_ch_takeout">Není standardní.</string>
+    <string name="note_ch_foodtruck">Není standardní.</string>
+    <string name="note_ch_groceries">Žádné spropitné.</string>
+    <string name="note_ch_bar">Zaokrouhlete na nejbližší frank.</string>
+
+    <string name="note_th_restaurant" formatted="false">20-50 bahtů nebo 10% v luxusních podnicích; drobné v běžných.</string>
+    <string name="note_th_delivery">20-40 bahtů v hotovosti kurýrovi.</string>
+    <string name="note_th_takeout">Nechte drobné.</string>
+    <string name="note_th_foodtruck">Drobné do nádoby na spropitné.</string>
+    <string name="note_th_groceries">Spropitné se neočekává.</string>
+    <string name="note_th_bar">20-50 bahtů za rundu nebo ponechte mince.</string>
+
+    <string name="note_tr_restaurant" formatted="false">Bahşiş (5% - 10%) v hotovosti na stole (ne kartou).</string>
+    <string name="note_tr_delivery">20 - 50 TL v hotovosti kurýrovi.</string>
+    <string name="note_tr_takeout">Kasička na spropitné u pokladny.</string>
+    <string name="note_tr_foodtruck">Stačí zaokrouhlit.</string>
+    <string name="note_tr_groceries">10 - 20 TL při nošení tašek.</string>
+    <string name="note_tr_bar" formatted="false">Zaokrouhlit nebo 10% za rundu.</string>
+
+    <string name="note_ua_bar" formatted="false">10% spropitné je standardem v barech a hospodách.</string>
+
+    <string name="note_us_restaurant" formatted="false">Spropitné je prakticky povinné (15% - 20%); obsluha je na něm finančně závislá.</string>
+    <string name="note_us_delivery" formatted="false">Standardní je 10% - 15% přes aplikaci nebo v hotovosti.</string>
+    <string name="note_us_takeout">Terminály nabízejí spropitné, ale je zcela dobrovolné.</string>
+    <string name="note_us_foodtruck">Sklenice nebo výzvy na displeji jsou běžné.</string>
+    <string name="note_us_groceries">Volitelné pro balení či výdej do auta ($2 - $5).</string>
+    <string name="note_us_bar" formatted="false">$1 - $2 za nápoj nebo 15% - 20% z účtu.</string>
+
+    <string name="note_ae_restaurant" formatted="false">Servisní poplatek bývá zahrnut; 10% - 15% navíc je tradicí pro číšníky.</string>
+    <string name="note_ae_delivery">5 - 10 AED v hotovosti nebo přes aplikaci.</string>
+    <string name="note_ae_takeout">Není standardní.</string>
+    <string name="note_ae_foodtruck">Není standardní.</string>
+    <string name="note_ae_groceries">5 - 10 AED pomocníkům s nakládkou.</string>
+    <string name="note_ae_bar" formatted="false">Zaokrouhlit nebo 10% v luxusních saloncích.</string>
+
+    <string name="note_gb_restaurant" formatted="false">Zkontrolujte volitelný 12,5% servisní poplatek na účtu; jinak přidejte 10% - 15%.</string>
+    <string name="note_gb_delivery">£1 - £2 v hotovosti nebo přes aplikaci je běžné.</string>
+    <string name="note_gb_takeout">Volitelná nádoba na drobné.</string>
+    <string name="note_gb_foodtruck">Volitelné sklenice na spropitné.</string>
+    <string name="note_gb_groceries">Žádné spropitné.</string>
+    <string name="note_gb_bar">Zřídka očekáváno, pokud není obsluha u stolu.</string>
+
+    <!-- Text-to-Speech (TTS) accessibility strings for Senior Mode -->
+    <string name="tts_tap_to_read">Klepnutím uslyšíte předčítání vypočítaných součtů</string>
+    <string name="tts_tap_to_speak_label">Klepnutím poslechněte</string>
+    <string name="tts_speaking_now">Předčítání součtů</string>
+
+    <!-- Cultural Tipping Tip FAB and Modal strings -->
+    <string name="cultural_tip_fab_desc">Kulturní tip na spropitné pro %s</string>
+    <string name="cultural_tip_dialog_title">Etiketa spropitného</string>
+    <string name="cultural_tip_understood">Rozumím</string>
+    <string name="cultural_tip_view_country_details">Prozkoumat všechny země</string>
+    <string name="unlock_global_explorer_countdown">Zbývají %d klepnutí k odemknutí Global Explorer</string>
+    <string name="unlock_global_explorer_countdown_one">Zbývá 1 klepnutí k odemknutí Global Explorer</string>
+    <string name="unlock_global_explorer_success">🎉 Tajemství odhaleno! Globální výběr zemí odemčen</string>
+
+    <!-- General Labels -->
+    <string name="bill_input_label">Účet</string>
+    <string name="split_bill_label">Rozdělit</string>
+
+    <!-- Coach marks & Onboarding -->
+    <string name="senior_mode_subtitle">Režim přístupnosti s vysokým kontrastem</string>
+    <string name="senior_mode_explanation">Zvětšuje tlačítka, zvyšuje kontrast a nahlas předčítá výpočty pomocí syntézy řeči.</string>
+    <string name="quick_add_title">Tlačítka rychlého přidání</string>
+    <string name="quick_add_subtitle">Zrychlete zadávání účtu</string>
+    <string name="quick_add_description">Klepnutím na žetony jako +$5, +$10 nebo +$50 rychle přidáte běžné částky bez psaní.</string>
+    <string name="coach_step_history_title">Historie spropitného a předvolby</string>
+    <string name="coach_step_history_subtitle">Prohlížejte uložená spropitná kdykoli</string>
+    <string name="coach_step_history_desc">Snadno přistupujte k minulým výpočtům, upravte dotazy na uložení a spusťte tento návod znovu kdykoli budete chtít.</string>
+
+    <!-- DataStore Tip History & Save Prompt Strings -->
+    <string name="save_tip_title">Chcete to uložit?</string>
+    <string name="save_tip_message">Uložte tento výpočet do historie, abyste se k němu mohli později vrátit.</string>
+    <string name="save_button_confirm">Uložit spropitné</string>
+    <string name="save_button_dismiss">Neukládat</string>
+    <string name="tip_saved_snackbar">Výpočet spropitného uložen do historie</string>
+    <string name="history_button_label">Historie</string>
+    <string name="history_title">Historie spropitného</string>
+    <string name="history_empty_state">Zatím žádné uložené výpočty</string>
+    <string name="history_clear_all">Vymazat vše</string>
+    <string name="history_load_action">Načíst</string>
+    <string name="history_delete_item">Smazat</string>
+    <string name="save_prompt_setting_title">Dotaz na uložení</string>
+    <string name="save_prompt_toggle_label">Ptát se na uložení:</string>
+    <string name="save_prompt_always_mode">Vždy</string>
+    <string name="save_prompt_never_mode">Nikdy</string>
+    <string name="tutorial_toggle_label">Návod při spuštění:</string>
+    <string name="tutorial_toggle_always">Vždy</string>
+    <string name="tutorial_toggle_never">Nikdy</string>
+    <string name="save_to_history_action">Uložit do historie</string>
+
+    <!-- Settings Sheet Strings -->
+    <string name="settings_title">Nastavení</string>
+    <string name="settings_section_appearance">Vzhled</string>
+    <string name="settings_theme_title">Motiv</string>
+    <string name="settings_theme_system">Systémový</string>
+    <string name="settings_theme_light">Světlý</string>
+    <string name="settings_theme_dark">Tmavý</string>
+    <string name="settings_theme_system_desc">Řídí se nastavením systému zařízení</string>
+    <string name="settings_theme_light_desc">Vždy používat světlý motiv</string>
+    <string name="settings_theme_dark_desc">Vždy používat tmavý motiv</string>
+    <string name="settings_dark_mode_title">Tmavý motiv</string>
+    <string name="settings_dark_mode_desc">Přepínání mezi světlým a tmavým vizuálním motivem</string>
+    <string name="settings_section_records">Záznamy a historie</string>
+    <string name="settings_history_title">Historie výpočtů spropitného</string>
+    <string name="settings_history_desc">Prohlížejte, znovu načítejte nebo mažte předchozí výpočty</string>
+    <string name="settings_section_language">Jazyk a region</string>
+    <string name="settings_language_title">Vybrat jazyk</string>
+    <string name="settings_language_desc">Offline lokalizované texty a měnové standardy</string>
+    <string name="settings_section_accessibility">Přístupnost a průvodci</string>
+    <string name="settings_senior_mode_title">Režim přístupnosti pro seniory</string>
+    <string name="settings_senior_mode_desc">Zvětšená tlačítka, vysoký kontrast a hlasové předčítání</string>
+    <string name="settings_tutorial_title">Průvodce funkcemi a návod</string>
+    <string name="settings_tutorial_desc">Naučte se používat režim pro seniory, rychlé přidání a historii</string>
+    <string name="settings_restart_tutorial">Restartovat návod</string>
+    <string name="settings_save_prompt_title">Ptát se na uložení spropitného</string>
+    <string name="settings_save_prompt_desc">Zeptat se na uložení výpočtů při resetu nebo sdílení</string>
+    <string name="settings_footer_info">Locus • 100% Offline a Soukromé • Zabezpečené úložiště zařízení</string>
+
+    <!-- Coach Mark Navigation & Additional UI Strings -->
+    <string name="coach_step_counter">Krok %1$d z %2$d</string>
+    <string name="coach_skip">Přeskočit</string>
+    <string name="coach_back">Zpět</string>
+    <string name="coach_next">Další</string>
+    <string name="coach_got_it">Rozumím!</string>
+    <string name="countries_count_label">%d zemí</string>
+    <string name="active_location_label">AKTIVNÍ POLOHA</string>
+    <string name="search_action">Hledat</string>
+    <string name="clear_search_action">Vymazat hledání</string>
+    <string name="selected_indicator">Vybráno</string>
+    <string name="history_entry_single">1 záznam</string>
+    <string name="history_entries_count">%d záznamů</string>
+    <string name="history_split_people_format">%1$s: %2$d osob</string>
+    <string name="per_person_amount_format">%s / os.</string>
+    <string name="each_pays_amount_format">%s na osobu</string>
+    <string name="loaded_calculation_toast">Načten výpočet pro %s</string>
+    <string name="quick_add_content_desc">Přidat %s k účtu</string>
+    <string name="total_calculation_desc">Celkový výpočet</string>
+    <string name="active_language_mode_desc">Aktivní jazykový režim</string>
+    <string name="selected_language_desc">Vybraný jazyk</string>
+    <string name="senior_split_solo">1 osoba</string>
+    <string name="senior_split_people">%d osob</string>
+    <string name="country_matrix_rest_format">%1$s • %2$s: %3$s</string>
+
+    <!-- Localized Tip Badge Labels -->
+    <string name="tip_badge_round_up">Zaokrouhlit</string>
+    <string name="tip_badge_small_change">Drobné</string>
+    <string name="tip_badge_change">Drobné nazpět</string>
+    <string name="tip_badge_small_coins">Malé mince</string>
+    <string name="tip_badge_small_bill">Malá bankovka</string>
+    <string name="tip_badge_large_bill">Velká bankovka</string>
+    <string name="tip_badge_base_change">Základní drobné</string>
+    <string name="tip_badge_per_drink">za nápoj</string>
+    <string name="tip_badge_drink">Nápoj</string>
+
+    <!-- Tablet Currency Converter Strings -->
+    <string name="tablet_currency_converter_label">Zobrazit v %1$s</string>
+    <string name="tablet_currency_converter_rate">1 %1$s ≈ %2$s %3$s</string>
+    <string name="tablet_currency_converter_offline">Offline referenční kurz</string>
+    <string name="tablet_currency_swap_action">Prohodit %1$s ↔ %2$s</string>
+
+    <!-- Developer & Debug Tools -->
+    <string name="settings_section_debug">Nástroje pro vývojáře a ladění</string>
+    <string name="settings_force_rtl_title">Vynutit rozvržení RTL</string>
+    <string name="settings_force_rtl_desc">Zrcadlit rozhraní zprava doleva pro testování arabštiny a perštiny</string>
+</resources>

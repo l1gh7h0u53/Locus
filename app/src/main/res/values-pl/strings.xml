@@ -1,0 +1,469 @@
+<resources>
+    <string name="app_name">Locus</string>
+    <string name="service_restaurant">Restauracja</string>
+    <string name="service_delivery">Dostawa</string>
+    <string name="service_takeout">Na wynos</string>
+    <string name="service_foodtruck">Food truck</string>
+    <string name="service_groceries">Zakupy spożywcze</string>
+    <string name="service_bar">Bar</string>
+    <string name="bill_amount">Kwota rachunku</string>
+    <string name="enter_bill_amount">WPISZ KWOTĘ RACHUNKU</string>
+    <string name="custom_percentage">Własny napiwek %</string>
+    <string name="tip_percent">Procent napiwku</string>
+    <string name="senior_mode_title">Tryb seniora</string>
+    <string name="senior_mode_desc">Duże przyciski i wyraźny tekst</string>
+    <string name="standard_tip">Standardowy</string>
+    <string name="generous_tip">Hojny</string>
+    <string name="extremely_generous_tip">Bardzo hojny</string>
+    <string name="legend_tip">Legenda</string>
+    <string name="angel_tip">Anielski napiwek</string>
+    <string name="split_bill">Podziel rachunek</string>
+    <string name="number_of_people">Liczba osób</string>
+    <string name="calculated_tip">Kwota napiwku</string>
+    <string name="calculated_total">Suma rachunku</string>
+    <string name="split_share">Na osobę</string>
+    <string name="total_bill_label">Suma rachunku</string>
+    <string name="tip_amount_label">Kwota napiwku</string>
+    <string name="each_pays_label">Na osobę</string>
+    <string name="service_category">Kategoria usługi</string>
+    <string name="select_service_category">WYBIERZ KATEGORIĘ USŁUGI</string>
+    <string name="haptic_state">Wibracje dotykowe</string>
+    <string name="clear_button">Wyczyść wszystko</string>
+    <string name="round_up">Zaokrąglij w górę</string>
+    <string name="round_down">Zaokrąglij w dół</string>
+    <string name="custom_slider">Własny procent napiwku</string>
+    <string name="calculated_totals">OBLICZONE SUMY</string>
+    <string name="reset_calculator">RESETUJ KALKULATOR</string>
+    <string name="search_country_placeholder">Szukaj nazwy kraju lub ISO (np. PL, Japonia)...</string>
+    <string name="select_language_title">Wybierz język</string>
+    <string name="search_language_placeholder">Szukaj języka lub kodu ISO...</string>
+    <string name="no_language_found">Nie znaleziono pasującego języka</string>
+    <string name="languages_count_label">%d języków</string>
+    <string name="close_button">Zamknij</string>
+    <string name="solo_person">1 osoba (samodzielnie)</string>
+    <string name="people_sharing">Dzieli %d osób</string>
+    <string name="tipping_tiers_header">POZIOMY NAPIWKÓW: %s</string>
+    <string name="select_currency">WYBIERZ WALUTĘ</string>
+    <string name="all_currencies">Wszystkie (%d)</string>
+    <string name="more_currencies">+ Więcej...</string>
+    <string name="global_currencies_title">Waluty świata</string>
+    <string name="currencies_count">%d walut</string>
+    <string name="search_currency_placeholder">Szukaj waluty, kodu lub kraju...</string>
+    <string name="no_currency_found">Nie znaleziono pasującej waluty</string>
+    <string name="select_country_title">Wybierz kraj</string>
+    <string name="regional_matrices_count">192 kraje i matryce regionalne</string>
+    <string name="culture_advice">Porada kulturowa</string>
+    <string name="iso_label">ISO: %1$s • Kierunek: %2$s</string>
+    <string name="selected_toast">Wybrano %1$s (%2$s)</string>
+    <string name="toggle_senior_mode">Przełącz tryb seniora o wysokim kontraście</string>
+    <string name="toggle_theme_mode">Zmień motyw</string>
+    <string name="app_description_semantic">Locus, dostępny globalny kalkulator napiwków</string>
+    <string name="passport_logo_desc">Logo paszportowe aplikacji</string>
+    <string name="decrease_people">Zmniejsz liczbę osób</string>
+    <string name="increase_people">Zwiększ liczbę osób</string>
+    <string name="back_to_calculator">Wróć do kalkulatora</string>
+    <string name="share_bill_summary">Udostępnij podsumowanie</string>
+    <string name="share_bill_summary_title">Podsumowanie rachunku</string>
+    <string name="tip_calculation_desc">Łączna kwota: %1$s. Napiwek: %2$s. Na osobę: %3$s</string>
+
+    <string name="service_restaurants">Restauracje</string>
+    <string name="tier_standard">Standardowy</string>
+    <string name="tier_generous">Hojny</string>
+    <string name="tier_legend">Legenda</string>
+    <string name="tier_mvp">Anielski napiwek</string>
+
+    <!-- Matrix & Country Tipping Notes -->
+    <string name="note_default_guideline">Obowiązuje standardowa zasada napiwków.</string>
+    <string name="note_matrix_a_restaurant">Napiwek jest mocno oczekiwany; preferowana gotówka.</string>
+    <string name="note_matrix_a_delivery">Wręcz gotówkę bezpośrednio kurierowi.</string>
+    <string name="note_matrix_a_takeout">Nie jest oczekiwany przy odbiorze przy ladzie.</string>
+    <string name="note_matrix_a_foodtruck">Opcjonalne słoiki na napiwki.</string>
+    <string name="note_matrix_a_groceries">Pakowacze często utrzymują się wyłącznie z napiwków.</string>
+    <string name="note_matrix_a_bar">Daj napiwek za kolejkę lub na końcu.</string>
+
+    <string name="note_matrix_b_restaurant">Standardowe oczekiwanie przy obsłudze stolikowej.</string>
+    <string name="note_matrix_b_delivery">Kurierzy doceniają drobne napiwki.</string>
+    <string name="note_matrix_b_takeout">Opcjonalne słoiki na napiwki.</string>
+    <string name="note_matrix_b_foodtruck">Zaokrąglanie rachunku jest powszechne.</string>
+    <string name="note_matrix_b_groceries">Brak zwyczaju dawania napiwków w sklepach.</string>
+    <string name="note_matrix_b_bar">Zostaw resztę na barze.</string>
+
+    <string name="note_matrix_c_restaurant">Opłata za obsługę wliczona; napiwek jest miłym dodatkiem.</string>
+    <string name="note_matrix_c_delivery">Częste przy złej pogodzie.</string>
+    <string name="note_matrix_c_takeout">Brak oczekiwań przy odbiorze.</string>
+    <string name="note_matrix_c_foodtruck">Wyłącznie zaokrąglanie.</string>
+    <string name="note_matrix_c_groceries">Zdecydowanie rzadkie.</string>
+    <string name="note_matrix_c_bar">Reszta zostawiana przy barze.</string>
+
+    <string name="note_matrix_d_restaurant">Napiwki są niespotykane lub krępujące; świetna obsługa to standard.</string>
+    <string name="note_matrix_d_delivery">Nie oczekuje się napiwku.</string>
+    <string name="note_matrix_d_takeout">Nie oczekuje się napiwku.</string>
+    <string name="note_matrix_d_foodtruck">Nie oczekuje się napiwku.</string>
+    <string name="note_matrix_d_groceries">Nie oczekuje się napiwku.</string>
+    <string name="note_matrix_d_bar">Nie oczekuje się napiwku.</string>
+
+    <string name="note_matrix_e_restaurant">Bakszysz jest zwyczajowy; zostaw gotówkę na stoliku.</string>
+    <string name="note_matrix_e_delivery">Kurierzy oczekują gotówki do ręki.</string>
+    <string name="note_matrix_e_takeout">Skarbonka na napiwki przy kasie.</string>
+    <string name="note_matrix_e_foodtruck">Zaokrąglenie w górę jest mile widziane.</string>
+    <string name="note_matrix_e_groceries">Pomocnicy utrzymują się z tych napiwków.</string>
+    <string name="note_matrix_e_bar">Doceniane w hotelowych barach.</string>
+
+    <!-- Custom Country Notes -->
+    <string name="note_al_restaurant" formatted="false">Napiwki są bardzo doceniane i stają się standardem w kurortach.</string>
+    <string name="note_al_delivery">Napiwki gotówką dla kurierów są bardzo mile widziane.</string>
+    <string name="note_al_takeout">Nie oczekiwane przy odbiorze.</string>
+    <string name="note_al_foodtruck">Słoiki na napiwki są opcjonalne.</string>
+    <string name="note_al_groceries">Brak zwyczaju napiwków.</string>
+    <string name="note_al_bar">Zostaw resztę lub zaokrąglij.</string>
+
+    <string name="note_ar_restaurant" formatted="false">10% napiwku w gotówce jest zwyczajem; preferowana gotówka.</string>
+    <string name="note_ar_delivery" formatted="false">5% - 10% gotówką dla dostawcy.</string>
+    <string name="note_ar_takeout">Nie oczekiwane.</string>
+    <string name="note_ar_foodtruck">Drobne do słoika.</string>
+    <string name="note_ar_groceries">Małe banknoty dla pakowaczy.</string>
+    <string name="note_ar_bar" formatted="false">Zaokrąglij lub dodaj 10% do rachunku.</string>
+
+    <string name="note_au_restaurant" formatted="false">Napiwki nie są zwyczajem; pensje są wysokie. 10% za wyjątkową obsługę.</string>
+    <string name="note_au_delivery">Opcjonalnie $2 - $5 za dostawę w złą pogodę.</string>
+    <string name="note_au_takeout">Bez napiwków.</string>
+    <string name="note_au_foodtruck">Opcjonalny słoik na napiwki.</string>
+    <string name="note_au_groceries">Bez napiwków.</string>
+    <string name="note_au_bar">Napiwek niepotrzebny; zostawienie reszty wystarczy.</string>
+
+    <string name="note_at_restaurant" formatted="false">Napiwek jest oczekiwany; zaokrąglij lub dodaj 5% - 10% do rachunku.</string>
+    <string name="note_at_delivery">Preferowana gotówka bezpośrednio do rąk kuriera (1-2 €).</string>
+    <string name="note_at_takeout">Nie oczekiwane przy odbiorze przy ladzie.</string>
+    <string name="note_at_foodtruck">Zaokrąglij drobne.</string>
+    <string name="note_at_groceries">Bez napiwków.</string>
+    <string name="note_at_bar">Zaokrąglij do pełnego euro.</string>
+
+    <string name="note_be_restaurant" formatted="false">Obsługa jest wliczona prawnie; 5% - 10% za wyjątkową obsługę.</string>
+    <string name="note_be_delivery">Doceniane w złą pogodę lub za szybką dostawę (1-2 €).</string>
+    <string name="note_be_takeout">Nie oczekiwane.</string>
+    <string name="note_be_foodtruck">Nie oczekiwane.</string>
+    <string name="note_be_groceries">Bez napiwków.</string>
+    <string name="note_be_bar">Drobna reszta mile widziana.</string>
+
+    <string name="note_br_restaurant" formatted="false">10% opłaty serwisowej zwykle na rachunku; dodatek jest opcjonalny.</string>
+    <string name="note_br_delivery">R$2 - R$5 gotówką lub w aplikacji.</string>
+    <string name="note_br_takeout">Bez napiwków.</string>
+    <string name="note_br_foodtruck">Reszta dla obsługi.</string>
+    <string name="note_br_groceries">R$2 - R$5 dla pomocników z wózkami.</string>
+    <string name="note_br_bar" formatted="false">10% serwisu na rachunku to standard.</string>
+
+    <string name="note_ca_restaurant" formatted="false">15% - 20% to standard przy obsłudze stolikowej.</string>
+    <string name="note_ca_delivery" formatted="false">10% - 15% przez aplikację lub gotówką.</string>
+    <string name="note_ca_takeout">Opcjonalny wybór napiwku na terminalu.</string>
+    <string name="note_ca_foodtruck" formatted="false">Opcja 10% lub słoik na napiwki.</string>
+    <string name="note_ca_groceries">Bez napiwków.</string>
+    <string name="note_ca_bar" formatted="false">$1 - $2 za drinka lub 15% - 20% rachunku.</string>
+
+    <string name="note_cn_restaurant" formatted="false">Napiwki nie są w zwyczaju; 10% serwisu w luksusowych hotelach.</string>
+    <string name="note_cn_delivery">Nie oczekuje się napiwków.</string>
+    <string name="note_cn_takeout">Bez napiwków.</string>
+    <string name="note_cn_foodtruck">Bez napiwków.</string>
+    <string name="note_cn_groceries">Bez napiwków.</string>
+    <string name="note_cn_bar">Bez napiwków.</string>
+
+    <string name="note_co_restaurant" formatted="false">10% dobrowolnego napiwku zazwyczaj wyszczególnione na rachunku.</string>
+    <string name="note_co_delivery">2 000 - 5 000 COP gotówką dla kuriera.</string>
+    <string name="note_co_takeout">Niezwyczajowe.</string>
+    <string name="note_co_foodtruck">Tylko za bardzo dobrą obsługę.</string>
+    <string name="note_co_groceries">Drobne dla pakowaczy.</string>
+    <string name="note_co_bar" formatted="false">Doliczone 10% lub zaokrąglenie.</string>
+
+    <string name="note_dk_restaurant" formatted="false">Obsługa wliczona w rachunek z mocy prawa; napiwki są rzadkie.</string>
+    <string name="note_dk_delivery">Rzadko oczekiwane.</string>
+    <string name="note_dk_takeout">Bez napiwków.</string>
+    <string name="note_dk_foodtruck">Bez napiwków.</string>
+    <string name="note_dk_groceries">Bez napiwków.</string>
+    <string name="note_dk_bar">Brak zwyczaju napiwków.</string>
+
+    <string name="note_eg_restaurant" formatted="false">Bakszysz (10% - 15%) jest zwyczajowy; zostaw gotówkę na stole.</string>
+    <string name="note_eg_delivery">10 - 20 EGP gotówką dla kuriera.</string>
+    <string name="note_eg_takeout">Drobne są mile widziane.</string>
+    <string name="note_eg_foodtruck">Zaokrąglij drobne.</string>
+    <string name="note_eg_groceries">5 - 10 EGP dla pakowaczy.</string>
+    <string name="note_eg_bar" formatted="false">10% - 15% w lokalach hotelowych.</string>
+
+    <string name="note_fr_restaurant" formatted="false">Obsługa wliczona (15% ustawowo); zaokrąglij lub dodaj 1-2 € za świetną obsługę.</string>
+    <string name="note_fr_delivery">1-2 € gotówką dla kuriera.</string>
+    <string name="note_fr_takeout">Bez napiwków.</string>
+    <string name="note_fr_foodtruck">Zaokrąglij do pełnego euro.</string>
+    <string name="note_fr_groceries">Bez napiwków.</string>
+    <string name="note_fr_bar">Zaokrąglij drobne.</string>
+
+    <string name="note_de_restaurant" formatted="false">Zaokrąglij (5% - 10%) i podaj kelnerowi pełną kwotę przed zapłatą.</string>
+    <string name="note_de_delivery">1-2 € gotówką bezpośrednio dla dostawcy.</string>
+    <string name="note_de_takeout">Drobne do słoika opcjonalne.</string>
+    <string name="note_de_foodtruck">Zaokrąglanie do pełnego euro jest standardem.</string>
+    <string name="note_de_groceries">W supermarketach nie daje się napiwków.</string>
+    <string name="note_de_bar">Zaokrąglij do pełnego euro lub zostaw drobne.</string>
+
+    <string name="note_in_restaurant" formatted="false">Sprawdź czy jest opłata serwisowa (5% - 10%); w przeciwnym razie 10% gotówką.</string>
+    <string name="note_in_delivery">₹20 - ₹50 napiwku dla kuriera jest doceniane.</string>
+    <string name="note_in_takeout">Drobny napiwek do słoika opcjonalny.</string>
+    <string name="note_in_foodtruck">Zaokrąglij do ₹10 lub ₹50.</string>
+    <string name="note_in_groceries">₹20 - ₹50 dla pakowaczy i pomocników.</string>
+    <string name="note_in_bar" formatted="false">10% napiwku do napojów, jeśli brak opłaty serwisowej.</string>
+
+    <string name="note_id_restaurant" formatted="false">Zaokrąglij lub zostaw 5% - 10% w strefach turystycznych (Bali).</string>
+    <string name="note_id_delivery">5 000 - 10 000 IDR w aplikacji lub gotówką.</string>
+    <string name="note_id_takeout">Nie oczekiwane.</string>
+    <string name="note_id_foodtruck">Zaokrąglij w warungach.</string>
+    <string name="note_id_groceries">Drobne monety dla parkingowych.</string>
+    <string name="note_id_bar">Zaokrąglij w klubach plażowych.</string>
+
+    <string name="note_ie_restaurant" formatted="false">Najpierw sprawdź opłaty serwisowe; 10% - 15% standardowo przy stoliku.</string>
+    <string name="note_ie_delivery">Zaokrąglij / €1-€2 za dostawę jedzenia.</string>
+    <string name="note_ie_takeout">Niewymagane.</string>
+    <string name="note_ie_foodtruck">Niewymagane.</string>
+    <string name="note_ie_groceries">Bez napiwków.</string>
+    <string name="note_ie_bar">Rzadko w pubach bez obsługi stolikowej.</string>
+
+    <string name="note_it_restaurant">Coperto (opłata za nakrycie) częste; zaokrąglij lub 1-2 € na osobę za dobrą obsługę.</string>
+    <string name="note_it_delivery">1-2 € gotówką.</string>
+    <string name="note_it_takeout">Bez napiwków.</string>
+    <string name="note_it_foodtruck">Zaokrąglij.</string>
+    <string name="note_it_groceries">Bez napiwków.</string>
+    <string name="note_it_bar">Drobna moneta na ladzie za espresso na stojąco.</string>
+
+    <string name="note_jp_restaurant">Napiwek uważa się za krępujący lub obraźliwy; świetna obsługa to norma.</string>
+    <string name="note_jp_delivery">Bez napiwków; uprzejmy ukłon jest w zwyczaju.</string>
+    <string name="note_jp_takeout">Bez napiwków.</string>
+    <string name="note_jp_foodtruck">Preferowana odliczona kwota; brak napiwków.</string>
+    <string name="note_jp_groceries">Bez napiwków.</string>
+    <string name="note_jp_bar">Bez napiwków; może być doliczana opłata za miejsce (Otoshi).</string>
+
+    <string name="note_mx_restaurant" formatted="false">10% - 15% propina to norma; gotówka lub karta przed zamknięciem rachunku.</string>
+    <string name="note_mx_delivery">20-50 MXN gotówką dla kuriera.</string>
+    <string name="note_mx_takeout">Opcjonalny słoik na napiwki.</string>
+    <string name="note_mx_foodtruck">Drobne do puszki na napiwki.</string>
+    <string name="note_mx_groceries">5-10 MXN dla pakowaczy.</string>
+    <string name="note_mx_bar" formatted="false">10% - 15% za kolejkę lub na końcu.</string>
+
+    <string name="note_nl_restaurant" formatted="false">Obsługa jest wliczona, ale zaokrąglanie (5% - 10%) jest bardzo częste.</string>
+    <string name="note_nl_delivery">Zaokrąglenie / 1-2 € doceniane przez kurierów.</string>
+    <string name="note_nl_takeout">Niestandardowe.</string>
+    <string name="note_nl_foodtruck">Opcjonalne drobne.</string>
+    <string name="note_nl_groceries">Bez napiwków.</string>
+    <string name="note_nl_bar">Reszta do zatrzymania.</string>
+
+    <string name="note_nz_restaurant" formatted="false">Brak oczekiwania napiwków; wysokie płace minimalne.</string>
+    <string name="note_nz_delivery">Opcjonalnie w aplikacjach ($2 - $5).</string>
+    <string name="note_nz_takeout">Bez napiwków.</string>
+    <string name="note_nz_foodtruck">Bez napiwków.</string>
+    <string name="note_nz_groceries">Bez napiwków.</string>
+    <string name="note_nz_bar">Brak zwyczaju napiwków.</string>
+
+    <string name="note_no_restaurant" formatted="false">Opłata serwisowa wliczona ustawowo; napiwki (5% - 10%) opcjonalne.</string>
+    <string name="note_no_delivery">Opcjonalnie w aplikacjach.</string>
+    <string name="note_no_takeout">Nie oczekuje się napiwku.</string>
+    <string name="note_no_foodtruck">Bez napiwków.</string>
+    <string name="note_no_groceries">Bez napiwków.</string>
+    <string name="note_no_bar">Zaokrąglenie za dobrą obsługę.</string>
+
+    <string name="note_sg_restaurant" formatted="false">10% opłaty serwisowej i 9% podatku GST wliczone w rachunek.</string>
+    <string name="note_sg_delivery">Opcjonalnie 2 - 5 SGD.</string>
+    <string name="note_sg_takeout">Bez napiwków.</string>
+    <string name="note_sg_foodtruck">Centra hawker absolutnie nie przyjmują napiwków.</string>
+    <string name="note_sg_groceries">Bez napiwków.</string>
+    <string name="note_sg_bar">Opłata za obsługę wliczona w rachunek.</string>
+
+    <string name="note_za_restaurant" formatted="false">10% to standardowe minimum za przyzwoitą obsługę.</string>
+    <string name="note_za_delivery">Zaokrąglij / R10 - R20 doceniane przez kurierów.</string>
+    <string name="note_za_takeout">Niezwyczajowe.</string>
+    <string name="note_za_foodtruck">Niezwyczajowe.</string>
+    <string name="note_za_groceries">R5 - R10 dla ochroniarzy parkingu i pakowaczy.</string>
+    <string name="note_za_bar" formatted="false">Zaokrąglij lub 10% do rachunku.</string>
+
+    <string name="note_kr_restaurant">Brak kultury napiwków; wysoka jakość obsługi w cenie.</string>
+    <string name="note_kr_delivery">Bez napiwków.</string>
+    <string name="note_kr_takeout">Bez napiwków.</string>
+    <string name="note_kr_foodtruck">Bez napiwków.</string>
+    <string name="note_kr_groceries">Bez napiwków.</string>
+    <string name="note_kr_bar">Bez napiwków.</string>
+
+    <string name="note_es_restaurant" formatted="false">Propina jest dobrowolna; zaokrąglij lub zostaw 5% - 10% w restauracjach.</string>
+    <string name="note_es_delivery">1 € gotówką mile widziane.</string>
+    <string name="note_es_takeout">Bez napiwków.</string>
+    <string name="note_es_foodtruck">Zaokrąglij.</string>
+    <string name="note_es_groceries">Bez napiwków.</string>
+    <string name="note_es_bar">Drobne zostawia się na spodku.</string>
+
+    <string name="note_se_restaurant" formatted="false">Obsługa jest wliczona; napiwek jest całkowicie opcjonalny.</string>
+    <string name="note_se_delivery">Nie oczekiwane.</string>
+    <string name="note_se_takeout">Bez napiwków.</string>
+    <string name="note_se_foodtruck">Bez napiwków.</string>
+    <string name="note_se_groceries">Bez napiwków.</string>
+    <string name="note_se_bar">Nie oczekiwane.</string>
+
+    <string name="note_ch_restaurant" formatted="false">Obsługa wliczona prawnie; zaokrąglenie (5% - 10%) jest normalne.</string>
+    <string name="note_ch_delivery">Doceniane przez kurierów.</string>
+    <string name="note_ch_takeout">Niestandardowe.</string>
+    <string name="note_ch_foodtruck">Niestandardowe.</string>
+    <string name="note_ch_groceries">Bez napiwków.</string>
+    <string name="note_ch_bar">Zaokrąglij do pełnego franka.</string>
+
+    <string name="note_th_restaurant" formatted="false">20-50 Bahtów lub 10% w eleganckich lokalach; drobne w zwykłych miejscach.</string>
+    <string name="note_th_delivery">20-40 Bahtów gotówką dla dostawcy.</string>
+    <string name="note_th_takeout">Zostaw drobne.</string>
+    <string name="note_th_foodtruck">Drobne do słoika na napiwki.</string>
+    <string name="note_th_groceries">Nie oczekuje się napiwków.</string>
+    <string name="note_th_bar">20-50 Bahtów za kolejkę lub zostaw monety.</string>
+
+    <string name="note_tr_restaurant" formatted="false">Bahşiş (5% - 10%) gotówką na stole (nie kartą).</string>
+    <string name="note_tr_delivery">20 - 50 TL gotówką dla kuriera.</string>
+    <string name="note_tr_takeout">Skarbonka przy kasie.</string>
+    <string name="note_tr_foodtruck">Zaokrąglenie wystarczy.</string>
+    <string name="note_tr_groceries">10 - 20 TL za pomoc przy torbach.</string>
+    <string name="note_tr_bar" formatted="false">Zaokrąglij lub 10% za kolejkę.</string>
+
+    <string name="note_ua_bar" formatted="false">10% napiwku to standard w barach i pubach.</string>
+
+    <string name="note_us_restaurant" formatted="false">Napiwek jest praktycznie obowiązkowy (15% - 20%); kelnerzy utrzymują się z napiwków.</string>
+    <string name="note_us_delivery" formatted="false">Standardowo daje się 10% - 15% w aplikacji lub gotówką.</string>
+    <string name="note_us_takeout">Terminale pytają o napiwek, ale jest całkowicie dobrowolny.</string>
+    <string name="note_us_foodtruck">Słoiki lub komunikaty na terminalu są powszechne.</string>
+    <string name="note_us_groceries">Opcjonalnie dla pakowaczy lub odbioru przy aucie ($2 - $5).</string>
+    <string name="note_us_bar" formatted="false">$1 - $2 za drinka lub 15% - 20% rachunku.</string>
+
+    <string name="note_ae_restaurant" formatted="false">Opłata za obsługę zwykle wliczona; 10% - 15% dodatkowo to tradycja.</string>
+    <string name="note_ae_delivery">5 - 10 AED gotówką lub w aplikacji.</string>
+    <string name="note_ae_takeout">Niestandardowe.</string>
+    <string name="note_ae_foodtruck">Niestandardowe.</string>
+    <string name="note_ae_groceries">5 - 10 AED dla pomocników przy załadunku.</string>
+    <string name="note_ae_bar" formatted="false">Zaokrąglij lub 10% w luksusowych barach.</string>
+
+    <string name="note_gb_restaurant" formatted="false">Sprawdź opłatę serwisową 12,5% na rachunku; dodaj 10% - 15%, jeśli jej brak.</string>
+    <string name="note_gb_delivery">£1 - £2 gotówką lub przez aplikację jest częste.</string>
+    <string name="note_gb_takeout">Opcjonalny słoik na resztę.</string>
+    <string name="note_gb_foodtruck">Opcjonalne słoiki na napiwki.</string>
+    <string name="note_gb_groceries">Bez napiwków.</string>
+    <string name="note_gb_bar">Rzadko oczekiwane, chyba że jest obsługa stolikowa.</string>
+
+    <!-- Text-to-Speech (TTS) accessibility strings for Senior Mode -->
+    <string name="tts_tap_to_read">Dotknij, aby usłyszeć obliczone sumy</string>
+    <string name="tts_tap_to_speak_label">Dotknij, aby odsłuchać</string>
+    <string name="tts_speaking_now">Odczytywanie sum na głos</string>
+
+    <!-- Cultural Tipping Tip FAB and Modal strings -->
+    <string name="cultural_tip_fab_desc">Porada kulturowa dotycząca napiwków dla: %s</string>
+    <string name="cultural_tip_dialog_title">Etykieta napiwków</string>
+    <string name="cultural_tip_understood">Rozumiem</string>
+    <string name="cultural_tip_view_country_details">Przeglądaj wszystkie kraje</string>
+    <string name="unlock_global_explorer_countdown">Jeszcze %d dotknięcia, aby odblokować Global Explorer</string>
+    <string name="unlock_global_explorer_countdown_one">Jeszcze 1 dotknięcie, aby odblokować Global Explorer</string>
+    <string name="unlock_global_explorer_success">🎉 Odkryto sekret! Globalny wybór krajów odblokowany</string>
+
+    <!-- General Labels -->
+    <string name="bill_input_label">Rachunek</string>
+    <string name="split_bill_label">Podział</string>
+
+    <!-- Coach marks & Onboarding -->
+    <string name="senior_mode_subtitle">Tryb dostępności o wysokim kontraście</string>
+    <string name="senior_mode_explanation">Powiększa przyciski, zwiększa kontrast i odczytuje obliczenia na głos za pomocą syntezy mowy.</string>
+    <string name="quick_add_title">Przyciski szybkiego dodawania</string>
+    <string name="quick_add_subtitle">Przyspiesz wpisywanie rachunku</string>
+    <string name="quick_add_description">Dotknij żetonów kwot takich jak +$5, +$10 lub +$50, aby błyskawicznie dodać popularne kwoty bez pisania.</string>
+    <string name="coach_step_history_title">Historia napiwków i preferencje</string>
+    <string name="coach_step_history_subtitle">Przeglądaj zapisane napiwki w dowolnym momencie</string>
+    <string name="coach_step_history_desc">Łatwo wracaj do poprzednich obliczeń, dostosuj pytania o zapis i uruchamiaj ten samouczek ponownie w dowolnej chwili.</string>
+
+    <!-- DataStore Tip History & Save Prompt Strings -->
+    <string name="save_tip_title">Czy chcesz zapisać?</string>
+    <string name="save_tip_message">Zapisz to obliczenie napiwku w historii, aby wrócić do niego później.</string>
+    <string name="save_button_confirm">Zapisz napiwek</string>
+    <string name="save_button_dismiss">Nie zapisuj</string>
+    <string name="tip_saved_snackbar">Obliczenie napiwku zapisane w historii</string>
+    <string name="history_button_label">Historia</string>
+    <string name="history_title">Historia napiwków</string>
+    <string name="history_empty_state">Brak zapisanych obliczeń</string>
+    <string name="history_clear_all">Wyczyść wszystko</string>
+    <string name="history_load_action">Wczytaj</string>
+    <string name="history_delete_item">Usuń</string>
+    <string name="save_prompt_setting_title">Pytanie o zapis</string>
+    <string name="save_prompt_toggle_label">Pytaj o zapis:</string>
+    <string name="save_prompt_always_mode">Zawsze</string>
+    <string name="save_prompt_never_mode">Nigdy</string>
+    <string name="tutorial_toggle_label">Samouczek na starcie:</string>
+    <string name="tutorial_toggle_always">Zawsze</string>
+    <string name="tutorial_toggle_never">Nigdy</string>
+    <string name="save_to_history_action">Zapisz w historii</string>
+
+    <!-- Settings Sheet Strings -->
+    <string name="settings_title">Ustawienia</string>
+    <string name="settings_section_appearance">Wygląd</string>
+    <string name="settings_theme_title">Motyw</string>
+    <string name="settings_theme_system">Systemowy</string>
+    <string name="settings_theme_light">Jasny</string>
+    <string name="settings_theme_dark">Ciemny</string>
+    <string name="settings_theme_system_desc">Zgodny z ustawieniami systemu urządzenia</string>
+    <string name="settings_theme_light_desc">Zawsze używaj jasnego motywu</string>
+    <string name="settings_theme_dark_desc">Zawsze używaj ciemnego motywu</string>
+    <string name="settings_dark_mode_title">Ciemny motyw</string>
+    <string name="settings_dark_mode_desc">Przełączaj między jasnym i ciemnym motywem</string>
+    <string name="settings_section_records">Zapisy i historia</string>
+    <string name="settings_history_title">Historia obliczeń napiwków</string>
+    <string name="settings_history_desc">Przeglądaj, wczytuj ponownie lub czyść poprzednie obliczenia</string>
+    <string name="settings_section_language">Język i region</string>
+    <string name="settings_language_title">Wybierz język</string>
+    <string name="settings_language_desc">Zlokalizowane teksty offline i standardy walutowe</string>
+    <string name="settings_section_accessibility">Dostępność i przewodniki</string>
+    <string name="settings_senior_mode_title">Tryb dostępności dla seniorów</string>
+    <string name="settings_senior_mode_desc">Powiększone przyciski, wysoki kontrast i czytanie głosowe</string>
+    <string name="settings_tutorial_title">Przewodnik po funkcjach i samouczek</string>
+    <string name="settings_tutorial_desc">Dowiedz się, jak używać Trybu seniora, Szybkiego dodawania i Historii</string>
+    <string name="settings_restart_tutorial">Uruchom samouczek ponownie</string>
+    <string name="settings_save_prompt_title">Pytaj o zapisanie napiwków</string>
+    <string name="settings_save_prompt_desc">Pytaj, czy zapisać obliczenia przy resetowaniu lub udostępnianiu</string>
+    <string name="settings_footer_info">Locus • 100% Offline i Prywatnie • Bezpieczna pamięć urządzenia</string>
+
+    <!-- Coach Mark Navigation & Additional UI Strings -->
+    <string name="coach_step_counter">Krok %1$d z %2$d</string>
+    <string name="coach_skip">Pomiń</string>
+    <string name="coach_back">Wstecz</string>
+    <string name="coach_next">Dalej</string>
+    <string name="coach_got_it">Rozumiem!</string>
+    <string name="countries_count_label">%d krajów</string>
+    <string name="active_location_label">AKTYWNA LOKALIZACJA</string>
+    <string name="search_action">Szukaj</string>
+    <string name="clear_search_action">Wyczyść wyszukiwanie</string>
+    <string name="selected_indicator">Wybrano</string>
+    <string name="history_entry_single">1 wpis</string>
+    <string name="history_entries_count">%d wpisów</string>
+    <string name="history_split_people_format">%1$s: %2$d osób</string>
+    <string name="per_person_amount_format">%s / os.</string>
+    <string name="each_pays_amount_format">%s na osobę</string>
+    <string name="loaded_calculation_toast">Wczytano obliczenie dla: %s</string>
+    <string name="quick_add_content_desc">Dodaj %s do rachunku</string>
+    <string name="total_calculation_desc">Obliczenie całkowite</string>
+    <string name="active_language_mode_desc">Aktywny tryb języka</string>
+    <string name="selected_language_desc">Wybrany język</string>
+    <string name="senior_split_solo">1 osoba</string>
+    <string name="senior_split_people">%d osób</string>
+    <string name="country_matrix_rest_format">%1$s • %2$s: %3$s</string>
+
+    <!-- Localized Tip Badge Labels -->
+    <string name="tip_badge_round_up">Zaokrąglij</string>
+    <string name="tip_badge_small_change">Drobne</string>
+    <string name="tip_badge_change">Reszta</string>
+    <string name="tip_badge_small_coins">Drobne monety</string>
+    <string name="tip_badge_small_bill">Mały banknot</string>
+    <string name="tip_badge_large_bill">Duży banknot</string>
+    <string name="tip_badge_base_change">Podstawowa reszta</string>
+    <string name="tip_badge_per_drink">za drinka</string>
+    <string name="tip_badge_drink">Drink</string>
+
+    <!-- Tablet Currency Converter Strings -->
+    <string name="tablet_currency_converter_label">Pokaż w %1$s</string>
+    <string name="tablet_currency_converter_rate">1 %1$s ≈ %2$s %3$s</string>
+    <string name="tablet_currency_converter_offline">Kurs referencyjny offline</string>
+    <string name="tablet_currency_swap_action">Zamień %1$s ↔ %2$s</string>
+
+    <!-- Developer & Debug Tools -->
+    <string name="settings_section_debug">Narzędzia programisty i debugowania</string>
+    <string name="settings_force_rtl_title">Wymuś układ RTL</string>
+    <string name="settings_force_rtl_desc">Odbij interfejs od prawej do lewej, aby przetestować arabski i perski</string>
+</resources>

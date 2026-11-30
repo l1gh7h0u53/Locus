@@ -37,8 +37,9 @@
     <string name="reset_calculator">重置计算器</string>
     <string name="search_country_placeholder">搜索国家、地区或 ISO 代码（如 CN、美国）...</string>
     <string name="select_language_title">选择语言</string>
-    <string name="auto_language_option">离线自动识别</string>
-    <string name="auto_language_sub">根据系统语言与离线国家库匹配</string>
+    <string name="search_language_placeholder">搜索语言名称或 ISO 代码...</string>
+    <string name="no_language_found">未找到匹配的语言</string>
+    <string name="languages_count_label">%d 种语言</string>
     <string name="close_button">关闭</string>
     <string name="solo_person">1人独自支付</string>
     <string name="people_sharing">%d 人共同分摊</string>
@@ -463,4 +464,9 @@
     <string name="tablet_currency_converter_rate">1 %1$s ≈ %2$s %3$s</string>
     <string name="tablet_currency_converter_offline">离线参考汇率</string>
     <string name="tablet_currency_swap_action">切换 %1$s ↔ %2$s</string>
+
+    <!-- Developer & Debug Tools -->
+    <string name="settings_section_debug">开发者与调试工具</string>
+    <string name="settings_force_rtl_title">强制 RTL 布局</string>
+    <string name="settings_force_rtl_desc">将界面从右向左镜像以测试阿拉伯语和波斯语本地化</string>
 </resources>

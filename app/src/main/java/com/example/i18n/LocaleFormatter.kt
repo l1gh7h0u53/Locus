@@ -14,25 +14,24 @@ import kotlin.math.roundToInt
  * Description:
  * Production-grade typographic and numerical formatting engine ensuring tip values,
  * totals, percentages, and bill shares adhere strictly to regional conventions across
- * all supported international languages.
+ * all 28 supported international languages.
  *
  * Formatting Rules Enforced:
- * - Decimal separators: Comma in German/French/Spanish (e.g. 12,50 €), Dot in English/Japanese ($12.50).
- * - Grouping thousands separators: Periods, spaces, or commas.
- * - Currency placement: Prefix ($10.00, ¥1,500) vs Suffix (10,00 €, 150.00 zł).
- * - Zero-decimal currencies: Japanese Yen, Korean Won, Vietnamese Dong (e.g. ¥1500 instead of ¥1500.00).
- * - Percentage typographic rules: French space before percent sign (15 % vs 15%).
+ * - Decimal separators: Comma in European/Latin locales (e.g. 12,50 €), Dot in US/JP/TW ($12.50).
+ * - Grouping thousands separators: Periods, non-breaking spaces, or commas.
+ * - Currency placement: Prefix ($10.00, ¥1,500) vs Suffix (10,00 €, 150,00 zł, 250,00 Kč).
+ * - Zero-decimal currencies: Japanese Yen, Korean Won, Vietnamese Dong, Icelandic Króna.
+ * - Percentage typographic rules: French spacing before percent sign (15 % vs 15%).
  *
  * Dependencies:
  * - [com.example.CurrencyOption]: Currency symbols, suffix definitions, and codes.
  * - [java.text.DecimalFormat], [java.text.DecimalFormatSymbols]: Standard Java i18n formatters.
- * - Used by [TippyViewModel], [BillShareHelper], [SeniorTtsManager], and Jetpack Compose UI cards.
  * =========================================================================================
  */
 object LocaleFormatter {
 
     /**
-     * Currencies that conventionally operate without decimal fraction subdivisions (e.g. JPY, KRW).
+     * Currencies that conventionally operate without decimal fraction subdivisions (e.g. JPY, KRW, VND, ISK).
      */
     private val ZERO_DECIMAL_CURRENCIES = setOf(
         "JPY", "KRW", "VND", "CLP", "PYG", "HUF", "UGX", "RWF",
@@ -40,9 +39,9 @@ object LocaleFormatter {
     )
 
     /**
-     * Maps an ISO language code to its standard primary Java [Locale].
+     * Maps a canonical language code to its standard primary Java [Locale].
      *
-     * @param langCode 2-letter ISO 639-1 language code (e.g. "de", "fr", "ar").
+     * @param langCode Canonical language tag (e.g., `"de"`, `"fr"`, `"fa"`, `"zh-TW"`, `"fil"`).
      * @return Resolved [Locale].
      */
     fun getLocaleForLanguage(langCode: String): Locale {
@@ -50,32 +49,50 @@ object LocaleFormatter {
     }
 
     /**
-     * Resolves precise Java [Locale] using both language code and optional country ISO.
+     * Resolves precise Java [Locale] using both language code and optional country ISO across all
+     * 28 supported languages.
      *
-     * Feature:
-     * - Configures RTL Arabic (ar-SA), Traditional vs Simplified Chinese (TW/HK vs CN),
-     *   German (de-DE), French (fr-FR), Spanish (es-ES), Portuguese (pt-BR), Russian, Hindi, Bengali, Japanese.
-     *
-     * @param langCode ISO language code.
+     * @param langCode Canonical language tag or ISO code.
      * @param countryIso Optional 2-letter ISO country code.
      * @return Configured [Locale].
      */
     fun getLocale(langCode: String, countryIso: String? = null): Locale {
-        val cleanLang = langCode.lowercase(Locale.US).trim()
+        val cleanLang = LanguageResolver.normalizeLanguageCode(langCode)
         val cleanCountry = countryIso?.uppercase(Locale.US)?.trim()
 
         return try {
             when (cleanLang) {
                 "ar" -> Locale.Builder().setLanguage("ar").setRegion(cleanCountry ?: "SA").build()
-                "zh" -> if (cleanCountry == "TW" || cleanCountry == "HK") Locale.TRADITIONAL_CHINESE else Locale.SIMPLIFIED_CHINESE
-                "de" -> Locale.Builder().setLanguage("de").setRegion(cleanCountry ?: "DE").build()
+                "bn" -> Locale.Builder().setLanguage("bn").setRegion(cleanCountry ?: "BD").build()
+                "zh" -> if (cleanCountry == "TW" || cleanCountry == "HK" || cleanCountry == "MO") {
+                    Locale.TRADITIONAL_CHINESE
+                } else {
+                    Locale.SIMPLIFIED_CHINESE
+                }
+                "zh-TW" -> Locale.TRADITIONAL_CHINESE
+                "cs" -> Locale.Builder().setLanguage("cs").setRegion(cleanCountry ?: "CZ").build()
+                "da" -> Locale.Builder().setLanguage("da").setRegion(cleanCountry ?: "DK").build()
+                "nl" -> Locale.Builder().setLanguage("nl").setRegion(cleanCountry ?: "NL").build()
+                "fil" -> Locale.Builder().setLanguage("fil").setRegion(cleanCountry ?: "PH").build()
+                "fi" -> Locale.Builder().setLanguage("fi").setRegion(cleanCountry ?: "FI").build()
                 "fr" -> Locale.Builder().setLanguage("fr").setRegion(cleanCountry ?: "FR").build()
-                "es" -> Locale.Builder().setLanguage("es").setRegion(cleanCountry ?: "ES").build()
+                "de" -> Locale.Builder().setLanguage("de").setRegion(cleanCountry ?: "DE").build()
+                "hi" -> Locale.Builder().setLanguage("hi").setRegion(cleanCountry ?: "IN").build()
+                "is" -> Locale.Builder().setLanguage("is").setRegion(cleanCountry ?: "IS").build()
+                "it" -> Locale.Builder().setLanguage("it").setRegion(cleanCountry ?: "IT").build()
+                "ja" -> Locale.JAPAN
+                "ko" -> Locale.KOREA
+                "nb" -> Locale.Builder().setLanguage("nb").setRegion(cleanCountry ?: "NO").build()
+                "fa" -> Locale.Builder().setLanguage("fa").setRegion(cleanCountry ?: "IR").build()
+                "pl" -> Locale.Builder().setLanguage("pl").setRegion(cleanCountry ?: "PL").build()
                 "pt" -> Locale.Builder().setLanguage("pt").setRegion(cleanCountry ?: "BR").build()
                 "ru" -> Locale.Builder().setLanguage("ru").setRegion(cleanCountry ?: "RU").build()
-                "hi" -> Locale.Builder().setLanguage("hi").setRegion(cleanCountry ?: "IN").build()
-                "bn" -> Locale.Builder().setLanguage("bn").setRegion(cleanCountry ?: "BD").build()
-                "ja" -> Locale.JAPAN
+                "es" -> Locale.Builder().setLanguage("es").setRegion(cleanCountry ?: "ES").build()
+                "sv" -> Locale.Builder().setLanguage("sv").setRegion(cleanCountry ?: "SE").build()
+                "th" -> Locale.Builder().setLanguage("th").setRegion(cleanCountry ?: "TH").build()
+                "tr" -> Locale.Builder().setLanguage("tr").setRegion(cleanCountry ?: "TR").build()
+                "uk" -> Locale.Builder().setLanguage("uk").setRegion(cleanCountry ?: "UA").build()
+                "vi" -> Locale.Builder().setLanguage("vi").setRegion(cleanCountry ?: "VN").build()
                 else -> Locale.Builder().setLanguage("en").setRegion(cleanCountry ?: "US").build()
             }
         } catch (e: Throwable) {
@@ -86,8 +103,8 @@ object LocaleFormatter {
     /**
      * Retrieves the localized decimal separator character for the given language.
      *
-     * @param langCode ISO language code.
-     * @return Character (e.g. '.' or ',').
+     * @param langCode Canonical language tag.
+     * @return Character (e.g. `'.'`, `','`, or `'٫'`).
      */
     fun getDecimalSeparator(langCode: String): Char {
         val locale = getLocaleForLanguage(langCode)
@@ -97,8 +114,8 @@ object LocaleFormatter {
     /**
      * Retrieves the localized grouping (thousands) separator character for the given language.
      *
-     * @param langCode ISO language code.
-     * @return Character (e.g. ',' or '.' or ' ').
+     * @param langCode Canonical language tag.
+     * @return Character (e.g. `','`, `'.'`, or `' '`).
      */
     fun getGroupingSeparator(langCode: String): Char {
         val locale = getLocaleForLanguage(langCode)
@@ -108,19 +125,11 @@ object LocaleFormatter {
     /**
      * Formats decimal currency values according to currency symbol placement and regional locale rules.
      *
-     * Feature:
-     * - Respects zero-decimal currency status (JPY, KRW integer formatting).
-     * - Handles prefix/suffix positioning and spacing.
-     *
-     * Dependencies:
-     * - [ZERO_DECIMAL_CURRENCIES]: Identifies non-fractional world currencies.
-     * - [isLocaleSuffixStandard], [isPrefixWithSpace].
-     *
      * @param amount Numerical monetary amount.
      * @param currency Active [CurrencyOption].
-     * @param langCode Target ISO language code.
+     * @param langCode Target canonical language tag.
      * @param countryIso Optional ISO country code.
-     * @return Localized formatted string (e.g. "$25.00", "25,00 €", "¥2,500").
+     * @return Localized formatted string (e.g. `"$25.00"`, `"25,00 €"`, `"¥2,500"`).
      */
     fun formatCurrency(
         amount: Double,
@@ -162,7 +171,7 @@ object LocaleFormatter {
      * Formats pure numerical amount with locale grouping and decimal separators without currency symbol.
      *
      * @param amount Decimal amount.
-     * @param langCode Target ISO language code.
+     * @param langCode Target canonical language tag.
      * @param forceTwoDecimals True to always output 2 fractional digits.
      * @return Formatted numerical string.
      */
@@ -184,12 +193,13 @@ object LocaleFormatter {
      *
      * @param amount Value to increment.
      * @param currency Target currency.
-     * @param langCode Language code.
-     * @return Formatted chip text (e.g. "+$5", "+5 €").
+     * @param langCode Canonical language tag.
+     * @return Formatted chip text (e.g. `"+$5"`, `"+5 €"`).
      */
     fun formatQuickAdd(amount: Double, currency: CurrencyOption, langCode: String): String {
         val whole = amount.toInt()
-        return if (currency.isSymbolAfter) {
+        val isSuffix = currency.isSymbolAfter || isLocaleSuffixStandard(langCode, currency)
+        return if (isSuffix) {
             "+$whole ${currency.symbol}"
         } else {
             "+${currency.symbol}$whole"
@@ -199,33 +209,32 @@ object LocaleFormatter {
     /**
      * Formats percentage values with locale-aware decimal formatting.
      *
-     * @param percent Percentage as decimal fraction (e.g. 0.15 for 15%).
-     * @param langCode Target language code.
-     * @return Formatted percentage string (e.g. "15.0%", "15,0 %").
+     * @param percent Percentage as decimal fraction (e.g. `0.15` for `15%`).
+     * @param langCode Target canonical language tag.
+     * @return Formatted percentage string (e.g. `"15.0%"`, `"15,0 %"`).
      */
     fun formatPercent(percent: Double, langCode: String): String {
         val locale = getLocaleForLanguage(langCode)
         val symbols = DecimalFormatSymbols.getInstance(locale)
         val percentValue = percent * 100
-        val pattern = if (percentValue % 1.0 == 0.0) "#0.0" else "#0.0"
-        val df = DecimalFormat(pattern, symbols)
+        val df = DecimalFormat("#0.0", symbols)
         val valueStr = df.format(percentValue)
-        return when (langCode.lowercase(Locale.US).trim()) {
+        return when (LanguageResolver.normalizeLanguageCode(langCode)) {
             "fr" -> "$valueStr %"
             else -> "$valueStr%"
         }
     }
 
     /**
-     * Formats integer percentage values (e.g. 15%).
+     * Formats integer percentage values (e.g. `15%`).
      *
-     * @param percent Percentage as decimal fraction (e.g. 0.15).
-     * @param langCode Target language code.
-     * @return Formatted string (e.g. "15%", "15 %").
+     * @param percent Percentage as decimal fraction (e.g. `0.15`).
+     * @param langCode Target canonical language tag.
+     * @return Formatted string (e.g. `"15%"`, `"15 %"`).
      */
     fun formatIntegerPercent(percent: Double, langCode: String): String {
         val intVal = (percent * 100).roundToInt()
-        return when (langCode.lowercase(Locale.US).trim()) {
+        return when (LanguageResolver.normalizeLanguageCode(langCode)) {
             "fr" -> "$intVal %"
             else -> "$intVal%"
         }
@@ -235,12 +244,13 @@ object LocaleFormatter {
      * Determines whether regional conventions for this locale place the currency symbol as a suffix.
      */
     private fun isLocaleSuffixStandard(langCode: String, currency: CurrencyOption): Boolean {
-        val cleanLang = langCode.lowercase(Locale.US).trim()
+        val cleanLang = LanguageResolver.normalizeLanguageCode(langCode)
         return when (cleanLang) {
-            "de" -> currency == CurrencyOption.EUR || currency.code == "EUR"
+            "de", "es", "it", "fi", "sv", "da", "nb", "cs", "pl", "is" ->
+                currency == CurrencyOption.EUR || currency.code == "EUR"
             "fr" -> currency == CurrencyOption.EUR || currency.code == "EUR" || currency.code.endsWith("F")
-            "es" -> currency == CurrencyOption.EUR || currency.code == "EUR"
-            "ru" -> true
+            "ru", "uk" -> true
+            "tr" -> currency.code == "TRY" || currency.code == "EUR"
             else -> false
         }
     }
@@ -249,11 +259,12 @@ object LocaleFormatter {
      * Determines whether regional conventions for this locale insert a space between symbol and number for prefixes.
      */
     private fun isPrefixWithSpace(langCode: String, currency: CurrencyOption): Boolean {
-        val cleanLang = langCode.lowercase(Locale.US).trim()
+        val cleanLang = LanguageResolver.normalizeLanguageCode(langCode)
         return when {
             currency.code == "BRL" -> true
             cleanLang == "hi" && currency.code == "INR" -> true
             cleanLang == "bn" && currency.code == "BDT" -> true
+            cleanLang == "nl" && currency.code == "EUR" -> true
             else -> false
         }
     }

@@ -37,8 +37,9 @@
     <string name="reset_calculator">रीसेट करें</string>
     <string name="search_country_placeholder">देश, कोड खोजें (उदा. IN, भारत)...</string>
     <string name="select_language_title">भाषा चुनें</string>
-    <string name="auto_language_option">ऑफ़लाइन स्वतः पहचान</string>
-    <string name="auto_language_sub">सिस्टम भाषा और ऑफ़लाइन देश मानचित्र</string>
+    <string name="search_language_placeholder">भाषा या ISO कोड खोजें...</string>
+    <string name="no_language_found">कोई मिलान वाली भाषा नहीं मिली</string>
+    <string name="languages_count_label">%d भाषाएं</string>
     <string name="close_button">बंद करें</string>
     <string name="solo_person">1 व्यक्ति (अकेले)</string>
     <string name="people_sharing">%d लोग साझा कर रहे हैं</string>
@@ -463,4 +464,9 @@
     <string name="tablet_currency_converter_rate">1 %1$s ≈ %2$s %3$s</string>
     <string name="tablet_currency_converter_offline">ऑफ़लाइन संदर्भ दर</string>
     <string name="tablet_currency_swap_action">%1$s ↔ %2$s बदलें</string>
+
+    <!-- Developer & Debug Tools -->
+    <string name="settings_section_debug">डेवलपर और डीबग टूल</string>
+    <string name="settings_force_rtl_title">RTL लेआउट लागू करें</string>
+    <string name="settings_force_rtl_desc">अरबी और फ़ारसी लोकलाइज़ेशन जांचने के लिए UI को दाएं-से-बाएं मिरर करें</string>
 </resources>

@@ -1,0 +1,469 @@
+<resources>
+    <string name="app_name">Locus</string>
+    <string name="service_restaurant">ร้านอาหาร</string>
+    <string name="service_delivery">เดลิเวอรี</string>
+    <string name="service_takeout">สั่งกลับบ้าน</string>
+    <string name="service_foodtruck">ฟู้ดทรัค</string>
+    <string name="service_groceries">ซูเปอร์มาร์เก็ต</string>
+    <string name="service_bar">บาร์</string>
+    <string name="bill_amount">ยอดบิล</string>
+    <string name="enter_bill_amount">ป้อนยอดบิล</string>
+    <string name="custom_percentage">ทิปกำหนดเอง %</string>
+    <string name="tip_percent">เปอร์เซ็นต์ทิป</string>
+    <string name="senior_mode_title">โหมดผู้สูงอายุ</string>
+    <string name="senior_mode_desc">ปุ่มขนาดใหญ่และตัวอักษรคมชัดสูง</string>
+    <string name="standard_tip">มาตรฐาน</string>
+    <string name="generous_tip">ใจกว้าง</string>
+    <string name="extremely_generous_tip">ใจกว้างเป็นพิเศษ</string>
+    <string name="legend_tip">ตำนาน</string>
+    <string name="angel_tip">ทิปนางฟ้า</string>
+    <string name="split_bill">หารบิล</string>
+    <string name="number_of_people">จำนวนคน</string>
+    <string name="calculated_tip">จำนวนทิป</string>
+    <string name="calculated_total">ยอดรวมทั้งหมด</string>
+    <string name="split_share">จ่ายคนละ</string>
+    <string name="total_bill_label">ยอดรวมทั้งหมด</string>
+    <string name="tip_amount_label">จำนวนทิป</string>
+    <string name="each_pays_label">จ่ายคนละ</string>
+    <string name="service_category">ประเภทบริการ</string>
+    <string name="select_service_category">เลือกประเภทบริการ</string>
+    <string name="haptic_state">การสั่นสัมผัส</string>
+    <string name="clear_button">ล้างทั้งหมด</string>
+    <string name="round_up">ปัดขึ้น</string>
+    <string name="round_down">ปัดลง</string>
+    <string name="custom_slider">เปอร์เซ็นต์ทิปกำหนดเอง</string>
+    <string name="calculated_totals">ยอดที่คำนวณได้</string>
+    <string name="reset_calculator">รีเซ็ตเครื่องคิดเลข</string>
+    <string name="search_country_placeholder">ค้นหาชื่อประเทศหรือรหัส ISO (เช่น TH, ญี่ปุ่น)...</string>
+    <string name="select_language_title">เลือกภาษา</string>
+    <string name="search_language_placeholder">ค้นหาภาษาหรือรหัส ISO...</string>
+    <string name="no_language_found">ไม่พบภาษาที่ตรงกัน</string>
+    <string name="languages_count_label">%d ภาษา</string>
+    <string name="close_button">ปิด</string>
+    <string name="solo_person">1 คน (จ่ายคนเดียว)</string>
+    <string name="people_sharing">หาร %d คน</string>
+    <string name="tipping_tiers_header">ระดับทิปสำหรับ %s</string>
+    <string name="select_currency">เลือกสกุลเงิน</string>
+    <string name="all_currencies">ทั้งหมด (%d)</string>
+    <string name="more_currencies">+ เพิ่มเติม...</string>
+    <string name="global_currencies_title">สกุลเงินทั่วโลก</string>
+    <string name="currencies_count">%d สกุลเงิน</string>
+    <string name="search_currency_placeholder">ค้นหาสกุลเงิน รหัส หรือประเทศ...</string>
+    <string name="no_currency_found">ไม่พบสกุลเงินที่ตรงกัน</string>
+    <string name="select_country_title">เลือกประเทศ</string>
+    <string name="regional_matrices_count">192 ประเทศและคู่มือภูมิภาค</string>
+    <string name="culture_advice">คำแนะนำทางวัฒนธรรม</string>
+    <string name="iso_label">ISO: %1$s • ทิศทาง: %2$s</string>
+    <string name="selected_toast">เลือก %1$s (%2$s) แล้ว</string>
+    <string name="toggle_senior_mode">เปิด/ปิดโหมดผู้สูงอายุคอนทราสต์สูง</string>
+    <string name="toggle_theme_mode">สลับธีม</string>
+    <string name="app_description_semantic">Locus เครื่องคิดเลขทิปสากลที่เข้าถึงได้ง่าย</string>
+    <string name="passport_logo_desc">โลโก้หนังสือเดินทางของแอป</string>
+    <string name="decrease_people">ลดจำนวนคน</string>
+    <string name="increase_people">เพิ่มจำนวนคน</string>
+    <string name="back_to_calculator">กลับไปหน้าคำนวณ</string>
+    <string name="share_bill_summary">แชร์สรุปยอด</string>
+    <string name="share_bill_summary_title">สรุปบิล</string>
+    <string name="tip_calculation_desc">ยอดบิลรวม: %1$s ทิป: %2$s จ่ายคนละ: %3$s</string>
+
+    <string name="service_restaurants">ร้านอาหาร</string>
+    <string name="tier_standard">มาตรฐาน</string>
+    <string name="tier_generous">ใจกว้าง</string>
+    <string name="tier_legend">ตำนาน</string>
+    <string name="tier_mvp">ทิปนางฟ้า</string>
+
+    <!-- Matrix & Country Tipping Notes -->
+    <string name="note_default_guideline">ใช้แนวทางมาตรฐานในการให้ทิป</string>
+    <string name="note_matrix_a_restaurant">มักคาดหวังการให้ทิป ควรเตรียมเงินสด</string>
+    <string name="note_matrix_a_delivery">มอบเงินสดให้คนส่งโดยตรง</string>
+    <string name="note_matrix_a_takeout">ไม่คาดหวังทิปเมื่อรับเองที่เคาน์เตอร์</string>
+    <string name="note_matrix_a_foodtruck">มีกล่องทิปให้เลือกใส่ตามสมัครใจ</string>
+    <string name="note_matrix_a_groceries">พนักงานจัดถุงมักมีรายได้หลักจากทิป</string>
+    <string name="note_matrix_a_bar">ให้ทิปต่อแก้วหรือรวมในบิลสุดท้าย</string>
+
+    <string name="note_matrix_b_restaurant">เป็นเรื่องปกติสำหรับบริการนั่งทานที่โต๊ะ</string>
+    <string name="note_matrix_b_delivery">คนส่งจะยินดีกับทิปเล็กน้อย</string>
+    <string name="note_matrix_b_takeout">มีกล่องทิปตามสมัครใจ</string>
+    <string name="note_matrix_b_foodtruck">นิยมปัดยอดขึ้นเป็นจำนวนเต็ม</string>
+    <string name="note_matrix_b_groceries">ไม่มีธรรมเนียมให้ทิปในร้านค้า</string>
+    <string name="note_matrix_b_bar">วางเงินทอนไว้ที่เคาน์เตอร์บาร์</string>
+
+    <string name="note_matrix_c_restaurant">รวมค่าบริการแล้ว ทิปเป็นโบนัสเพิ่มเติม</string>
+    <string name="note_matrix_c_delivery">นิยมให้เมื่อสภาพอากาศไม่ดี</string>
+    <string name="note_matrix_c_takeout">ไม่คาดหวังทิปสำหรับการรับกลับบ้าน</string>
+    <string name="note_matrix_c_foodtruck">ปัดเศษขึ้นอย่างเดียว</string>
+    <string name="note_matrix_c_groceries">ไม่เป็นที่นิยมอย่างยิ่ง</string>
+    <string name="note_matrix_c_bar">ทิ้งเงินทอนไว้ที่เคาน์เตอร์บาร์</string>
+
+    <string name="note_matrix_d_restaurant">การให้ทิปไม่เป็นที่นิยมหรืออาจทำให้สับสน บริการที่ดีเป็นมาตรฐานอยู่แล้ว</string>
+    <string name="note_matrix_d_delivery">ไม่คาดหวังทิป</string>
+    <string name="note_matrix_d_takeout">ไม่คาดหวังทิป</string>
+    <string name="note_matrix_d_foodtruck">ไม่คาดหวังทิป</string>
+    <string name="note_matrix_d_groceries">ไม่คาดหวังทิป</string>
+    <string name="note_matrix_d_bar">ไม่คาดหวังทิป</string>
+
+    <string name="note_matrix_e_restaurant">การให้ทิปเป็นธรรมเนียม วางเงินสดไว้บนโต๊ะ</string>
+    <string name="note_matrix_e_delivery">คนส่งมักคาดหวังเงินสดกับมือ</string>
+    <string name="note_matrix_e_takeout">มีกล่องทิปที่เคาน์เตอร์ชำระเงิน</string>
+    <string name="note_matrix_e_foodtruck">การปัดยอดขึ้นเป็นที่ชื่นชม</string>
+    <string name="note_matrix_e_groceries">ผู้ช่วยพึ่งพาทิปเหล่านี้ในการดำรงชีพ</string>
+    <string name="note_matrix_e_bar">เป็นที่ชื่นชมในเลานจ์ของโรงแรม</string>
+
+    <!-- Custom Country Notes -->
+    <string name="note_al_restaurant" formatted="false">การให้ทิปเป็นที่ชื่นชมอย่างมากและกำลังกลายเป็นมาตรฐานในแหล่งท่องเที่ยว</string>
+    <string name="note_al_delivery">ยินดีรับทิปเงินสดสำหรับคนขับ</string>
+    <string name="note_al_takeout">ไม่คาดหวังสำหรับการรับกลับบ้าน</string>
+    <string name="note_al_foodtruck">กล่องทิปเป็นทางเลือก</string>
+    <string name="note_al_groceries">ไม่มีมาตรฐานการให้ทิป</string>
+    <string name="note_al_bar">ให้เงินทอนหรือปัดยอดขึ้น</string>
+
+    <string name="note_ar_restaurant" formatted="false">นิยมให้ทิปเงินสด 10% เนื่องจากเงินเฟ้อจึงนิยมเงินสด</string>
+    <string name="note_ar_delivery" formatted="false">เงินสด 5% - 10% ให้คนส่ง</string>
+    <string name="note_ar_takeout">ไม่คาดหวัง</string>
+    <string name="note_ar_foodtruck">เศษเหรียญในกล่องทิป</string>
+    <string name="note_ar_groceries">ธนบัตรใบเล็กสำหรับคนช่วยจัดถุง</string>
+    <string name="note_ar_bar" formatted="false">ปัดยอดขึ้นหรือเพิ่ม 10% ในบิล</string>
+
+    <string name="note_au_restaurant" formatted="false">ไม่นิยมให้ทิปเพราะค่าแรงสูง ให้ 10% เฉพาะบริการยอดเยี่ยม</string>
+    <string name="note_au_delivery">ให้หรือไม่ก็ได้ $2 - $5 เมื่อจัดส่งในสภาพอากาศแย่</string>
+    <string name="note_au_takeout">ไม่คาดหวังทิป</string>
+    <string name="note_au_foodtruck">กล่องทิปตามสมัครใจ</string>
+    <string name="note_au_groceries">ไม่มีการให้ทิป</string>
+    <string name="note_au_bar">ไม่ต้องให้ทิป หรือทิ้งเศษเงินทอนไว้ได้</string>
+
+    <string name="note_at_restaurant" formatted="false">คาดหวังทิป ให้ปัดขึ้นหรือเพิ่ม 5% - 10% ในบิล</string>
+    <string name="note_at_delivery">นิยมให้เงินสดโดยตรงกับคนส่ง (1-2 €)</string>
+    <string name="note_at_takeout">ไม่คาดหวังที่เคาน์เตอร์รับกลับ</string>
+    <string name="note_at_foodtruck">ปัดเศษเงินทอนขึ้น</string>
+    <string name="note_at_groceries">ไม่มีการให้ทิป</string>
+    <string name="note_at_bar">ปัดขึ้นเป็นจำนวนยูโรเต็ม</string>
+
+    <string name="note_be_restaurant" formatted="false">รวมค่าบริการตามกฎหมายแล้ว ทิป 5% - 10% สำหรับบริการดีเยี่ยม</string>
+    <string name="note_be_delivery">ให้กำลังใจ 1-2 € เมื่อฝนตกหรือส่งเร็ว</string>
+    <string name="note_be_takeout">ไม่คาดหวัง</string>
+    <string name="note_be_foodtruck">ไม่คาดหวัง</string>
+    <string name="note_be_groceries">ไม่มีการให้ทิป</string>
+    <string name="note_be_bar">เศษเงินเล็กน้อยเป็นที่ยินดี</string>
+
+    <string name="note_br_restaurant" formatted="false">มักรวมค่าบริการ 10% ในบิลแล้ว ให้เพิ่มตามความสมัครใจ</string>
+    <string name="note_br_delivery">R$2 - R$5 เงินสดหรือผ่านแอป</string>
+    <string name="note_br_takeout">ไม่ต้องให้ทิป</string>
+    <string name="note_br_foodtruck">ไม่ต้องรับเงินทอน</string>
+    <string name="note_br_groceries">R$2 - R$5 สำหรับผู้ช่วยเข็นรถเข็น</string>
+    <string name="note_br_bar" formatted="false">ค่าบริการ 10% ในบิลถือเป็นมาตรฐาน</string>
+
+    <string name="note_ca_restaurant" formatted="false">15% - 20% เป็นมาตรฐานสำหรับบริการนั่งทาน</string>
+    <string name="note_ca_delivery" formatted="false">10% - 15% ผ่านแอปหรือเงินสด</string>
+    <string name="note_ca_takeout">หน้าจอชำระเงินอาจถามทิปแต่ไม่บังคับ</string>
+    <string name="note_ca_foodtruck" formatted="false">เลือก 10% หรือใส่กล่องทิป</string>
+    <string name="note_ca_groceries">ไม่มีการให้ทิป</string>
+    <string name="note_ca_bar" formatted="false">$1 - $2 ต่อแก้ว หรือ 15% - 20% ของบิล</string>
+
+    <string name="note_cn_restaurant" formatted="false">ไม่นิยมให้ทิป โรงแรมหรูอาจคิดค่าบริการ 10%</string>
+    <string name="note_cn_delivery">ไม่คาดหวังทิป</string>
+    <string name="note_cn_takeout">ไม่ต้องให้ทิป</string>
+    <string name="note_cn_foodtruck">ไม่ต้องให้ทิป</string>
+    <string name="note_cn_groceries">ไม่ต้องให้ทิป</string>
+    <string name="note_cn_bar">ไม่ต้องให้ทิป</string>
+
+    <string name="note_co_restaurant" formatted="false">มักระบุค่าบริการสมัครใจ 10% ไว้ในบิลแล้ว</string>
+    <string name="note_co_delivery">เงินสด 2,000 - 5,000 COP ให้คนส่ง</string>
+    <string name="note_co_takeout">ไม่เป็นที่นิยม</string>
+    <string name="note_co_foodtruck">ให้เฉพาะเมื่อบริการดี</string>
+    <string name="note_co_groceries">เศษเงินเล็กน้อยสำหรับคนจัดถุง</string>
+    <string name="note_co_bar" formatted="false">เพิ่ม 10% หรือปัดยอดขึ้น</string>
+
+    <string name="note_dk_restaurant" formatted="false">รวมค่าบริการในบิลตามกฎหมายแล้ว ไม่ค่อยให้ทิป</string>
+    <string name="note_dk_delivery">ไม่ค่อยคาดหวัง</string>
+    <string name="note_dk_takeout">ไม่ต้องให้ทิป</string>
+    <string name="note_dk_foodtruck">ไม่ต้องให้ทิป</string>
+    <string name="note_dk_groceries">ไม่ต้องให้ทิป</string>
+    <string name="note_dk_bar">ไม่มีธรรมเนียมให้ทิป</string>
+
+    <string name="note_eg_restaurant" formatted="false">นิยมให้ทิป 10% - 15% วางเงินสดไว้บนโต๊ะ</string>
+    <string name="note_eg_delivery">10 - 20 EGP เงินสดให้คนส่ง</string>
+    <string name="note_eg_takeout">เศษเงินเล็กน้อยเป็นที่ชื่นชม</string>
+    <string name="note_eg_foodtruck">ปัดเศษเงินขึ้น</string>
+    <string name="note_eg_groceries">5 - 10 EGP สำหรับพนักงานจัดถุง</string>
+    <string name="note_eg_bar" formatted="false">10% - 15% ในเลานจ์</string>
+
+    <string name="note_fr_restaurant" formatted="false">รวมค่าบริการ 15% ตามกฎหมาย ปัดขึ้นหรือเพิ่ม 1-2 € หากบริการดีมาก</string>
+    <string name="note_fr_delivery">1-2 € เงินสดสำหรับคนส่ง</string>
+    <string name="note_fr_takeout">ไม่ต้องให้ทิป</string>
+    <string name="note_fr_foodtruck">ปัดขึ้นเป็นยูโรเต็มถัดไป</string>
+    <string name="note_fr_groceries">ไม่ต้องให้ทิป</string>
+    <string name="note_fr_bar">ปัดเศษเงินทอนขึ้น</string>
+
+    <string name="note_de_restaurant" formatted="false">ปัดขึ้น (5% - 10%) และแจ้งยอดรวมให้พนักงานก่อนจ่ายเงิน</string>
+    <string name="note_de_delivery">1-2 € เงินสดให้คนขับโดยตรง</string>
+    <string name="note_de_takeout">ใส่เศษเหรียญในโหลทิปตามความสมัครใจ</string>
+    <string name="note_de_foodtruck">นิยมปัดขึ้นเป็นจำนวนยูโรเต็ม</string>
+    <string name="note_de_groceries">ไม่มีการให้ทิปในซูเปอร์มาร์เก็ต</string>
+    <string name="note_de_bar">ปัดขึ้นเป็นยูโรเต็มหรือเพิ่มเศษเงิน</string>
+
+    <string name="note_in_restaurant" formatted="false">ตรวจดูค่าบริการ (5% - 10%) ในบิล หากไม่มีให้ทิปเงินสด 10%</string>
+    <string name="note_in_delivery">ทิป ₹20 - ₹50 ให้คนส่งเป็นที่ชื่นชม</string>
+    <string name="note_in_takeout">ใส่ทิปเล็กน้อยในโหลได้ตามสมัครใจ</string>
+    <string name="note_in_foodtruck">ปัดขึ้นเป็น ₹10 หรือ ₹50 ที่ใกล้ที่สุด</string>
+    <string name="note_in_groceries">₹20 - ₹50 สำหรับผู้ช่วยถือของหรือจัดถุง</string>
+    <string name="note_in_bar" formatted="false">ทิป 10% สำหรับบิลเครื่องดื่มหากไม่มีค่าบริการ</string>
+
+    <string name="note_id_restaurant" formatted="false">ปัดยอดขึ้นหรือให้ 5% - 10% ในย่านท่องเที่ยว (บาหลี)</string>
+    <string name="note_id_delivery">5,000 - 10,000 IDR ผ่านแอปหรือเงินสด</string>
+    <string name="note_id_takeout">ไม่คาดหวัง</string>
+    <string name="note_id_foodtruck">ปัดยอดขึ้นตามร้านวารุง</string>
+    <string name="note_id_groceries">เศษเหรียญให้คนดูแลที่จอดรถ</string>
+    <string name="note_id_bar">ปัดยอดขึ้นในบีชคลับ</string>
+
+    <string name="note_ie_restaurant" formatted="false">เช็กค่าบริการก่อน มาตรฐาน 10% - 15% สำหรับการนั่งทาน</string>
+    <string name="note_ie_delivery">ปัดขึ้น หรือ €1-€2 สำหรับเดลิเวอรี</string>
+    <string name="note_ie_takeout">ไม่จำเป็น</string>
+    <string name="note_ie_foodtruck">ไม่จำเป็น</string>
+    <string name="note_ie_groceries">ไม่ต้องให้ทิป</string>
+    <string name="note_ie_bar">ไม่ค่อยให้ในผับยกเว้นมีบริการเสิร์ฟที่โต๊ะ</string>
+
+    <string name="note_it_restaurant">มักมีค่าโต๊ะ (Coperto) ให้ปัดขึ้นหรือให้คนละ 1-2 € หากบริการดี</string>
+    <string name="note_it_delivery">1-2 € เงินสด</string>
+    <string name="note_it_takeout">ไม่ต้องให้ทิป</string>
+    <string name="note_it_foodtruck">ปัดยอดขึ้น</string>
+    <string name="note_it_groceries">ไม่ต้องให้ทิป</string>
+    <string name="note_it_bar">วางเหรียญเล็กน้อยบนเคาน์เตอร์เมื่อยืนดื่มเอสเพรสโซ</string>
+
+    <string name="note_jp_restaurant">การให้ทิปถือว่าน่าสับสนหรือไม่สุภาพ บริการยอดเยี่ยมเป็นเรื่องปกติ</string>
+    <string name="note_jp_delivery">ไม่ต้องให้ทิป การโค้งขอบคุณอย่างสุภาพเป็นธรรมเนียม</string>
+    <string name="note_jp_takeout">ไม่ต้องให้ทิป</string>
+    <string name="note_jp_foodtruck">นิยมจ่ายพอดี ไม่มีทิป</string>
+    <string name="note_jp_groceries">ไม่ต้องให้ทิป</string>
+    <string name="note_jp_bar">ไม่ต้องให้ทิป อาจมีค่าที่นั่ง (Otoshi)</string>
+
+    <string name="note_mx_restaurant" formatted="false">นิยมให้ทิป 10% - 15% จ่ายเงินสดหรือบัตรก่อนปิดบิล</string>
+    <string name="note_mx_delivery">20-50 MXN เงินสดให้คนส่ง</string>
+    <string name="note_mx_takeout">โหลทิปตามสมัครใจ</string>
+    <string name="note_mx_foodtruck">เศษเงินในกล่องทิป</string>
+    <string name="note_mx_groceries">5-10 MXN สำหรับพนักงานจัดถุง</string>
+    <string name="note_mx_bar" formatted="false">10% - 15% ต่อรอบหรือบนบิลสุดท้าย</string>
+
+    <string name="note_nl_restaurant" formatted="false">รวมค่าบริการแล้ว แต่นิยมปัดขึ้น (5% - 10%)</string>
+    <string name="note_nl_delivery">ปัดขึ้น หรือ 1-2 € เป็นที่ชื่นชมของคนส่ง</string>
+    <string name="note_nl_takeout">ไม่เป็นมาตรฐาน</string>
+    <string name="note_nl_foodtruck">เศษเงินตามสมัครใจ</string>
+    <string name="note_nl_groceries">ไม่ต้องให้ทิป</string>
+    <string name="note_nl_bar">ไม่ต้องรับเงินทอน</string>
+
+    <string name="note_nz_restaurant" formatted="false">ไม่คาดหวังทิป ค่าจ้างขั้นต่ำสูง</string>
+    <string name="note_nz_delivery">ให้ตามสมัครใจในแอป ($2 - $5)</string>
+    <string name="note_nz_takeout">ไม่ต้องให้ทิป</string>
+    <string name="note_nz_foodtruck">ไม่ต้องให้ทิป</string>
+    <string name="note_nz_groceries">ไม่ต้องให้ทิป</string>
+    <string name="note_nz_bar">ไม่มีธรรมเนียมให้ทิป</string>
+
+    <string name="note_no_restaurant" formatted="false">รวมค่าบริการตามกฎหมาย ทิป (5% - 10%) ให้ตามสมัครใจ</string>
+    <string name="note_no_delivery">ให้ตามสมัครใจผ่านแอปอาหาร</string>
+    <string name="note_no_takeout">ไม่คาดหวังทิป</string>
+    <string name="note_no_foodtruck">ไม่ต้องให้ทิป</string>
+    <string name="note_no_groceries">ไม่ต้องให้ทิป</string>
+    <string name="note_no_bar">ปัดขึ้นเมื่อบริการดี</string>
+
+    <string name="note_sg_restaurant" formatted="false">รวมค่าบริการ 10% และภาษี GST 9% ในบิลแล้ว</string>
+    <string name="note_sg_delivery">ให้ตามสมัครใจ 2 - 5 SGD</string>
+    <string name="note_sg_takeout">ไม่ต้องให้ทิป</string>
+    <string name="note_sg_foodtruck">ศูนย์อาหาร Hawker ไม่รับทิปโดยเด็ดขาด</string>
+    <string name="note_sg_groceries">ไม่ต้องให้ทิป</string>
+    <string name="note_sg_bar">รวมค่าบริการในบิลแล้ว</string>
+
+    <string name="note_za_restaurant" formatted="false">10% เป็นขั้นต่ำมาตรฐานสำหรับบริการที่ดี</string>
+    <string name="note_za_delivery">ปัดขึ้น หรือ R10 - R20 ให้คนส่ง</string>
+    <string name="note_za_takeout">ไม่เป็นที่นิยม</string>
+    <string name="note_za_foodtruck">ไม่เป็นที่นิยม</string>
+    <string name="note_za_groceries">R5 - R10 สำหรับคนเฝ้ารถและคนจัดถุง</string>
+    <string name="note_za_bar" formatted="false">ปัดขึ้นหรือเพิ่ม 10% ในบิล</string>
+
+    <string name="note_kr_restaurant">ไม่มีวัฒนธรรมให้ทิป บริการคุณภาพรวมอยู่ในราคาแล้ว</string>
+    <string name="note_kr_delivery">ไม่ต้องให้ทิป</string>
+    <string name="note_kr_takeout">ไม่ต้องให้ทิป</string>
+    <string name="note_kr_foodtruck">ไม่ต้องให้ทิป</string>
+    <string name="note_kr_groceries">ไม่ต้องให้ทิป</string>
+    <string name="note_kr_bar">ไม่ต้องให้ทิป</string>
+
+    <string name="note_es_restaurant" formatted="false">ทิปเป็นเรื่องสมัครใจ ปัดขึ้นหรือให้ 5% - 10% ในร้านอาหาร</string>
+    <string name="note_es_delivery">1 € เงินสดเป็นที่ชื่นชม</string>
+    <string name="note_es_takeout">ไม่ต้องให้ทิป</string>
+    <string name="note_es_foodtruck">ปัดยอดขึ้น</string>
+    <string name="note_es_groceries">ไม่ต้องให้ทิป</string>
+    <string name="note_es_bar">วางเศษเหรียญไว้บนจานรอง</string>
+
+    <string name="note_se_restaurant" formatted="false">รวมค่าบริการแล้ว การให้ทิปเป็นความสมัครใจล้วนๆ</string>
+    <string name="note_se_delivery">ไม่คาดหวัง</string>
+    <string name="note_se_takeout">ไม่ต้องให้ทิป</string>
+    <string name="note_se_foodtruck">ไม่ต้องให้ทิป</string>
+    <string name="note_se_groceries">ไม่ต้องให้ทิป</string>
+    <string name="note_se_bar">ไม่คาดหวัง</string>
+
+    <string name="note_ch_restaurant" formatted="false">รวมค่าบริการตามกฎหมาย การปัดขึ้น (5% - 10%) เป็นเรื่องปกติ</string>
+    <string name="note_ch_delivery">เป็นที่ชื่นชมของคนส่ง</string>
+    <string name="note_ch_takeout">ไม่เป็นมาตรฐาน</string>
+    <string name="note_ch_foodtruck">ไม่เป็นมาตรฐาน</string>
+    <string name="note_ch_groceries">ไม่ต้องให้ทิป</string>
+    <string name="note_ch_bar">ปัดขึ้นเป็นฟรังก์เต็มถัดไป</string>
+
+    <string name="note_th_restaurant" formatted="false">20-50 บาท หรือ 10% ในร้านหรู ส่วนร้านทั่วไปให้เศษเงินทอน</string>
+    <string name="note_th_delivery">20-40 บาท เงินสดให้คนส่ง</string>
+    <string name="note_th_takeout">ทิ้งเศษเงินทอนไว้</string>
+    <string name="note_th_foodtruck">เศษเงินในกล่องทิป</string>
+    <string name="note_th_groceries">ไม่คาดหวังทิป</string>
+    <string name="note_th_bar">20-50 บาทต่อรอบหรือวางเหรียญไว้</string>
+
+    <string name="note_tr_restaurant" formatted="false">วางทิปเงินสด (5% - 10%) บนโต๊ะ (ไม่ใช่ผ่านบัตร)</string>
+    <string name="note_tr_delivery">20 - 50 TL เงินสดให้คนส่ง</string>
+    <string name="note_tr_takeout">มีกล่องทิปที่เคาน์เตอร์</string>
+    <string name="note_tr_foodtruck">ปัดขึ้นก็เพียงพอแล้ว</string>
+    <string name="note_tr_groceries">10 - 20 TL หากช่วยยกของ</string>
+    <string name="note_tr_bar" formatted="false">ปัดขึ้นหรือ 10% ต่อรอบ</string>
+
+    <string name="note_ua_bar" formatted="false">ทิป 10% เป็นมาตรฐานในบาร์และผับ</string>
+
+    <string name="note_us_restaurant" formatted="false">การให้ทิปแทบเป็นข้อบังคับ (15% - 20%) พนักงานพึ่งพารายได้จากทิป</string>
+    <string name="note_us_delivery" formatted="false">มาตรฐานให้ 10% - 15% ผ่านแอปหรือเงินสด</string>
+    <string name="note_us_takeout">หน้าจออาจถามทิปแต่ให้หรือไม่ก็ได้</string>
+    <string name="note_us_foodtruck">นิยมมีโหลทิปหรือหน้าจอกดเลือก</string>
+    <string name="note_us_groceries">ให้ตามสมัครใจสำหรับผู้ช่วยจัดถุงหรือส่งที่รถ ($2 - $5)</string>
+    <string name="note_us_bar" formatted="false">$1 - $2 ต่อแก้ว หรือ 15% - 20% ของบิล</string>
+
+    <string name="note_ae_restaurant" formatted="false">มักรวมค่าบริการแล้ว แต่ธรรมเนียมนิยมให้เพิ่ม 10% - 15% แก่พนักงาน</string>
+    <string name="note_ae_delivery">5 - 10 AED เงินสดหรือผ่านแอป</string>
+    <string name="note_ae_takeout">ไม่เป็นมาตรฐาน</string>
+    <string name="note_ae_foodtruck">ไม่เป็นมาตรฐาน</string>
+    <string name="note_ae_groceries">5 - 10 AED สำหรับคนช่วยยกของขึ้นรถ</string>
+    <string name="note_ae_bar" formatted="false">ปัดขึ้นหรือ 10% ในเลานจ์หรู</string>
+
+    <string name="note_gb_restaurant" formatted="false">ตรวจดูค่าบริการ 12.5% ในบิล หากไม่มีให้เพิ่ม 10% - 15%</string>
+    <string name="note_gb_delivery">£1 - £2 เงินสดหรือทิปในแอปเป็นเรื่องปกติ</string>
+    <string name="note_gb_takeout">โหลเศษเงินตามสมัครใจ</string>
+    <string name="note_gb_foodtruck">กล่องทิปตามสมัครใจ</string>
+    <string name="note_gb_groceries">ไม่ต้องให้ทิป</string>
+    <string name="note_gb_bar">ไม่ค่อยคาดหวังยกเว้นมีบริการที่โต๊ะ</string>
+
+    <!-- Text-to-Speech (TTS) accessibility strings for Senior Mode -->
+    <string name="tts_tap_to_read">แตะเพื่อฟังการอ่านยอดรวมที่คำนวณได้</string>
+    <string name="tts_tap_to_speak_label">แตะเพื่อฟัง</string>
+    <string name="tts_speaking_now">กำลังอ่านยอดรวม</string>
+
+    <!-- Cultural Tipping Tip FAB and Modal strings -->
+    <string name="cultural_tip_fab_desc">เคล็ดลับการให้ทิปสำหรับ %s</string>
+    <string name="cultural_tip_dialog_title">มารยาทการให้ทิป</string>
+    <string name="cultural_tip_understood">เข้าใจแล้ว</string>
+    <string name="cultural_tip_view_country_details">ดูทุกประเทศ</string>
+    <string name="unlock_global_explorer_countdown">แตะอีก %d ครั้งเพื่อปลดล็อก Global Explorer</string>
+    <string name="unlock_global_explorer_countdown_one">แตะอีก 1 ครั้งเพื่อปลดล็อก Global Explorer</string>
+    <string name="unlock_global_explorer_success">🎉 ค้นพบความลับ! ปลดล็อกตัวเลือกประเทศทั่วโลกแล้ว</string>
+
+    <!-- General Labels -->
+    <string name="bill_input_label">บิล</string>
+    <string name="split_bill_label">หาร</string>
+
+    <!-- Coach marks & Onboarding -->
+    <string name="senior_mode_subtitle">โหมดการเข้าถึงคอนทราสต์สูง</string>
+    <string name="senior_mode_explanation">ขยายปุ่ม เพิ่มความคมชัด และอ่านผลคำนวณออกเสียงด้วยระบบอ่านข้อความ</string>
+    <string name="quick_add_title">ปุ่มเพิ่มยอดด่วน</string>
+    <string name="quick_add_subtitle">ป้อนยอดบิลได้รวดเร็วขึ้น</string>
+    <string name="quick_add_description">แตะชิปสกุลเงิน เช่น +$5, +$10 หรือ +$50 เพื่อบวกยอดที่ใช้บ่อยทันทีโดยไม่ต้องพิมพ์</string>
+    <string name="coach_step_history_title">ประวัติทิปและการตั้งค่า</string>
+    <string name="coach_step_history_subtitle">ดูรายการทิปที่บันทึกไว้ได้ทุกเมื่อ</string>
+    <string name="coach_step_history_desc">เข้าถึงการคำนวณที่ผ่านมา ปรับแต่งการแจ้งเตือนบันทึก และเปิดคู่มือนี้อีกครั้งได้ตลอดเวลา</string>
+
+    <!-- DataStore Tip History & Save Prompt Strings -->
+    <string name="save_tip_title">ต้องการบันทึกหรือไม่?</string>
+    <string name="save_tip_message">บันทึกการคำนวณทิปนี้ลงในประวัติเพื่อดูหรือโหลดใช้งานภายหลัง</string>
+    <string name="save_button_confirm">บันทึกทิป</string>
+    <string name="save_button_dismiss">ไม่บันทึก</string>
+    <string name="tip_saved_snackbar">บันทึกการคำนวณทิปลงในประวัติแล้ว</string>
+    <string name="history_button_label">ประวัติ</string>
+    <string name="history_title">ประวัติทิป</string>
+    <string name="history_empty_state">ยังไม่มีรายการที่บันทึกไว้</string>
+    <string name="history_clear_all">ล้างทั้งหมด</string>
+    <string name="history_load_action">โหลด</string>
+    <string name="history_delete_item">ลบ</string>
+    <string name="save_prompt_setting_title">ถามก่อนบันทึก</string>
+    <string name="save_prompt_toggle_label">ถามให้บันทึก:</string>
+    <string name="save_prompt_always_mode">เสมอ</string>
+    <string name="save_prompt_never_mode">ไม่ต้อง</string>
+    <string name="tutorial_toggle_label">คู่มือเมื่อเปิดแอป:</string>
+    <string name="tutorial_toggle_always">เสมอ</string>
+    <string name="tutorial_toggle_never">ไม่ต้อง</string>
+    <string name="save_to_history_action">บันทึกลงประวัติ</string>
+
+    <!-- Settings Sheet Strings -->
+    <string name="settings_title">การตั้งค่า</string>
+    <string name="settings_section_appearance">รูปลักษณ์</string>
+    <string name="settings_theme_title">ธีม</string>
+    <string name="settings_theme_system">ระบบ</string>
+    <string name="settings_theme_light">สว่าง</string>
+    <string name="settings_theme_dark">มืด</string>
+    <string name="settings_theme_system_desc">ตามการตั้งค่าระบบของอุปกรณ์</string>
+    <string name="settings_theme_light_desc">ใช้ธีมสว่างเสมอ</string>
+    <string name="settings_theme_dark_desc">ใช้ธีมมืดเสมอ</string>
+    <string name="settings_dark_mode_title">ธีมมืด</string>
+    <string name="settings_dark_mode_desc">สลับระหว่างธีมสว่างและธีมมืด</string>
+    <string name="settings_section_records">บันทึกและประวัติ</string>
+    <string name="settings_history_title">ประวัติการคำนวณทิป</string>
+    <string name="settings_history_desc">ตรวจสอบ โหลดซ้ำ หรือล้างการคำนวณก่อนหน้า</string>
+    <string name="settings_section_language">ภาษาและภูมิภาค</string>
+    <string name="settings_language_title">เลือกภาษา</string>
+    <string name="settings_language_desc">ข้อความท้องถิ่นแบบออฟไลน์และมาตรฐานสกุลเงิน</string>
+    <string name="settings_section_accessibility">การช่วยการเข้าถึงและคู่มือ</string>
+    <string name="settings_senior_mode_title">โหมดการเข้าถึงสำหรับผู้สูงอายุ</string>
+    <string name="settings_senior_mode_desc">ปุ่มขนาดใหญ่ คอนทราสต์สูง และอ่านออกเสียง</string>
+    <string name="settings_tutorial_title">คู่มือฟีเจอร์และบทแนะนำ</string>
+    <string name="settings_tutorial_desc">เรียนรู้วิธีใช้โหมดผู้สูงอายุ เพิ่มยอดด่วน และประวัติ</string>
+    <string name="settings_restart_tutorial">เริ่มบทแนะนำใหม่</string>
+    <string name="settings_save_prompt_title">ถามเพื่อบันทึกทิป</string>
+    <string name="settings_save_prompt_desc">ถามว่าต้องการบันทึกการคำนวณหรือไม่เมื่อรีเซ็ตหรือแชร์</string>
+    <string name="settings_footer_info">Locus • ออฟไลน์ 100% และเป็นส่วนตัว • พื้นที่จัดเก็บปลอดภัย</string>
+
+    <!-- Coach Mark Navigation & Additional UI Strings -->
+    <string name="coach_step_counter">ขั้นตอนที่ %1$d จาก %2$d</string>
+    <string name="coach_skip">ข้าม</string>
+    <string name="coach_back">ย้อนกลับ</string>
+    <string name="coach_next">ถัดไป</string>
+    <string name="coach_got_it">เข้าใจแล้ว!</string>
+    <string name="countries_count_label">%d ประเทศ</string>
+    <string name="active_location_label">ตำแหน่งที่ใช้งานอยู่</string>
+    <string name="search_action">ค้นหา</string>
+    <string name="clear_search_action">ล้างการค้นหา</string>
+    <string name="selected_indicator">เลือกแล้ว</string>
+    <string name="history_entry_single">1 รายการ</string>
+    <string name="history_entries_count">%d รายการ</string>
+    <string name="history_split_people_format">%1$s: %2$d คน</string>
+    <string name="per_person_amount_format">%s / คน</string>
+    <string name="each_pays_amount_format">คนละ %s</string>
+    <string name="loaded_calculation_toast">โหลดการคำนวณสำหรับ %s แล้ว</string>
+    <string name="quick_add_content_desc">เพิ่ม %s ลงในบิล</string>
+    <string name="total_calculation_desc">การคำนวณยอดรวม</string>
+    <string name="active_language_mode_desc">โหมดภาษาที่ใช้งานอยู่</string>
+    <string name="selected_language_desc">ภาษาที่เลือก</string>
+    <string name="senior_split_solo">1 คน</string>
+    <string name="senior_split_people">%d คน</string>
+    <string name="country_matrix_rest_format">%1$s • %2$s: %3$s</string>
+
+    <!-- Localized Tip Badge Labels -->
+    <string name="tip_badge_round_up">ปัดขึ้น</string>
+    <string name="tip_badge_small_change">เงินทอนเล็กน้อย</string>
+    <string name="tip_badge_change">เงินทอน</string>
+    <string name="tip_badge_small_coins">เหรียญ</string>
+    <string name="tip_badge_small_bill">ธนบัตรเล็ก</string>
+    <string name="tip_badge_large_bill">ธนบัตรใหญ่</string>
+    <string name="tip_badge_base_change">เงินทอนพื้นฐาน</string>
+    <string name="tip_badge_per_drink">ต่อแก้ว</string>
+    <string name="tip_badge_drink">เครื่องดื่ม</string>
+
+    <!-- Tablet Currency Converter Strings -->
+    <string name="tablet_currency_converter_label">แสดงเป็น %1$s</string>
+    <string name="tablet_currency_converter_rate">1 %1$s ≈ %2$s %3$s</string>
+    <string name="tablet_currency_converter_offline">อัตราอ้างอิงออฟไลน์</string>
+    <string name="tablet_currency_swap_action">สลับ %1$s ↔ %2$s</string>
+
+    <!-- Developer & Debug Tools -->
+    <string name="settings_section_debug">เครื่องมือนักพัฒนาและดีบัก</string>
+    <string name="settings_force_rtl_title">บังคับใช้เลย์เอาต์ RTL</string>
+    <string name="settings_force_rtl_desc">กลับด้าน UI จากขวาไปซ้ายเพื่อทดสอบภาษาอาหรับและเปอร์เซีย</string>
+</resources>
