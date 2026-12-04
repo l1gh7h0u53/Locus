@@ -134,6 +134,12 @@ Locus is fully localized in **28 world languages**:
 
 ---
 
+## 🤝 AI Collaboration & Disclosure
+
+In creating this Kotlin Application, I collaborated with Gemini to assist with Coding, UI/UX, Bug Fixing, Feature Implementation and Planing. I affirm that all AI-generated and co-created content underwent thorough review and evaluation. The final output accurately reflects my understanding, expertise, and intended meaning. While AI assistance was instrumental in the process, I maintain full responsibility for the content, its accuracy, and its presentation. This disclosure is made in the spirit of transparency and to acknowledge the role of AI in the creation process.
+
+---
+
 ## 📜 License
 
 This project is licensed under the [MIT License](LICENSE).
