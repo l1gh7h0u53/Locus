@@ -466,4 +466,43 @@
     <string name="settings_section_debug">Developer &amp; Debug Tools</string>
     <string name="settings_force_rtl_title">Force RTL Layout</string>
     <string name="settings_force_rtl_desc">Mirror UI right-to-left to test Arabic &amp; Farsi localization</string>
+
+    <!-- Color Vision Accessibility Palettes -->
+    <string name="color_vision_title">Color Vision Mode</string>
+    <string name="color_vision_standard">Standard</string>
+    <string name="color_vision_standard_desc">Default Material 3 Expressive colors</string>
+    <string name="color_vision_red_green">Red-Green Safe</string>
+    <string name="color_vision_red_green_desc">Protanopia &amp; Deuteranopia blue-amber contrast</string>
+    <string name="color_vision_blue_yellow">Blue-Yellow Safe</string>
+    <string name="color_vision_blue_yellow_desc">Tritanopia rose-cyan high separation</string>
+    <string name="color_vision_monochrome">Monochrome</string>
+    <string name="color_vision_monochrome_desc">Achromatopsia grayscale &amp; high-contrast borders</string>
+
+    <!-- Foldable Hinge Postures -->
+    <string name="foldable_tabletop_mode_desc">Tabletop foldable posture active</string>
+    <string name="foldable_book_mode_desc">Book foldable posture active</string>
+
+    <!-- TalkBack Semantic Descriptions, States & Labels -->
+    <string name="a11y_country_selector_button">Country: %1$s (%2$s)</string>
+    <string name="a11y_settings_button">Open settings</string>
+    <string name="a11y_bill_input_desc">Bill amount in %1$s (%2$s)</string>
+    <string name="a11y_service_selected">Selected, %1$s tip</string>
+    <string name="a11y_service_unselected">Not selected, %1$s tip</string>
+    <string name="a11y_tip_rate_selected">Selected</string>
+    <string name="a11y_tip_rate_unselected">Not selected</string>
+    <string name="a11y_custom_slider_desc">Custom tip percentage slider</string>
+    <string name="a11y_custom_slider_state">%1$s percent</string>
+    <string name="a11y_round_down_disabled">Unavailable, total is at or below bill amount</string>
+    <string name="a11y_split_count_value">%1$s, %2$d</string>
+    <string name="a11y_switch_on">On</string>
+    <string name="a11y_switch_off">Off</string>
+    <string name="a11y_action_select_country">change country</string>
+    <string name="a11y_action_toggle">toggle</string>
+    <string name="a11y_keypad_digit_desc">Digit %1$s</string>
+    <string name="a11y_keypad_decimal_desc">Decimal point</string>
+    <string name="a11y_history_sheet_pane">Tip Calculation History</string>
+    <string name="a11y_country_sheet_pane">Country Selection</string>
+    <string name="a11y_language_dialog_pane">Language Selection</string>
+    <string name="a11y_settings_sheet_pane">Settings</string>
+    <string name="a11y_save_dialog_pane">Save Tip Confirmation</string>
 </resources>

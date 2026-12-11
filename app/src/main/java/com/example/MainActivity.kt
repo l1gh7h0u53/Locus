@@ -150,9 +150,15 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selectableGroup
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -172,6 +178,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.adaptive.rememberFoldingFeatureInfo
 import com.example.i18n.LanguagePreferences
 import com.example.i18n.LanguageResolver
 import com.example.i18n.LocaleContextWrapper
@@ -181,6 +188,15 @@ import com.example.i18n.getLocalizedCountry
 import com.example.i18n.getLocalizedMatrixName
 import com.example.i18n.getLocalizedLabel
 import com.example.shared.AdaptiveLayoutPolicy
+import com.example.shared.FoldablePosture
+import com.example.shared.FoldingFeatureInfo
+import com.example.ui.accessibility.AccessibilitySelectionBadge
+import com.example.ui.accessibility.accessibilityDiagonalPattern
+import com.example.ui.accessibility.isColorBlindAssistActive
+import com.example.ui.components.FoldableBookLayout
+import com.example.ui.components.FoldableTabletopLayout
+import com.example.ui.theme.ColorVisionMode
+import com.example.ui.theme.LocalColorVisionMode
 import com.example.ui.theme.LocalDarkTheme
 import com.example.ui.theme.TippyTheme
 import java.util.Locale
@@ -338,7 +354,8 @@ class MainActivity : ComponentActivity() {
                     TippyTheme(
                         darkTheme = isDarkTheme,
                         isSeniorMode = uiState.isSeniorMode,
-                        dynamicColor = true
+                        dynamicColor = true,
+                        colorVisionMode = uiState.colorVisionMode
                     ) {
                         val backgroundColorArgb = MaterialTheme.colorScheme.background.toArgb()
                         LaunchedEffect(isDarkTheme, backgroundColorArgb) {
@@ -399,18 +416,21 @@ class MainActivity : ComponentActivity() {
  * @param uiState Reactive snapshot of the entire tip calculator state.
  * @param viewModel Business logic ViewModel driving state mutations.
  * @param currentDarkTheme Boolean indicating active theme mode (dark vs. light).
+ * @param foldingFeatureOverride Optional hinge/fold snapshot used for previews and tests.
  * =========================================================================================
  */
 @Composable
 fun TippyMainScreen(
     uiState: TippyUiState,
     viewModel: TippyViewModel,
-    currentDarkTheme: Boolean
+    currentDarkTheme: Boolean,
+    foldingFeatureOverride: FoldingFeatureInfo? = null
 ) {
     TippyMainHost(
         uiState = uiState,
         viewModel = viewModel,
-        currentDarkTheme = currentDarkTheme
+        currentDarkTheme = currentDarkTheme,
+        foldingFeatureOverride = foldingFeatureOverride
     )
 }
 
@@ -426,17 +446,20 @@ fun TippyMainScreen(
  * - Bottom Sheets: Tip calculation history sheet with DataStore persistence.
  * - Onboarding: First-time coach marks and 6-tap discovery easter egg.
  * - Accessibility: Senior Mode layout switcher with Text-to-Speech vocal summaries.
+ * - Hardware Adaptation: Hinge-aware Tabletop and Book postures via Jetpack WindowManager.
  *
  * @param uiState Snapshot of application state.
  * @param viewModel State manager ViewModel.
  * @param currentDarkTheme Boolean indicating active dark theme.
+ * @param foldingFeatureOverride Optional hinge/fold snapshot used for previews and tests.
  * =========================================================================================
  */
 @Composable
 fun TippyMainHost(
     uiState: TippyUiState,
     viewModel: TippyViewModel,
-    currentDarkTheme: Boolean
+    currentDarkTheme: Boolean,
+    foldingFeatureOverride: FoldingFeatureInfo? = null
 ) {
     val baseContext = LocalContext.current
     val hostDarkTheme = uiState.isDarkMode ?: currentDarkTheme
@@ -518,15 +541,17 @@ fun TippyMainHost(
         screenMode = AppScreenMode.CALCULATOR
     }
 
-    // Responsive container measurement via shared AdaptiveLayoutPolicy (> 840dp triggers Tablet two-pane)
+    // Responsive container & hinge posture measurement via shared AdaptiveLayoutPolicy + WindowManager
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val viewportWidth = maxWidth
         val viewportHeight = maxHeight
-        val windowMetrics = remember(viewportWidth, viewportHeight, uiState.isSeniorMode) {
+        val activeFoldingFeature = rememberFoldingFeatureInfo(override = foldingFeatureOverride)
+        val windowMetrics = remember(viewportWidth, viewportHeight, uiState.isSeniorMode, activeFoldingFeature) {
             AdaptiveLayoutPolicy.resolveWindowMetrics(
                 windowWidthDp = viewportWidth.value,
                 windowHeightDp = viewportHeight.value,
-                isSeniorMode = uiState.isSeniorMode
+                isSeniorMode = uiState.isSeniorMode,
+                foldingFeature = activeFoldingFeature
             )
         }
         val isTabletLayout = windowMetrics.isTwoPaneTablet
@@ -604,86 +629,156 @@ fun TippyMainHost(
             when (currentMode) {
                 AppScreenMode.CALCULATOR -> {
                     Box(modifier = Modifier.fillMaxSize()) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .verticalScroll(rememberScrollState())
-                                .padding(horizontal = animatedHorizontalPadding)
-                                .padding(top = 48.dp, bottom = animatedBottomPadding),
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
-                            // Expressive App Header Row with Centralized Settings & Country Quick Flag
-                            ExpressiveHeader(
-                                uiState = uiState,
-                                onLogoClick = {
-                                    triggerHaptic()
-                                },
-                                onOpenCountryPicker = {
-                                    triggerHaptic()
-                                    showCountrySheet = true
-                                },
-                                onOpenSettings = {
-                                    triggerHaptic()
-                                    showSettingsSheet = true
-                                },
-                                onToggleSeniorMode = {
-                                    triggerHaptic()
-                                    viewModel.toggleSeniorMode()
-                                },
-                                currentDarkTheme = currentDarkTheme
-                            )
+                        when (windowMetrics.foldablePosture) {
+                            FoldablePosture.TABLETOP -> {
+                                FoldableTabletopLayout(
+                                    uiState = uiState,
+                                    viewModel = viewModel,
+                                    windowMetrics = windowMetrics,
+                                    viewportHeight = viewportHeight,
+                                    horizontalPadding = animatedHorizontalPadding,
+                                    currentDarkTheme = currentDarkTheme,
+                                    hapticService = hapticService,
+                                    triggerHaptic = triggerHaptic,
+                                    focusManager = focusManager,
+                                    keyboardController = keyboardController,
+                                    onOpenCountryPicker = {
+                                        triggerHaptic()
+                                        showCountrySheet = true
+                                    },
+                                    onOpenSettings = {
+                                        triggerHaptic()
+                                        showSettingsSheet = true
+                                    }
+                                )
+                            }
 
-                            Spacer(modifier = Modifier.height(12.dp))
+                            FoldablePosture.BOOK -> {
+                                FoldableBookLayout(
+                                    uiState = uiState,
+                                    viewModel = viewModel,
+                                    windowMetrics = windowMetrics,
+                                    viewportWidth = viewportWidth,
+                                    horizontalPadding = animatedHorizontalPadding,
+                                    currentDarkTheme = currentDarkTheme,
+                                    hapticService = hapticService,
+                                    triggerHaptic = triggerHaptic,
+                                    focusManager = focusManager,
+                                    keyboardController = keyboardController,
+                                    onOpenCountryPicker = {
+                                        triggerHaptic()
+                                        showCountrySheet = true
+                                    },
+                                    onOpenSettings = {
+                                        triggerHaptic()
+                                        showSettingsSheet = true
+                                    }
+                                )
+                            }
 
-                            // Switch between Senior High-Contrast Mode, Tablet Two-Pane Dashboard, and Standard Mobile Layout
-                            AnimatedContent(
-                                targetState = Pair(uiState.isSeniorMode, isTabletLayout),
-                                transitionSpec = {
-                                    val enteringTwoPane = !targetState.first && targetState.second
-                                    val spatialSlide = slideInHorizontally(
-                                        animationSpec = spring(
-                                            dampingRatio = Spring.DampingRatioNoBouncy,
-                                            stiffness = Spring.StiffnessMediumLow
-                                        ),
-                                        initialOffsetX = { fullWidth ->
-                                            rtlDirectionalEnterOffset(
-                                                fullWidth = fullWidth / 12,
-                                                isRtl = isRtlLayout,
-                                                forward = enteringTwoPane
-                                            )
-                                        }
+                            FoldablePosture.NONE -> {
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .verticalScroll(rememberScrollState())
+                                        .padding(horizontal = animatedHorizontalPadding)
+                                        .padding(top = 48.dp, bottom = animatedBottomPadding),
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+                                    // Expressive App Header Row with Centralized Settings & Country Quick Flag
+                                    ExpressiveHeader(
+                                        uiState = uiState,
+                                        onLogoClick = {
+                                            triggerHaptic()
+                                        },
+                                        onOpenCountryPicker = {
+                                            triggerHaptic()
+                                            showCountrySheet = true
+                                        },
+                                        onOpenSettings = {
+                                            triggerHaptic()
+                                            showSettingsSheet = true
+                                        },
+                                        onToggleSeniorMode = {
+                                            triggerHaptic()
+                                            viewModel.toggleSeniorMode()
+                                        },
+                                        currentDarkTheme = currentDarkTheme
                                     )
-                                    (spatialSlide +
-                                     fadeIn(animationSpec = spring(stiffness = Spring.StiffnessMediumLow)) +
-                                     scaleIn(initialScale = 0.97f, animationSpec = spring(stiffness = Spring.StiffnessMediumLow)))
-                                        .togetherWith(
-                                            fadeOut(animationSpec = spring(stiffness = Spring.StiffnessMedium)) +
-                                            scaleOut(targetScale = 0.97f, animationSpec = spring(stiffness = Spring.StiffnessMedium))
-                                        )
-                                        .using(
-                                            SizeTransform(
-                                                clip = false,
-                                                sizeAnimationSpec = { _, _ ->
-                                                    spring(
-                                                        dampingRatio = Spring.DampingRatioNoBouncy,
-                                                        stiffness = Spring.StiffnessMediumLow
+
+                                    Spacer(modifier = Modifier.height(12.dp))
+
+                                    // Switch between Senior High-Contrast Mode, Tablet Two-Pane Dashboard, and Standard Mobile Layout
+                                    AnimatedContent(
+                                        targetState = Pair(uiState.isSeniorMode, isTabletLayout),
+                                        transitionSpec = {
+                                            val enteringTwoPane = !targetState.first && targetState.second
+                                            val spatialSlide = slideInHorizontally(
+                                                animationSpec = spring(
+                                                    dampingRatio = Spring.DampingRatioNoBouncy,
+                                                    stiffness = Spring.StiffnessMediumLow
+                                                ),
+                                                initialOffsetX = { fullWidth ->
+                                                    rtlDirectionalEnterOffset(
+                                                        fullWidth = fullWidth / 12,
+                                                        isRtl = isRtlLayout,
+                                                        forward = enteringTwoPane
                                                     )
                                                 }
                                             )
-                                        )
-                                },
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .animateContentSize(animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessMediumLow)),
-                                label = "AdaptiveCalculatorModeTransition"
-                            ) { (isSenior, useTabletDashboard) ->
-                                if (isSenior) {
-                                    Box(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        contentAlignment = Alignment.TopCenter
-                                    ) {
-                                        Box(modifier = Modifier.widthIn(max = 680.dp)) {
-                                            SeniorTippyLayout(
+                                            (spatialSlide +
+                                             fadeIn(animationSpec = spring(stiffness = Spring.StiffnessMediumLow)) +
+                                             scaleIn(initialScale = 0.97f, animationSpec = spring(stiffness = Spring.StiffnessMediumLow)))
+                                                .togetherWith(
+                                                    fadeOut(animationSpec = spring(stiffness = Spring.StiffnessMedium)) +
+                                                    scaleOut(targetScale = 0.97f, animationSpec = spring(stiffness = Spring.StiffnessMedium))
+                                                )
+                                                .using(
+                                                    SizeTransform(
+                                                        clip = false,
+                                                        sizeAnimationSpec = { _, _ ->
+                                                            spring(
+                                                                dampingRatio = Spring.DampingRatioNoBouncy,
+                                                                stiffness = Spring.StiffnessMediumLow
+                                                            )
+                                                        }
+                                                    )
+                                                )
+                                        },
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .animateContentSize(animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessMediumLow)),
+                                        label = "AdaptiveCalculatorModeTransition"
+                                    ) { (isSenior, useTabletDashboard) ->
+                                        if (isSenior) {
+                                            Box(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                contentAlignment = Alignment.TopCenter
+                                            ) {
+                                                Box(modifier = Modifier.widthIn(max = 680.dp)) {
+                                                    SeniorTippyLayout(
+                                                        uiState = uiState,
+                                                        viewModel = viewModel,
+                                                        hapticService = hapticService,
+                                                        triggerHaptic = triggerHaptic,
+                                                        focusManager = focusManager,
+                                                        keyboardController = keyboardController
+                                                    )
+                                                }
+                                            }
+                                        } else if (useTabletDashboard) {
+                                            TabletCalculatorDashboard(
+                                                uiState = uiState,
+                                                viewModel = viewModel,
+                                                hapticService = hapticService,
+                                                triggerHaptic = triggerHaptic,
+                                                focusManager = focusManager,
+                                                keyboardController = keyboardController,
+                                                viewportWidth = viewportWidth,
+                                                viewportHeight = viewportHeight
+                                            )
+                                        } else {
+                                            ExpressiveTippyLayout(
                                                 uiState = uiState,
                                                 viewModel = viewModel,
                                                 hapticService = hapticService,
@@ -693,26 +788,6 @@ fun TippyMainHost(
                                             )
                                         }
                                     }
-                                } else if (useTabletDashboard) {
-                                    TabletCalculatorDashboard(
-                                        uiState = uiState,
-                                        viewModel = viewModel,
-                                        hapticService = hapticService,
-                                        triggerHaptic = triggerHaptic,
-                                        focusManager = focusManager,
-                                        keyboardController = keyboardController,
-                                        viewportWidth = viewportWidth,
-                                        viewportHeight = viewportHeight
-                                    )
-                                } else {
-                                    ExpressiveTippyLayout(
-                                        uiState = uiState,
-                                        viewModel = viewModel,
-                                        hapticService = hapticService,
-                                        triggerHaptic = triggerHaptic,
-                                        focusManager = focusManager,
-                                        keyboardController = keyboardController
-                                    )
                                 }
                             }
                         }
@@ -799,6 +874,11 @@ fun TippyMainHost(
         savePromptMode = savePromptMode,
         isTabletLayout = isTabletModal,
         isForceRtl = uiState.isForceRtl,
+        colorVisionMode = uiState.colorVisionMode,
+        onSelectColorVisionMode = { mode ->
+            triggerHaptic()
+            viewModel.setColorVisionMode(context, mode)
+        },
         onToggleForceRtl = {
             triggerHaptic()
             viewModel.toggleForceRtl(context)
@@ -897,7 +977,7 @@ fun TippyMainHost(
  * =========================================================================================
  */
 @Composable
-private fun ExpressiveHeader(
+internal fun ExpressiveHeader(
     uiState: TippyUiState,
     logoTapCount: Int = 0,
     onLogoClick: () -> Unit,
@@ -922,21 +1002,27 @@ private fun ExpressiveHeader(
             false -> false
             null -> LocalDarkTheme.current || currentDarkTheme
         }
-        val appLogoTint = if (isDark) Color(0xFFFFFFFF) else Color(0xFF000000)
+        val activeColorVision = LocalColorVisionMode.current
+        val appLogoTint = if (activeColorVision != ColorVisionMode.STANDARD) {
+            MaterialTheme.colorScheme.onBackground
+        } else if (isDark) {
+            Color(0xFFFFFFFF)
+        } else {
+            Color(0xFF000000)
+        }
 
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .weight(1f)
-                .semantics {
-                    contentDescription = "Locus"
-                }
+            modifier = Modifier.weight(1f)
         ) {
             Box(
                 modifier = Modifier
                     .size(48.dp)
                     .clip(CircleShape)
-                    .clickable { onLogoClick() }
+                    .clickable(
+                        role = Role.Button,
+                        onClickLabel = stringResource(R.string.passport_logo_desc)
+                    ) { onLogoClick() }
                     .testTag("app_logo_tap_target"),
                 contentAlignment = Alignment.Center
             ) {
@@ -960,7 +1046,8 @@ private fun ExpressiveHeader(
                     text = stringResource(R.string.app_name),
                     style = MaterialTheme.typography.headlineMedium,
                     color = MaterialTheme.colorScheme.onBackground,
-                    fontWeight = FontWeight.Black
+                    fontWeight = FontWeight.Black,
+                    modifier = Modifier.semantics { heading() }
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 // Material 3 Expressive Pill with active country ISO Code (positioned under Locus, dot removed)
@@ -993,6 +1080,12 @@ private fun ExpressiveHeader(
             val flagEmoji = remember(uiState.activeCountry.iso) {
                 CountryFlagHelper.getFlagEmoji(uiState.activeCountry.iso)
             }
+            val localizedCountryName = uiState.activeCountry.getLocalizedCountry(uiState.currentLanguage)
+            val countryBtnDesc = stringResource(
+                R.string.a11y_country_selector_button,
+                localizedCountryName,
+                uiState.activeCountry.iso.uppercase()
+            )
             IconButton(
                 onClick = onOpenCountryPicker,
                 modifier = Modifier
@@ -1004,16 +1097,25 @@ private fun ExpressiveHeader(
                         color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
                         shape = CircleShape
                     )
+                    .semantics {
+                        contentDescription = countryBtnDesc
+                    }
                     .testTag("header_country_flag_button")
             ) {
                 Text(
                     text = flagEmoji,
                     style = MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp),
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.clearAndSetSemantics {}
                 )
             }
 
             // Senior Mode Accessibility Toggle Button
+            val seniorStateDesc = if (uiState.isSeniorMode) {
+                stringResource(R.string.a11y_switch_on)
+            } else {
+                stringResource(R.string.a11y_switch_off)
+            }
             IconButton(
                 onClick = onToggleSeniorMode,
                 modifier = Modifier
@@ -1023,6 +1125,9 @@ private fun ExpressiveHeader(
                         if (uiState.isSeniorMode) MaterialTheme.colorScheme.primary
                         else MaterialTheme.colorScheme.surfaceVariant
                     )
+                    .semantics {
+                        stateDescription = seniorStateDesc
+                    }
                     .testTag("senior_mode_toggle")
             ) {
                 Icon(
@@ -1044,7 +1149,7 @@ private fun ExpressiveHeader(
             ) {
                 Icon(
                     imageVector = Icons.Default.Settings,
-                    contentDescription = stringResource(R.string.settings_title),
+                    contentDescription = stringResource(R.string.a11y_settings_button),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
@@ -1230,14 +1335,35 @@ internal fun HeroCalculationCard(
     onRoundDown: () -> Unit,
     isTabletMode: Boolean = false
 ) {
-            val totalCalcDesc = stringResource(R.string.total_calculation_desc)
-            Card(
+    val formattedTotalSummary = LocaleFormatter.formatCurrency(uiState.totalBill, uiState.selectedCurrency, uiState.currentLanguage)
+    val formattedTipSummary = LocaleFormatter.formatCurrency(uiState.tipAmount, uiState.selectedCurrency, uiState.currentLanguage)
+    val formattedShareSummary = LocaleFormatter.formatCurrency(uiState.sharePerPerson, uiState.selectedCurrency, uiState.currentLanguage)
+    val totalCalcHeader = stringResource(R.string.total_calculation_desc)
+    val totalBillLabelText = stringResource(R.string.total_bill_label)
+    val tipAmountLabelText = stringResource(R.string.tip_amount_label)
+    val eachPaysLabelText = stringResource(R.string.each_pays_label)
+    val totalCalcDesc = buildString {
+        append(totalCalcHeader)
+        append(": ")
+        append(totalBillLabelText)
+        append(" ")
+        append(formattedTotalSummary)
+        append(", ")
+        append(tipAmountLabelText)
+        append(" ")
+        append(formattedTipSummary)
+        if (uiState.splitCount > 1) {
+            append(", ")
+            append(eachPaysLabelText)
+            append(" ")
+            append(formattedShareSummary)
+        }
+    }
+
+    Card(
         modifier = Modifier
             .fillMaxWidth()
-            .animateContentSize(animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessMediumLow))
-            .semantics(mergeDescendants = true) {
-                contentDescription = totalCalcDesc
-            },
+            .animateContentSize(animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessMediumLow)),
         shape = RoundedCornerShape(32.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
@@ -1249,9 +1375,20 @@ internal fun HeroCalculationCard(
                 .padding(if (isTabletMode) 28.dp else 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            // Live Calculation Summary Region (merged separately from action buttons for clean TalkBack navigation)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("hero_summary_readout")
+                    .semantics(mergeDescendants = true) {
+                        liveRegion = LiveRegionMode.Polite
+                        contentDescription = totalCalcDesc
+                    },
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
                 // Top Metric Row: Total Bill Display
                 Text(
-                    text = stringResource(R.string.total_bill_label).uppercase(),
+                    text = totalBillLabelText.uppercase(),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.ExtraBold,
@@ -1323,7 +1460,7 @@ internal fun HeroCalculationCard(
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = stringResource(R.string.tip_amount_label),
+                                text = tipAmountLabelText,
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontWeight = FontWeight.Bold,
@@ -1333,9 +1470,8 @@ internal fun HeroCalculationCard(
                             )
                         }
                         Spacer(modifier = Modifier.height(2.dp))
-                        val formattedTip = LocaleFormatter.formatCurrency(uiState.tipAmount, uiState.selectedCurrency, uiState.currentLanguage)
                         Text(
-                            text = formattedTip,
+                            text = formattedTipSummary,
                             style = if (isTabletMode) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onSurface,
                             fontWeight = FontWeight.ExtraBold,
@@ -1371,7 +1507,7 @@ internal fun HeroCalculationCard(
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = stringResource(R.string.each_pays_label),
+                                text = eachPaysLabelText,
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontWeight = FontWeight.Bold,
@@ -1381,9 +1517,8 @@ internal fun HeroCalculationCard(
                             )
                         }
                         Spacer(modifier = Modifier.height(2.dp))
-                        val formattedShare = LocaleFormatter.formatCurrency(uiState.sharePerPerson, uiState.selectedCurrency, uiState.currentLanguage)
                         Text(
-                            text = formattedShare,
+                            text = formattedShareSummary,
                             style = if (isTabletMode) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onSurface,
                             fontWeight = FontWeight.ExtraBold,
@@ -1394,88 +1529,95 @@ internal fun HeroCalculationCard(
                         )
                     }
                 }
+            }
 
-                Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(14.dp))
 
-                // Expressive Quick Rounding Controls
-                val isLongText = LanguageResolver.isLongTextLanguage(uiState.currentLanguage)
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+            // Expressive Quick Rounding Controls (Independent TalkBack Focus Targets)
+            val isLongText = LanguageResolver.isLongTextLanguage(uiState.currentLanguage)
+            val roundDownDisabledReason = stringResource(R.string.a11y_round_down_disabled)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Button(
+                    onClick = onRoundUp,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                    ),
+                    shape = RoundedCornerShape(16.dp),
+                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(if (isLongText) 58.dp else 46.dp)
+                        .testTag("round_up_button")
                 ) {
-                    Button(
-                        onClick = onRoundUp,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.primaryContainer,
-                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                        ),
-                        shape = RoundedCornerShape(16.dp),
-                        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp),
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(if (isLongText) 58.dp else 46.dp)
-                            .testTag("round_up_button")
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center
                     ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.ArrowUpward,
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text(
-                                text = stringResource(R.string.round_up),
-                                style = if (isLongText) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.Bold,
-                                maxLines = 2,
-                                lineHeight = 14.sp,
-                                textAlign = TextAlign.Center,
-                                softWrap = true,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-                    }
-
-                    Button(
-                        onClick = onRoundDown,
-                        enabled = uiState.isRoundDownEnabled,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant
-                        ),
-                        shape = RoundedCornerShape(16.dp),
-                        contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp),
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(if (isLongText) 58.dp else 46.dp)
-                            .testTag("round_down_button")
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.ArrowDownward,
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text(
-                                text = stringResource(R.string.round_down),
-                                style = if (isLongText) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.Bold,
-                                maxLines = 2,
-                                lineHeight = 14.sp,
-                                textAlign = TextAlign.Center,
-                                softWrap = true,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
+                        Icon(
+                            imageVector = Icons.Default.ArrowUpward,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(
+                            text = stringResource(R.string.round_up),
+                            style = if (isLongText) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 2,
+                            lineHeight = 14.sp,
+                            textAlign = TextAlign.Center,
+                            softWrap = true,
+                            overflow = TextOverflow.Ellipsis
+                        )
                     }
                 }
+
+                Button(
+                    onClick = onRoundDown,
+                    enabled = uiState.isRoundDownEnabled,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                    ),
+                    shape = RoundedCornerShape(16.dp),
+                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(if (isLongText) 58.dp else 46.dp)
+                        .semantics {
+                            if (!uiState.isRoundDownEnabled) {
+                                stateDescription = roundDownDisabledReason
+                            }
+                        }
+                        .testTag("round_down_button")
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.ArrowDownward,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(
+                            text = stringResource(R.string.round_down),
+                            style = if (isLongText) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 2,
+                            lineHeight = 14.sp,
+                            textAlign = TextAlign.Center,
+                            softWrap = true,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+            }
 
                 Spacer(modifier = Modifier.height(10.dp))
 
@@ -1543,7 +1685,7 @@ internal fun HeroCalculationCard(
  * =========================================================================================
  */
 @Composable
-private fun BillAmountSection(
+internal fun BillAmountSection(
     uiState: TippyUiState,
     onValueChange: (String) -> Unit,
     onClear: () -> Unit,
@@ -1554,6 +1696,11 @@ private fun BillAmountSection(
     val currencyTier = remember(uiState.selectedCurrency.code) {
         CurrencyQuickBillRegistry.getTierForCurrency(uiState.selectedCurrency.code)
     }
+    val billFieldDesc = stringResource(
+        R.string.a11y_bill_input_desc,
+        uiState.selectedCurrency.getLocalizedLabel(uiState.currentLanguage),
+        uiState.selectedCurrency.code
+    )
 
     Card(
         modifier = Modifier
@@ -1571,7 +1718,9 @@ private fun BillAmountSection(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.Black,
                     letterSpacing = 1.sp,
-                    modifier = Modifier.animateRtlDirectionSlide()
+                    modifier = Modifier
+                        .animateRtlDirectionSlide()
+                        .semantics { heading() }
                 )
             }
 
@@ -1608,7 +1757,9 @@ private fun BillAmountSection(
                             style = MaterialTheme.typography.headlineMedium,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Black,
-                            modifier = Modifier.padding(start = 12.dp)
+                            modifier = Modifier
+                                .padding(start = 12.dp)
+                                .clearAndSetSemantics {}
                         )
                     }
                 },
@@ -1624,7 +1775,9 @@ private fun BillAmountSection(
                                 style = MaterialTheme.typography.headlineMedium,
                                 color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.Black,
-                                modifier = Modifier.padding(end = 8.dp)
+                                modifier = Modifier
+                                    .padding(end = 8.dp)
+                                    .clearAndSetSemantics {}
                             )
                         }
                         if (uiState.billAmountInput.isNotEmpty()) {
@@ -1658,6 +1811,9 @@ private fun BillAmountSection(
                 modifier = Modifier
                     .fillMaxWidth()
                     .animateRtlDirectionSlide()
+                    .semantics {
+                        contentDescription = billFieldDesc
+                    }
                     .testTag("bill_input_field"),
                 singleLine = true
             )
@@ -1720,10 +1876,11 @@ private fun BillAmountSection(
  * =========================================================================================
  */
 @Composable
-private fun ServiceSelectorSection(
+internal fun ServiceSelectorSection(
     uiState: TippyUiState,
     onSelectService: (ServiceType) -> Unit
 ) {
+    val assistActive = isColorBlindAssistActive()
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -1736,7 +1893,9 @@ private fun ServiceSelectorSection(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontWeight = FontWeight.Black,
                 letterSpacing = 1.sp,
-                modifier = Modifier.animateRtlDirectionSlide(),
+                modifier = Modifier
+                    .animateRtlDirectionSlide()
+                    .semantics { heading() },
                 maxLines = 1,
                 softWrap = true,
                 overflow = TextOverflow.Ellipsis
@@ -1745,6 +1904,7 @@ private fun ServiceSelectorSection(
 
         val isLongText = LanguageResolver.isLongTextLanguage(uiState.currentLanguage)
         LazyRow(
+            modifier = Modifier.semantics { selectableGroup() },
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             contentPadding = PaddingValues(horizontal = 2.dp)
         ) {
@@ -1763,7 +1923,15 @@ private fun ServiceSelectorSection(
                     animationSpec = spring(stiffness = Spring.StiffnessMedium)
                 )
 
+                val context = LocalContext.current
                 val serviceLabel = stringResource(service.nameRes)
+                val standardTipLabel = rule.getLocalizedStandardTip(context)
+                val serviceStateDesc = if (isSelected) {
+                    stringResource(R.string.a11y_service_selected, standardTipLabel)
+                } else {
+                    stringResource(R.string.a11y_service_unselected, standardTipLabel)
+                }
+
                 Card(
                     modifier = Modifier
                         .width(if (isLongText) 126.dp else 120.dp)
@@ -1775,12 +1943,13 @@ private fun ServiceSelectorSection(
                         ) { onSelectService(service) }
                         .semantics {
                             selected = isSelected
+                            stateDescription = serviceStateDesc
                         }
                         .testTag("service_${service.id}"),
                     shape = RoundedCornerShape(22.dp),
                     colors = CardDefaults.cardColors(containerColor = containerColor),
                     border = BorderStroke(
-                        width = if (isSelected) 2.dp else 1.dp,
+                        width = if (isSelected && assistActive) 2.5.dp else if (isSelected) 2.dp else 1.dp,
                         color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
                     ),
                     elevation = CardDefaults.cardElevation(defaultElevation = if (isSelected) 4.dp else 1.dp)
@@ -1818,7 +1987,7 @@ private fun ServiceSelectorSection(
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = stringResource(service.nameRes),
+                                text = serviceLabel,
                                 style = MaterialTheme.typography.labelMedium,
                                 color = contentColor,
                                 fontWeight = FontWeight.ExtraBold,
@@ -1830,18 +1999,26 @@ private fun ServiceSelectorSection(
                             )
                         }
 
-                        val context = LocalContext.current
-                        Text(
-                            text = rule.getLocalizedStandardTip(context),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = if (isSelected) contentColor.copy(alpha = 0.85f) else MaterialTheme.colorScheme.primary,
-                            fontWeight = FontWeight.Black,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth(),
-                            maxLines = 1,
-                            softWrap = true,
-                            overflow = TextOverflow.Ellipsis
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            if (isSelected) {
+                                AccessibilitySelectionBadge(tint = contentColor)
+                                Spacer(modifier = Modifier.width(4.dp))
+                            }
+                            Text(
+                                text = standardTipLabel,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = if (isSelected) contentColor.copy(alpha = 0.9f) else MaterialTheme.colorScheme.primary,
+                                fontWeight = FontWeight.Black,
+                                textAlign = TextAlign.Center,
+                                maxLines = 1,
+                                softWrap = true,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
                     }
                 }
             }
@@ -1908,13 +2085,16 @@ internal fun TipPercentageSection(
                     modifier = Modifier
                         .weight(1f)
                         .padding(end = 12.dp)
+                        .semantics { heading() }
                 )
 
                 // Active Percentage Pill (unweighted so Compose measures it at full intrinsic single-line width first)
                 Surface(
                     shape = CircleShape,
                     color = MaterialTheme.colorScheme.primaryContainer,
-                    modifier = Modifier.testTag("active_percent_pill")
+                    modifier = Modifier
+                        .semantics { liveRegion = LiveRegionMode.Polite }
+                        .testTag("active_percent_pill")
                 ) {
                     Text(
                         text = LocaleFormatter.formatPercent(uiState.selectedPercent, uiState.currentLanguage)
@@ -1936,12 +2116,21 @@ internal fun TipPercentageSection(
             // Cultural Advice Callout Box
             val context = LocalContext.current
             val localizedNotes = currentRule.getLocalizedNotes(context)
+            val assistActive = isColorBlindAssistActive()
             if (localizedNotes.isNotEmpty()) {
                 Surface(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .accessibilityDiagonalPattern(
+                            enabled = assistActive,
+                            stripeColor = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.14f)
+                        ),
                     shape = RoundedCornerShape(16.dp),
                     color = MaterialTheme.colorScheme.tertiaryContainer,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.4f))
+                    border = BorderStroke(
+                        width = if (assistActive) 2.dp else 1.dp,
+                        color = MaterialTheme.colorScheme.tertiary.copy(alpha = if (assistActive) 0.7f else 0.4f)
+                    )
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
@@ -1971,7 +2160,9 @@ internal fun TipPercentageSection(
             // Presets Row (Standard + Generous Tiers matching active country - Equal 1/3 symmetric distribution)
             val isLongText = LanguageResolver.isLongTextLanguage(uiState.currentLanguage)
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .semantics { selectableGroup() },
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 // Tier 1: Standard
@@ -2047,6 +2238,11 @@ internal fun TipPercentageSection(
                 )
             }
 
+            val sliderDesc = stringResource(R.string.a11y_custom_slider_desc)
+            val sliderStateDesc = stringResource(
+                R.string.a11y_custom_slider_state,
+                (uiState.selectedPercent * 100).roundToInt().toString()
+            )
             Slider(
                 value = (uiState.selectedPercent * 100).toFloat().coerceIn(0f, 50f),
                 onValueChange = { newValue ->
@@ -2066,6 +2262,10 @@ internal fun TipPercentageSection(
                 ),
                 modifier = Modifier
                     .fillMaxWidth()
+                    .semantics {
+                        contentDescription = sliderDesc
+                        stateDescription = sliderStateDesc
+                    }
                     .testTag("tip_slider_control")
             )
         }
@@ -2098,6 +2298,7 @@ private fun RateOptionButton(
     isLongText: Boolean = false,
     onClick: () -> Unit
 ) {
+    val assistActive = isColorBlindAssistActive()
     val containerColor by animateColorAsState(
         targetValue = if (isSelected) MaterialTheme.colorScheme.primary
         else MaterialTheme.colorScheme.surfaceVariant,
@@ -2108,6 +2309,11 @@ private fun RateOptionButton(
         else MaterialTheme.colorScheme.onSurface,
         animationSpec = spring(stiffness = Spring.StiffnessMedium)
     )
+    val rateStateDesc = if (isSelected) {
+        stringResource(R.string.a11y_tip_rate_selected)
+    } else {
+        stringResource(R.string.a11y_tip_rate_unselected)
+    }
 
     Column(
         modifier = modifier
@@ -2115,7 +2321,7 @@ private fun RateOptionButton(
             .clip(RoundedCornerShape(18.dp))
             .background(containerColor)
             .border(
-                width = if (isSelected) 2.dp else 1.dp,
+                width = if (isSelected && assistActive) 2.5.dp else if (isSelected) 2.dp else 1.dp,
                 color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
                 shape = RoundedCornerShape(18.dp)
             )
@@ -2125,22 +2331,32 @@ private fun RateOptionButton(
             ) { onClick() }
             .semantics {
                 selected = isSelected
+                stateDescription = rateStateDesc
             }
             .padding(vertical = if (isLongText) 8.dp else 12.dp, horizontal = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelSmall,
-            color = contentColor.copy(alpha = 0.8f),
-            fontWeight = FontWeight.Bold,
-            maxLines = 2,
-            lineHeight = 13.sp,
-            textAlign = TextAlign.Center,
-            softWrap = true,
-            overflow = TextOverflow.Ellipsis
-        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center
+        ) {
+            if (isSelected) {
+                AccessibilitySelectionBadge(tint = contentColor)
+                Spacer(modifier = Modifier.width(3.dp))
+            }
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall,
+                color = contentColor.copy(alpha = 0.8f),
+                fontWeight = FontWeight.Bold,
+                maxLines = 2,
+                lineHeight = 13.sp,
+                textAlign = TextAlign.Center,
+                softWrap = true,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
         Spacer(modifier = Modifier.height(2.dp))
         Text(
             text = subLabel,
@@ -2206,7 +2422,8 @@ internal fun SplitBillSection(
                     letterSpacing = 1.sp,
                     maxLines = 1,
                     softWrap = true,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.semantics { heading() }
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
@@ -2224,6 +2441,8 @@ internal fun SplitBillSection(
             Spacer(modifier = Modifier.width(12.dp))
 
             // Tactile Increment/Decrement Pill
+            val splitHeaderLabel = stringResource(R.string.split_bill)
+            val splitCountSemanticDesc = stringResource(R.string.a11y_split_count_value, splitHeaderLabel, uiState.splitCount)
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -2259,6 +2478,11 @@ internal fun SplitBillSection(
                     fontWeight = FontWeight.Black,
                     modifier = Modifier
                         .padding(horizontal = 8.dp)
+                        .semantics {
+                            liveRegion = LiveRegionMode.Polite
+                            contentDescription = splitCountSemanticDesc
+                            stateDescription = "${uiState.splitCount}"
+                        }
                         .testTag("split_count_display")
                 )
 
@@ -2364,6 +2588,7 @@ private fun SeniorTippyLayout(
                     ttsManager.speak(spokenReadout, uiState.currentLanguage)
                 }
                 .semantics(mergeDescendants = true) {
+                    liveRegion = LiveRegionMode.Polite
                     contentDescription = "$spokenReadout $ttsHint"
                 },
             shape = RoundedCornerShape(32.dp),
@@ -2604,6 +2829,7 @@ private fun SeniorTippyLayout(
                         }
                     }
 
+                    val seniorRoundDownDisabled = stringResource(R.string.a11y_round_down_disabled)
                     Button(
                         onClick = {
                             triggerHaptic()
@@ -2620,6 +2846,11 @@ private fun SeniorTippyLayout(
                         modifier = Modifier
                             .weight(1f)
                             .height(if (isLongText) 62.dp else 50.dp)
+                            .semantics {
+                                if (!uiState.isRoundDownEnabled) {
+                                    stateDescription = seniorRoundDownDisabled
+                                }
+                            }
                             .testTag("round_down_button")
                     ) {
                         Row(
@@ -2707,13 +2938,20 @@ private fun SeniorTippyLayout(
             border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
         ) {
             Column(modifier = Modifier.padding(20.dp)) {
+                val seniorBillFieldDesc = stringResource(
+                    R.string.a11y_bill_input_desc,
+                    uiState.selectedCurrency.getLocalizedLabel(uiState.currentLanguage),
+                    uiState.selectedCurrency.code
+                )
                 Text(
                     text = stringResource(R.string.bill_amount).uppercase(),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.Black,
                     letterSpacing = 1.sp,
-                    modifier = Modifier.padding(bottom = 10.dp)
+                    modifier = Modifier
+                        .padding(bottom = 10.dp)
+                        .semantics { heading() }
                 )
 
                 // High-Contrast Senior Outlined Text Field
@@ -2754,7 +2992,9 @@ private fun SeniorTippyLayout(
                                 style = MaterialTheme.typography.headlineMedium,
                                 color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.Black,
-                                modifier = Modifier.padding(start = 12.dp)
+                                modifier = Modifier
+                                    .padding(start = 12.dp)
+                                    .clearAndSetSemantics {}
                             )
                         }
                     },
@@ -2770,7 +3010,9 @@ private fun SeniorTippyLayout(
                                     style = MaterialTheme.typography.headlineMedium,
                                     color = MaterialTheme.colorScheme.primary,
                                     fontWeight = FontWeight.Black,
-                                    modifier = Modifier.padding(end = 8.dp)
+                                    modifier = Modifier
+                                        .padding(end = 8.dp)
+                                        .clearAndSetSemantics {}
                                 )
                             }
                             if (uiState.billAmountInput.isNotEmpty()) {
@@ -2806,6 +3048,9 @@ private fun SeniorTippyLayout(
                     shape = RoundedCornerShape(20.dp),
                     modifier = Modifier
                         .fillMaxWidth()
+                        .semantics {
+                            contentDescription = seniorBillFieldDesc
+                        }
                         .testTag("senior_bill_input"),
                     singleLine = true
                 )
@@ -2870,13 +3115,16 @@ private fun SeniorTippyLayout(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontWeight = FontWeight.Black,
                 letterSpacing = 1.sp,
-                modifier = Modifier.padding(start = 4.dp, bottom = 8.dp),
+                modifier = Modifier
+                    .padding(start = 4.dp, bottom = 8.dp)
+                    .semantics { heading() },
                 maxLines = 1,
                 softWrap = true,
                 overflow = TextOverflow.Ellipsis
             )
 
             LazyRow(
+                modifier = Modifier.semantics { selectableGroup() },
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 contentPadding = PaddingValues(horizontal = 2.dp)
             ) {
@@ -2887,6 +3135,11 @@ private fun SeniorTippyLayout(
                     val rateText = if (standardRate > 0) "${(standardRate * 100).toInt()}%" else (rule?.getLocalizedStandardTip(context)?.takeIf { it.isNotBlank() } ?: "${(service.defaultStandardRate * 100).toInt()}%")
 
                     val serviceLabel = stringResource(service.nameRes)
+                    val seniorServiceStateDesc = if (isSelected) {
+                        stringResource(R.string.a11y_service_selected, rateText)
+                    } else {
+                        stringResource(R.string.a11y_service_unselected, rateText)
+                    }
                     Card(
                         modifier = Modifier
                             .width(if (isLongText) 130.dp else 120.dp)
@@ -2901,6 +3154,7 @@ private fun SeniorTippyLayout(
                             }
                             .semantics {
                                 selected = isSelected
+                                stateDescription = seniorServiceStateDesc
                             }
                             .testTag("senior_service_${service.id}"),
                         shape = RoundedCornerShape(22.dp),
@@ -2956,17 +3210,28 @@ private fun SeniorTippyLayout(
                                 else MaterialTheme.colorScheme.primaryContainer,
                                 border = BorderStroke(1.dp, if (isSelected) MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.4f) else MaterialTheme.colorScheme.primary)
                             ) {
-                                Text(
-                                    text = rateText.replace(' ', '\u00A0'),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = FontWeight.Black,
-                                    color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onPrimaryContainer,
-                                    textAlign = TextAlign.Center,
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
-                                    maxLines = 1,
-                                    softWrap = false,
-                                    overflow = TextOverflow.Ellipsis
-                                )
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.Center,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
+                                ) {
+                                    if (isSelected) {
+                                        AccessibilitySelectionBadge(
+                                            tint = MaterialTheme.colorScheme.onPrimary
+                                        )
+                                        Spacer(modifier = Modifier.width(4.dp))
+                                    }
+                                    Text(
+                                        text = rateText.replace(' ', '\u00A0'),
+                                        style = MaterialTheme.typography.labelMedium,
+                                        fontWeight = FontWeight.Black,
+                                        color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onPrimaryContainer,
+                                        textAlign = TextAlign.Center,
+                                        maxLines = 1,
+                                        softWrap = false,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
                             }
                         }
                     }
@@ -2981,6 +3246,10 @@ private fun SeniorTippyLayout(
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .accessibilityDiagonalPattern(
+                        enabled = isColorBlindAssistActive(),
+                        stripeColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
+                    )
                     .testTag("senior_cultural_note_card"),
                 shape = RoundedCornerShape(18.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
@@ -3111,7 +3380,9 @@ private fun SeniorSplitBillSection(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontWeight = FontWeight.Black,
                 letterSpacing = 1.sp,
-                modifier = Modifier.padding(bottom = 12.dp)
+                modifier = Modifier
+                    .padding(bottom = 12.dp)
+                    .semantics { heading() }
             )
 
             Row(
@@ -3143,7 +3414,11 @@ private fun SeniorSplitBillSection(
                 }
 
                 Column(
-                    horizontalAlignment = Alignment.CenterHorizontally
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier.semantics(mergeDescendants = true) {
+                        liveRegion = LiveRegionMode.Polite
+                        stateDescription = "${uiState.splitCount}"
+                    }
                 ) {
                     val countText = if (uiState.splitCount == 1) {
                         stringResource(R.string.senior_split_solo)
@@ -3241,7 +3516,12 @@ fun CountrySelectionView(
         }
     }
 
-    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+    val countryPaneTitle = stringResource(R.string.a11y_country_sheet_pane)
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxSize()
+            .semantics { paneTitle = countryPaneTitle }
+    ) {
         val useGrid = isTabletLayout || AdaptiveLayoutPolicy.isTwoPaneWidth(maxWidth.value)
         val isWideLandscape = AdaptiveLayoutPolicy.isTwoPaneWidth(maxWidth.value) && maxWidth > maxHeight
         val horizontalPadding by animateDpAsState(
@@ -3303,7 +3583,8 @@ fun CountrySelectionView(
                         color = MaterialTheme.colorScheme.onBackground,
                         maxLines = 1,
                         softWrap = true,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.semantics { heading() }
                     )
                     // Show full 192-matrix summary when idle; show live filtered match count during search
                     Text(
@@ -3456,6 +3737,11 @@ private fun CountrySelectionCard(
     val localizedCountry = country.getLocalizedCountry(currentLanguage)
     val localizedMatrix = country.getLocalizedMatrixName(currentLanguage)
 
+    val selectedStateText = if (isSelected) {
+        stringResource(R.string.a11y_tip_rate_selected)
+    } else {
+        stringResource(R.string.a11y_tip_rate_unselected)
+    }
     Surface(
         modifier = Modifier
             .fillMaxWidth()
@@ -3466,6 +3752,7 @@ private fun CountrySelectionCard(
             ) { onSelectCountry(country) }
             .semantics {
                 selected = isSelected
+                stateDescription = selectedStateText
             }
             .testTag("country_item_${country.iso}"),
         color = if (isSelected) MaterialTheme.colorScheme.primaryContainer

@@ -59,9 +59,14 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.selectableGroup
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -183,12 +188,14 @@ fun CountrySelectionBottomSheet(
             LocalConfiguration provides localizedContext.resources.configuration,
             LocalLayoutDirection provides layoutDir
         ) {
+        val countrySheetPaneTitle = stringResource(R.string.a11y_country_sheet_pane)
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .then(if (isTabletLayout) Modifier.fillMaxSize() else Modifier.navigationBarsPadding())
                 .padding(horizontal = 20.dp)
                 .padding(top = if (isTabletLayout) 20.dp else 0.dp, bottom = 16.dp)
+                .semantics { paneTitle = countrySheetPaneTitle }
         ) {
             // Header Row
             Row(
@@ -207,7 +214,8 @@ fun CountrySelectionBottomSheet(
                         text = stringResource(R.string.select_country_title),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Black,
-                        color = MaterialTheme.colorScheme.onSurface
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.semantics { heading() }
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
@@ -257,7 +265,8 @@ fun CountrySelectionBottomSheet(
                 ) {
                     Text(
                         text = CountryFlagHelper.getFlagEmoji(currentCountry.iso),
-                        style = MaterialTheme.typography.titleLarge.copy(fontSize = 28.sp)
+                        style = MaterialTheme.typography.titleLarge.copy(fontSize = 28.sp),
+                        modifier = Modifier.clearAndSetSemantics {}
                     )
                     val activeLocationAlign = rememberAnimatedRtlHorizontalAlignment()
                     Column(
@@ -375,7 +384,8 @@ fun CountrySelectionBottomSheet(
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .then(if (isTabletLayout) Modifier.weight(1f) else Modifier.height(380.dp)),
+                        .then(if (isTabletLayout) Modifier.weight(1f) else Modifier.height(380.dp))
+                        .semantics { selectableGroup() },
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                     contentPadding = PaddingValues(bottom = 12.dp)
                 ) {
@@ -384,6 +394,11 @@ fun CountrySelectionBottomSheet(
                         val localizedName = country.getLocalizedCountry(currentLanguage)
                         val flag = CountryFlagHelper.getFlagEmoji(country.iso)
                         val currency = country.getResolvedCurrency()
+                        val itemStateDesc = if (isSelected) {
+                            stringResource(R.string.a11y_tip_rate_selected)
+                        } else {
+                            stringResource(R.string.a11y_tip_rate_unselected)
+                        }
 
                         Card(
                             modifier = Modifier
@@ -396,6 +411,7 @@ fun CountrySelectionBottomSheet(
                                 }
                                 .semantics {
                                     selected = isSelected
+                                    stateDescription = itemStateDesc
                                 }
                                 .testTag("country_sheet_item_${country.iso}"),
                             colors = CardDefaults.cardColors(
@@ -431,7 +447,8 @@ fun CountrySelectionBottomSheet(
                                         Text(
                                             text = flag,
                                             style = MaterialTheme.typography.titleMedium.copy(fontSize = 24.sp),
-                                            textAlign = TextAlign.Center
+                                            textAlign = TextAlign.Center,
+                                            modifier = Modifier.clearAndSetSemantics {}
                                         )
                                     }
 

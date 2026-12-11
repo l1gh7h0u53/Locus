@@ -51,8 +51,11 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selectableGroup
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -125,7 +128,8 @@ fun CurrencyPickerDialog(
                     Text(
                         text = stringResource(R.string.global_currencies_title),
                         style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Black
+                        fontWeight = FontWeight.Black,
+                        modifier = Modifier.semantics { heading() }
                     )
                     Text(
                         text = stringResource(R.string.currencies_count, filteredCurrencies.size),
@@ -194,7 +198,8 @@ fun CurrencyPickerDialog(
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(380.dp),
+                        .height(380.dp)
+                        .semantics { selectableGroup() },
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     items(filteredCurrencies, key = { it.code }) { currency ->
@@ -203,6 +208,11 @@ fun CurrencyPickerDialog(
                         val mappings = mappingsByCode[currency.code] ?: emptyList()
                         val countriesPreview = mappings.joinToString(", ") {
                             GlobalExplorerLocalization.getLocalizedCountry(it.alpha2, currentLanguage, it.country)
+                        }
+                        val currencyStateDesc = if (isSelected) {
+                            stringResource(R.string.a11y_tip_rate_selected)
+                        } else {
+                            stringResource(R.string.a11y_tip_rate_unselected)
                         }
 
                         Card(
@@ -216,6 +226,7 @@ fun CurrencyPickerDialog(
                                 }
                                 .semantics {
                                     selected = isSelected
+                                    stateDescription = currencyStateDesc
                                 }
                                 .testTag("currency_item_${currency.code}"),
                             colors = CardDefaults.cardColors(
@@ -383,7 +394,9 @@ fun CurrencySelectorSection(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 0.6.sp,
-                    modifier = Modifier.animateRtlDirectionSlide()
+                    modifier = Modifier
+                        .animateRtlDirectionSlide()
+                        .semantics { heading() }
                 )
 
                 TextButton(
@@ -413,6 +426,7 @@ fun CurrencySelectorSection(
 
             // Popular Currency Carousel (Compact chips)
             LazyRow(
+                modifier = Modifier.semantics { selectableGroup() },
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 contentPadding = PaddingValues(horizontal = 1.dp, vertical = 2.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -436,6 +450,11 @@ fun CurrencySelectorSection(
                     val localizedLabel = currency.getLocalizedLabel(currentLanguage)
                     val selectedSuffix = if (isSelected) ", ${stringResource(R.string.selected_indicator)}" else ""
                     val currencyDesc = "${currency.code}, $localizedLabel (${currency.symbol})$selectedSuffix"
+                    val currencyStateDesc = if (isSelected) {
+                        stringResource(R.string.a11y_tip_rate_selected)
+                    } else {
+                        stringResource(R.string.a11y_tip_rate_unselected)
+                    }
                     Surface(
                         selected = isSelected,
                         onClick = { onSelectCurrency(currency) },
@@ -463,6 +482,7 @@ fun CurrencySelectorSection(
                             .testTag("currency_${currency.code}")
                             .semantics {
                                 contentDescription = currencyDesc
+                                stateDescription = currencyStateDesc
                             }
                     ) {
                         Row(

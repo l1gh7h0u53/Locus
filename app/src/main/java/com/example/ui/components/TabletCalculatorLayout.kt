@@ -77,10 +77,16 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.SoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.selectableGroup
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -103,10 +109,14 @@ import com.example.TippyViewModel
 import com.example.i18n.LanguageResolver
 import com.example.i18n.LocaleFormatter
 import com.example.i18n.getLocalizedCountry
+import com.example.i18n.getLocalizedLabel
 import com.example.i18n.getLocalizedMatrixName
 import com.example.shared.AdaptiveLayoutPolicy
 import com.example.shared.CurrencyConverter
 import com.example.shared.TabletTwoPanePosture
+import com.example.ui.accessibility.AccessibilitySelectionBadge
+import com.example.ui.accessibility.accessibilityDiagonalPattern
+import com.example.ui.accessibility.isColorBlindAssistActive
 
 /**
  * Resolved Android Dp layout geometry parameters mapped from shared [AdaptiveLayoutPolicy].
@@ -513,7 +523,8 @@ private fun TabletCulturalBreakdownCard(
                 ) {
                     Text(
                         text = flagEmoji,
-                        style = MaterialTheme.typography.titleLarge
+                        style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.clearAndSetSemantics {}
                     )
                     Text(
                         text = uiState.activeCountry.getLocalizedCountry(uiState.currentLanguage),
@@ -542,11 +553,20 @@ private fun TabletCulturalBreakdownCard(
             }
 
             // Cultural Advice Callout Box
+            val assistActive = isColorBlindAssistActive()
             Surface(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .accessibilityDiagonalPattern(
+                        enabled = assistActive,
+                        stripeColor = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.14f)
+                    ),
                 shape = RoundedCornerShape(16.dp),
                 color = MaterialTheme.colorScheme.tertiaryContainer,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.tertiary.copy(alpha = 0.4f))
+                border = BorderStroke(
+                    width = if (assistActive) 2.dp else 1.dp,
+                    color = MaterialTheme.colorScheme.tertiary.copy(alpha = if (assistActive) 0.7f else 0.4f)
+                )
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
@@ -596,6 +616,11 @@ private fun TabletCulturalBreakdownCard(
                         .fillMaxWidth()
                         .padding(horizontal = 14.dp, vertical = 10.dp)
                 ) {
+                    val converterToggleStateDesc = if (showConvertedCurrency) {
+                        stringResource(R.string.a11y_switch_on)
+                    } else {
+                        stringResource(R.string.a11y_switch_off)
+                    }
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -611,6 +636,9 @@ private fun TabletCulturalBreakdownCard(
                                     showConvertedCurrency = enabled
                                 }
                             )
+                            .semantics {
+                                stateDescription = converterToggleStateDesc
+                            }
                             .heightIn(min = 48.dp)
                             .testTag("tablet_currency_converter_toggle"),
                         verticalAlignment = Alignment.CenterVertically,
@@ -780,7 +808,9 @@ private fun TabletCulturalBreakdownCard(
                                 maxLines = 1,
                                 softWrap = false,
                                 overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.testTag("tablet_converted_total_text")
+                                modifier = Modifier
+                                    .semantics { liveRegion = LiveRegionMode.Polite }
+                                    .testTag("tablet_converted_total_text")
                             )
 
                             if (uiState.splitCount > 1) {
@@ -857,13 +887,20 @@ private fun TabletBillInputAndKeypadCard(
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
     ) {
         Column(modifier = Modifier.padding(cardPadding)) {
+            val tabletBillFieldDesc = stringResource(
+                R.string.a11y_bill_input_desc,
+                uiState.selectedCurrency.getLocalizedLabel(uiState.currentLanguage),
+                uiState.selectedCurrency.code
+            )
             Text(
                 text = stringResource(R.string.bill_amount).uppercase(),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontWeight = FontWeight.Black,
                 letterSpacing = 1.sp,
-                modifier = Modifier.padding(bottom = 10.dp)
+                modifier = Modifier
+                    .padding(bottom = 10.dp)
+                    .semantics { heading() }
             )
 
             OutlinedTextField(
@@ -898,7 +935,9 @@ private fun TabletBillInputAndKeypadCard(
                             style = MaterialTheme.typography.headlineMedium,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Black,
-                            modifier = Modifier.padding(start = 12.dp)
+                            modifier = Modifier
+                                .padding(start = 12.dp)
+                                .clearAndSetSemantics {}
                         )
                     }
                 },
@@ -914,7 +953,9 @@ private fun TabletBillInputAndKeypadCard(
                                 style = MaterialTheme.typography.headlineMedium,
                                 color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.Black,
-                                modifier = Modifier.padding(end = 8.dp)
+                                modifier = Modifier
+                                    .padding(end = 8.dp)
+                                    .clearAndSetSemantics {}
                             )
                         }
                         if (uiState.billAmountInput.isNotEmpty()) {
@@ -947,6 +988,9 @@ private fun TabletBillInputAndKeypadCard(
                 shape = RoundedCornerShape(20.dp),
                 modifier = Modifier
                     .fillMaxWidth()
+                    .semantics {
+                        contentDescription = tabletBillFieldDesc
+                    }
                     .testTag("bill_input_field"),
                 singleLine = true
             )
@@ -1009,6 +1053,7 @@ private fun TabletBillInputAndKeypadCard(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         rowDigits.forEach { digit ->
+                            val digitDesc = stringResource(R.string.a11y_keypad_digit_desc, digit)
                             TactileKeypadKey(
                                 containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.72f),
                                 pressedContainerColor = MaterialTheme.colorScheme.primaryContainer,
@@ -1017,6 +1062,7 @@ private fun TabletBillInputAndKeypadCard(
                                 keyHeight = keypadButtonHeight,
                                 modifier = Modifier
                                     .weight(1f)
+                                    .semantics { contentDescription = digitDesc }
                                     .testTag("keypad_digit_$digit"),
                                 onClick = {
                                     val next = appendKeypadDigit(uiState.billAmountInput, digit)
@@ -1044,6 +1090,7 @@ private fun TabletBillInputAndKeypadCard(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
+                    val decimalDesc = stringResource(R.string.a11y_keypad_decimal_desc)
                     TactileKeypadKey(
                         containerColor = MaterialTheme.colorScheme.secondaryContainer,
                         pressedContainerColor = MaterialTheme.colorScheme.primaryContainer,
@@ -1052,6 +1099,7 @@ private fun TabletBillInputAndKeypadCard(
                         keyHeight = keypadButtonHeight,
                         modifier = Modifier
                             .weight(1f)
+                            .semantics { contentDescription = decimalDesc }
                             .testTag("keypad_decimal"),
                         onClick = {
                             val next = appendKeypadDecimal(uiState.billAmountInput)
@@ -1071,6 +1119,7 @@ private fun TabletBillInputAndKeypadCard(
                         )
                     }
 
+                    val zeroDesc = stringResource(R.string.a11y_keypad_digit_desc, "0")
                     TactileKeypadKey(
                         containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.72f),
                         pressedContainerColor = MaterialTheme.colorScheme.primaryContainer,
@@ -1079,6 +1128,7 @@ private fun TabletBillInputAndKeypadCard(
                         keyHeight = keypadButtonHeight,
                         modifier = Modifier
                             .weight(1f)
+                            .semantics { contentDescription = zeroDesc }
                             .testTag("keypad_digit_0"),
                         onClick = {
                             val next = appendKeypadDigit(uiState.billAmountInput, "0")
@@ -1204,6 +1254,7 @@ private fun TabletServiceGridSection(
     val context = LocalContext.current
     val isLongText = LanguageResolver.isLongTextLanguage(uiState.currentLanguage)
 
+    val assistActive = isColorBlindAssistActive()
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -1221,7 +1272,9 @@ private fun TabletServiceGridSection(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontWeight = FontWeight.Black,
             letterSpacing = 1.sp,
-            modifier = Modifier.padding(start = 4.dp, bottom = 8.dp),
+            modifier = Modifier
+                .padding(start = 4.dp, bottom = 8.dp)
+                .semantics { heading() },
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -1254,6 +1307,7 @@ private fun TabletServiceGridSection(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .semantics { selectableGroup() }
                     .testTag("service_grid_cols_$columnCount"),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
@@ -1278,6 +1332,12 @@ private fun TabletServiceGridSection(
                                 label = "ServiceCardContent"
                             )
                             val serviceLabel = stringResource(service.nameRes)
+                            val standardTipLabel = rule.getLocalizedStandardTip(context)
+                            val serviceStateDesc = if (isSelected) {
+                                stringResource(R.string.a11y_service_selected, standardTipLabel)
+                            } else {
+                                stringResource(R.string.a11y_service_unselected, standardTipLabel)
+                            }
 
                             Card(
                                 modifier = Modifier
@@ -1288,12 +1348,15 @@ private fun TabletServiceGridSection(
                                         role = Role.RadioButton,
                                         onClickLabel = serviceLabel
                                     ) { onSelectService(service) }
-                                    .semantics { selected = isSelected }
+                                    .semantics {
+                                        selected = isSelected
+                                        stateDescription = serviceStateDesc
+                                    }
                                     .testTag("service_${service.id}"),
                                 shape = RoundedCornerShape(20.dp),
                                 colors = CardDefaults.cardColors(containerColor = containerColor),
                                 border = BorderStroke(
-                                    width = if (isSelected) 2.dp else 1.dp,
+                                    width = if (isSelected && assistActive) 2.5.dp else if (isSelected) 2.dp else 1.dp,
                                     color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
                                 ),
                                 elevation = CardDefaults.cardElevation(defaultElevation = if (isSelected) 4.dp else 1.dp)
@@ -1333,15 +1396,24 @@ private fun TabletServiceGridSection(
                                         overflow = TextOverflow.Ellipsis
                                     )
 
-                                    Text(
-                                        text = rule.getLocalizedStandardTip(context),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = if (isSelected) contentColor.copy(alpha = 0.85f) else MaterialTheme.colorScheme.primary,
-                                        fontWeight = FontWeight.Black,
-                                        textAlign = TextAlign.Center,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.Center
+                                    ) {
+                                        if (isSelected) {
+                                            AccessibilitySelectionBadge(tint = contentColor)
+                                            Spacer(modifier = Modifier.width(4.dp))
+                                        }
+                                        Text(
+                                            text = standardTipLabel,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = if (isSelected) contentColor.copy(alpha = 0.9f) else MaterialTheme.colorScheme.primary,
+                                            fontWeight = FontWeight.Black,
+                                            textAlign = TextAlign.Center,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
                                 }
                             }
                         }

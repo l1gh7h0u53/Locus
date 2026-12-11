@@ -2,17 +2,21 @@ package com.example.preferences
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.example.ui.theme.ColorVisionMode
 
 /**
  * =========================================================================================
- * FEATURE: Persistent Theme Mode Override Storage (ThemePreferences)
+ * FEATURE: Persistent Theme Mode & Color Vision Override Storage (ThemePreferences)
  * =========================================================================================
  *
  * Description:
- * Manages [SharedPreferences] persistence for the user's explicit appearance choice:
- * - `null`: Follow Android device system theme (default).
- * - `false`: Always render Light Mode, even when the system is in Dark Mode.
- * - `true`: Always render Dark Mode, even when the system is in Light Mode.
+ * Manages [SharedPreferences] persistence for:
+ * 1. The user's explicit appearance choice:
+ *    - `null`: Follow Android device system theme (default).
+ *    - `false`: Always render Light Mode, even when the system is in Dark Mode.
+ *    - `true`: Always render Dark Mode, even when the system is in Light Mode.
+ * 2. The active [ColorVisionMode] accessibility palette (Standard, Red-Green Safe,
+ *    Blue-Yellow Safe, Monochrome High-Contrast).
  *
  * Dependencies:
  * - [android.content.SharedPreferences]: Private key-value storage.
@@ -51,9 +55,29 @@ class ThemePreferences(context: Context) {
         prefs.edit().putString(KEY_THEME_MODE, value).apply()
     }
 
+    /**
+     * Retrieves the persisted [ColorVisionMode], defaulting to [ColorVisionMode.STANDARD].
+     *
+     * @return Persisted [ColorVisionMode] accessibility palette.
+     */
+    fun getColorVisionMode(): ColorVisionMode {
+        val raw = prefs.getString(KEY_COLOR_VISION_MODE, ColorVisionMode.STANDARD.storageKey)
+        return ColorVisionMode.fromStorageKey(raw)
+    }
+
+    /**
+     * Persists the selected [ColorVisionMode] accessibility palette.
+     *
+     * @param mode Target [ColorVisionMode].
+     */
+    fun setColorVisionMode(mode: ColorVisionMode) {
+        prefs.edit().putString(KEY_COLOR_VISION_MODE, mode.storageKey).apply()
+    }
+
     companion object {
         private const val PREFS_NAME = "locus_theme_prefs"
         private const val KEY_THEME_MODE = "pref_theme_mode"
+        private const val KEY_COLOR_VISION_MODE = "pref_color_vision_mode"
         private const val MODE_SYSTEM = "system"
         private const val MODE_LIGHT = "light"
         private const val MODE_DARK = "dark"

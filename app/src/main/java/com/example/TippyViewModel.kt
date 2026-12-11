@@ -8,6 +8,7 @@ import com.example.i18n.LanguageResolver
 import com.example.preferences.ThemePreferences
 import com.example.shared.CurrencyConverter
 import com.example.shared.TipCalculator
+import com.example.ui.theme.ColorVisionMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -65,6 +66,7 @@ data class TippyUiState(
     val splitCount: Int = 1,
     val isSeniorMode: Boolean = false,
     val isDarkMode: Boolean? = null, // null means follow system theme
+    val colorVisionMode: ColorVisionMode = ColorVisionMode.STANDARD,
     val tipAmount: Double = 0.00,
     val totalBill: Double = 0.00,
     val sharePerPerson: Double = 0.00,
@@ -126,6 +128,7 @@ class TippyViewModel : ViewModel() {
 
     private var appContext: Context? = null
     private var hasExplicitThemeInMemory = false
+    private var hasExplicitColorVisionInMemory = false
 
     init {
         // Initialize with default country rates and home locale currency
@@ -218,10 +221,14 @@ class TippyViewModel : ViewModel() {
     fun initTheme(context: Context) {
         val resolvedAppContext = context.applicationContext
         appContext = resolvedAppContext
-        if (hasExplicitThemeInMemory) return
-        val persisted = ThemePreferences(resolvedAppContext).getThemeModeOverride()
-        if (_uiState.value.isDarkMode != persisted) {
-            _uiState.value = _uiState.value.copy(isDarkMode = persisted)
+        val themePrefs = ThemePreferences(resolvedAppContext)
+        val persistedTheme = if (hasExplicitThemeInMemory) _uiState.value.isDarkMode else themePrefs.getThemeModeOverride()
+        val persistedVision = if (hasExplicitColorVisionInMemory) _uiState.value.colorVisionMode else themePrefs.getColorVisionMode()
+        if (_uiState.value.isDarkMode != persistedTheme || _uiState.value.colorVisionMode != persistedVision) {
+            _uiState.value = _uiState.value.copy(
+                isDarkMode = persistedTheme,
+                colorVisionMode = persistedVision
+            )
         }
     }
 
@@ -486,6 +493,31 @@ class TippyViewModel : ViewModel() {
         hasExplicitThemeInMemory = true
         ThemePreferences(context.applicationContext).setThemeModeOverride(dark)
         _uiState.value = _uiState.value.copy(isDarkMode = dark)
+    }
+
+    /**
+     * Updates the active [ColorVisionMode] accessibility palette in memory and persists it
+     * if an application context has been initialized.
+     *
+     * @param mode Target [ColorVisionMode].
+     */
+    fun setColorVisionMode(mode: ColorVisionMode) {
+        hasExplicitColorVisionInMemory = true
+        _uiState.value = _uiState.value.copy(colorVisionMode = mode)
+        appContext?.let { ThemePreferences(it).setColorVisionMode(mode) }
+    }
+
+    /**
+     * Updates and persists the selected [ColorVisionMode] accessibility palette in [ThemePreferences].
+     *
+     * @param context Android context used to persist the selection.
+     * @param mode Target [ColorVisionMode].
+     */
+    fun setColorVisionMode(context: Context, mode: ColorVisionMode) {
+        appContext = context.applicationContext
+        hasExplicitColorVisionInMemory = true
+        ThemePreferences(context.applicationContext).setColorVisionMode(mode)
+        _uiState.value = _uiState.value.copy(colorVisionMode = mode)
     }
 
     /**

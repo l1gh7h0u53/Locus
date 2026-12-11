@@ -19,6 +19,12 @@ import androidx.compose.ui.platform.LocalContext
  */
 val LocalDarkTheme = compositionLocalOf { false }
 
+/**
+ * CompositionLocal exposing the active [ColorVisionMode] so cards, chips, and callouts can render
+ * supplementary non-color patterns, bolder strokes, and check icons.
+ */
+val LocalColorVisionMode = compositionLocalOf { ColorVisionMode.STANDARD }
+
 // Standard light color scheme (Expressive)
 private val LightColorScheme = lightColorScheme(
     primary = PrimaryLight,
@@ -69,6 +75,175 @@ private val DarkColorScheme = darkColorScheme(
     onSurfaceVariant = OnSurfaceVariantDark,
     outline = OutlineDark,
     outlineVariant = OutlineVariantDark
+)
+
+// Red-Green Safe (Protanopia / Deuteranopia) Light & Dark
+private val RedGreenLightColorScheme = lightColorScheme(
+    primary = RedGreenPrimaryLight,
+    onPrimary = RedGreenOnPrimaryLight,
+    primaryContainer = RedGreenPrimaryContainerLight,
+    onPrimaryContainer = RedGreenOnPrimaryContainerLight,
+    secondary = RedGreenSecondaryLight,
+    onSecondary = RedGreenOnSecondaryLight,
+    secondaryContainer = RedGreenSecondaryContainerLight,
+    onSecondaryContainer = RedGreenOnSecondaryContainerLight,
+    tertiary = RedGreenTertiaryLight,
+    onTertiary = RedGreenOnTertiaryLight,
+    tertiaryContainer = RedGreenTertiaryContainerLight,
+    onTertiaryContainer = RedGreenOnTertiaryContainerLight,
+    error = RedGreenErrorLight,
+    onError = RedGreenOnSecondaryLight,
+    errorContainer = RedGreenErrorContainerLight,
+    onErrorContainer = RedGreenOnSecondaryContainerLight,
+    background = BackgroundLight,
+    surface = SurfaceLight,
+    surfaceVariant = SurfaceContainerLight,
+    surfaceContainer = SurfaceContainerLight,
+    surfaceContainerHigh = SurfaceContainerHighLight,
+    onBackground = OnBackgroundLight,
+    onSurface = OnSurfaceLight,
+    onSurfaceVariant = OnSurfaceVariantLight,
+    outline = OutlineLight,
+    outlineVariant = OutlineVariantLight
+)
+
+private val RedGreenDarkColorScheme = darkColorScheme(
+    primary = RedGreenPrimaryDark,
+    onPrimary = RedGreenOnPrimaryDark,
+    primaryContainer = RedGreenPrimaryContainerDark,
+    onPrimaryContainer = RedGreenOnPrimaryContainerDark,
+    secondary = RedGreenSecondaryDark,
+    onSecondary = RedGreenOnSecondaryDark,
+    secondaryContainer = RedGreenSecondaryContainerDark,
+    onSecondaryContainer = RedGreenOnSecondaryContainerDark,
+    tertiary = RedGreenTertiaryDark,
+    onTertiary = RedGreenOnTertiaryDark,
+    tertiaryContainer = RedGreenTertiaryContainerDark,
+    onTertiaryContainer = RedGreenOnTertiaryContainerDark,
+    error = RedGreenSecondaryDark,
+    onError = RedGreenOnSecondaryDark,
+    errorContainer = RedGreenSecondaryContainerDark,
+    onErrorContainer = RedGreenOnSecondaryContainerDark,
+    background = RedGreenBackgroundDark,
+    surface = RedGreenSurfaceDark,
+    surfaceVariant = RedGreenSurfaceContainerDark,
+    surfaceContainer = RedGreenSurfaceContainerDark,
+    surfaceContainerHigh = RedGreenSurfaceContainerHighDark,
+    onBackground = OnBackgroundDark,
+    onSurface = OnSurfaceDark,
+    onSurfaceVariant = OnSurfaceVariantDark,
+    outline = OutlineDark,
+    outlineVariant = OutlineVariantDark
+)
+
+// Blue-Yellow Safe (Tritanopia) Light & Dark
+private val BlueYellowLightColorScheme = lightColorScheme(
+    primary = BlueYellowPrimaryLight,
+    onPrimary = BlueYellowOnPrimaryLight,
+    primaryContainer = BlueYellowPrimaryContainerLight,
+    onPrimaryContainer = BlueYellowOnPrimaryContainerLight,
+    secondary = BlueYellowSecondaryLight,
+    onSecondary = BlueYellowOnSecondaryLight,
+    secondaryContainer = BlueYellowSecondaryContainerLight,
+    onSecondaryContainer = BlueYellowOnSecondaryContainerLight,
+    tertiary = BlueYellowTertiaryLight,
+    onTertiary = BlueYellowOnTertiaryLight,
+    tertiaryContainer = BlueYellowTertiaryContainerLight,
+    onTertiaryContainer = BlueYellowOnTertiaryContainerLight,
+    background = BackgroundLight,
+    surface = SurfaceLight,
+    surfaceVariant = SurfaceContainerLight,
+    surfaceContainer = SurfaceContainerLight,
+    surfaceContainerHigh = SurfaceContainerHighLight,
+    onBackground = OnBackgroundLight,
+    onSurface = OnSurfaceLight,
+    onSurfaceVariant = OnSurfaceVariantLight,
+    outline = OutlineLight,
+    outlineVariant = OutlineVariantLight
+)
+
+private val BlueYellowDarkColorScheme = darkColorScheme(
+    primary = BlueYellowPrimaryDark,
+    onPrimary = BlueYellowOnPrimaryDark,
+    primaryContainer = BlueYellowPrimaryContainerDark,
+    onPrimaryContainer = BlueYellowOnPrimaryContainerDark,
+    secondary = BlueYellowSecondaryDark,
+    onSecondary = BlueYellowOnSecondaryDark,
+    secondaryContainer = BlueYellowSecondaryContainerDark,
+    onSecondaryContainer = BlueYellowOnSecondaryContainerDark,
+    tertiary = BlueYellowTertiaryDark,
+    onTertiary = BlueYellowOnTertiaryDark,
+    tertiaryContainer = BlueYellowTertiaryContainerDark,
+    onTertiaryContainer = BlueYellowOnTertiaryContainerDark,
+    background = BlueYellowBackgroundDark,
+    surface = BlueYellowSurfaceDark,
+    surfaceVariant = BlueYellowSurfaceContainerDark,
+    surfaceContainer = BlueYellowSurfaceContainerDark,
+    surfaceContainerHigh = BlueYellowSurfaceContainerHighDark,
+    onBackground = OnBackgroundDark,
+    onSurface = OnSurfaceDark,
+    onSurfaceVariant = OnSurfaceVariantDark,
+    outline = OutlineDark,
+    outlineVariant = OutlineVariantDark
+)
+
+// Monochrome High Contrast (Achromatopsia) Light & Dark
+private val MonochromeLightColorScheme = lightColorScheme(
+    primary = MonoPrimaryLight,
+    onPrimary = MonoOnPrimaryLight,
+    primaryContainer = MonoPrimaryContainerLight,
+    onPrimaryContainer = MonoOnPrimaryContainerLight,
+    secondary = MonoSecondaryLight,
+    onSecondary = MonoOnSecondaryLight,
+    secondaryContainer = MonoSecondaryContainerLight,
+    onSecondaryContainer = MonoOnSecondaryContainerLight,
+    tertiary = MonoSecondaryLight,
+    onTertiary = MonoOnSecondaryLight,
+    tertiaryContainer = MonoSecondaryContainerLight,
+    onTertiaryContainer = MonoOnSecondaryContainerLight,
+    error = MonoPrimaryLight,
+    onError = MonoOnPrimaryLight,
+    errorContainer = MonoPrimaryContainerLight,
+    onErrorContainer = MonoOnPrimaryContainerLight,
+    background = MonoBackgroundLight,
+    surface = MonoSurfaceLight,
+    surfaceVariant = MonoSurfaceContainerLight,
+    surfaceContainer = MonoSurfaceContainerLight,
+    surfaceContainerHigh = MonoSurfaceContainerHighLight,
+    onBackground = MonoPrimaryLight,
+    onSurface = MonoPrimaryLight,
+    onSurfaceVariant = MonoSecondaryLight,
+    outline = MonoOutlineLight,
+    outlineVariant = MonoPrimaryContainerLight
+)
+
+private val MonochromeDarkColorScheme = darkColorScheme(
+    primary = MonoPrimaryDark,
+    onPrimary = MonoOnPrimaryDark,
+    primaryContainer = MonoPrimaryContainerDark,
+    onPrimaryContainer = MonoOnPrimaryContainerDark,
+    secondary = MonoSecondaryDark,
+    onSecondary = MonoOnSecondaryDark,
+    secondaryContainer = MonoSecondaryContainerDark,
+    onSecondaryContainer = MonoOnSecondaryContainerDark,
+    tertiary = MonoSecondaryDark,
+    onTertiary = MonoOnSecondaryDark,
+    tertiaryContainer = MonoSecondaryContainerDark,
+    onTertiaryContainer = MonoOnSecondaryContainerDark,
+    error = MonoPrimaryDark,
+    onError = MonoOnPrimaryDark,
+    errorContainer = MonoPrimaryContainerDark,
+    onErrorContainer = MonoOnPrimaryContainerDark,
+    background = MonoBackgroundDark,
+    surface = MonoSurfaceDark,
+    surfaceVariant = MonoSurfaceContainerDark,
+    surfaceContainer = MonoSurfaceContainerDark,
+    surfaceContainerHigh = MonoSurfaceContainerHighDark,
+    onBackground = MonoPrimaryDark,
+    onSurface = MonoPrimaryDark,
+    onSurfaceVariant = MonoSecondaryDark,
+    outline = MonoOutlineDark,
+    outlineVariant = MonoPrimaryContainerDark
 )
 
 // Senior High Contrast Light (Expressive Senior Mode)
@@ -138,9 +313,11 @@ private fun androidx.compose.ui.graphics.Color.darken(factor: Float = 0.7f): and
  *
  * Description:
  * Central Material 3 theming composable applying colors, typography, and elevation scales.
- * Dynamically switches between four distinct color palettes:
- * 1. Senior High-Contrast Dark: Pure black background with stark white and vibrant accent colors.
- * 2. Senior High-Contrast Light: High-contrast black text on pure white surfaces.
+ * Resolves theme colors in priority order:
+ * 1. Color-Vision-Deficiency Palettes ([ColorVisionMode.RED_GREEN_SAFE],
+ *    [ColorVisionMode.BLUE_YELLOW_SAFE], [ColorVisionMode.MONOCHROME_HIGH_CONTRAST]), bypassing
+ *    dynamic wallpaper extraction so safe chromatic pairs remain preserved in Light and Dark modes.
+ * 2. Senior High-Contrast Dark/Light: Pure black/white surfaces with stark AAA contrast.
  * 3. Dynamic M3 (Android 12+ / API 31+): Monet system wallpaper-extracted dynamic palette.
  * 4. Expressive M3 Static Fallback: Hand-tuned light and dark palettes with optimal tonal contrast.
  *
@@ -151,6 +328,7 @@ private fun androidx.compose.ui.graphics.Color.darken(factor: Float = 0.7f): and
  * @param darkTheme Whether dark theme should be rendered (defaults to system setting).
  * @param isSeniorMode Accessibility flag activating enlarged fonts and high-contrast colors.
  * @param dynamicColor Whether Android 12+ dynamic wallpaper color should be preferred.
+ * @param colorVisionMode Active color-blindness accessibility palette selection.
  * @param content Composable UI tree wrapped within this theme.
  * =========================================================================================
  */
@@ -159,9 +337,19 @@ fun TippyTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     isSeniorMode: Boolean = false,
     dynamicColor: Boolean = true,
+    colorVisionMode: ColorVisionMode = ColorVisionMode.STANDARD,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
+        colorVisionMode == ColorVisionMode.RED_GREEN_SAFE -> {
+            if (darkTheme) RedGreenDarkColorScheme else RedGreenLightColorScheme
+        }
+        colorVisionMode == ColorVisionMode.BLUE_YELLOW_SAFE -> {
+            if (darkTheme) BlueYellowDarkColorScheme else BlueYellowLightColorScheme
+        }
+        colorVisionMode == ColorVisionMode.MONOCHROME_HIGH_CONTRAST -> {
+            if (darkTheme) MonochromeDarkColorScheme else MonochromeLightColorScheme
+        }
         isSeniorMode -> {
             if (darkTheme) SeniorDarkColorScheme else SeniorLightColorScheme
         }
@@ -219,7 +407,10 @@ fun TippyTheme(
         Typography
     }
 
-    CompositionLocalProvider(LocalDarkTheme provides darkTheme) {
+    CompositionLocalProvider(
+        LocalDarkTheme provides darkTheme,
+        LocalColorVisionMode provides colorVisionMode
+    ) {
         MaterialTheme(
             colorScheme = colorScheme,
             typography = chosenTypography,

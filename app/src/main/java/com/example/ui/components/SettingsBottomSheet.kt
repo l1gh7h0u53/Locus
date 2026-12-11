@@ -36,6 +36,7 @@ import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -75,8 +76,13 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.selectableGroup
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -87,6 +93,17 @@ import com.example.R
 import com.example.history.SavePromptMode
 import com.example.i18n.LanguageResolver
 import com.example.i18n.LocaleContextWrapper
+import com.example.ui.accessibility.AccessibilitySelectionBadge
+import com.example.ui.accessibility.isColorBlindAssistActive
+import com.example.ui.theme.BlueYellowPrimaryLight
+import com.example.ui.theme.BlueYellowSecondaryLight
+import com.example.ui.theme.ColorVisionMode
+import com.example.ui.theme.MonoPrimaryLight
+import com.example.ui.theme.MonoSecondaryLight
+import com.example.ui.theme.PrimaryLight
+import com.example.ui.theme.RedGreenPrimaryLight
+import com.example.ui.theme.RedGreenSecondaryLight
+import com.example.ui.theme.SecondaryLight
 
 /**
  * =========================================================================================
@@ -148,7 +165,9 @@ fun SettingsBottomSheet(
     onEasterEggUnlocked: () -> Unit = {},
     isTabletLayout: Boolean = false,
     isForceRtl: Boolean = false,
-    onToggleForceRtl: () -> Unit = {}
+    onToggleForceRtl: () -> Unit = {},
+    colorVisionMode: ColorVisionMode = ColorVisionMode.STANDARD,
+    onSelectColorVisionMode: (ColorVisionMode) -> Unit = {}
 ) {
     var themeTapCount by remember { mutableIntStateOf(0) }
     val baseContext = LocalContext.current
@@ -178,6 +197,7 @@ fun SettingsBottomSheet(
             LocalConfiguration provides localizedContext.resources.configuration,
             LocalLayoutDirection provides layoutDir
         ) {
+        val settingsPaneTitle = stringResource(R.string.a11y_settings_sheet_pane)
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -186,6 +206,7 @@ fun SettingsBottomSheet(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp)
                 .padding(bottom = if (isTabletLayout) 24.dp else 32.dp)
+                .semantics { paneTitle = settingsPaneTitle }
                 .testTag("settings_sheet"),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -234,7 +255,8 @@ fun SettingsBottomSheet(
                             text = stringResource(R.string.settings_title),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.semantics { heading() }
                         )
                     }
                 }
@@ -338,22 +360,38 @@ fun SettingsBottomSheet(
                     Spacer(modifier = Modifier.height(14.dp))
 
                     // 3-Option Theme Selector: System, Light, Dark
+                    val assistActive = isColorBlindAssistActive()
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .semantics { selectableGroup() },
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         // System Theme Option
                         val isSystemSelected = (themeMode == null)
+                        val systemLabel = stringResource(R.string.settings_theme_system)
+                        val selectedStateText = stringResource(R.string.a11y_tip_rate_selected)
+                        val unselectedStateText = stringResource(R.string.a11y_tip_rate_unselected)
                         Surface(
                             selected = isSystemSelected,
                             onClick = { onSelectThemeMode(null) },
                             shape = CircleShape,
                             color = if (isSystemSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
                             contentColor = if (isSystemSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
-                            border = if (isSystemSelected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+                            border = if (isSystemSelected) {
+                                if (assistActive) BorderStroke(2.dp, MaterialTheme.colorScheme.onPrimary) else null
+                            } else {
+                                BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                            },
                             modifier = Modifier
                                 .weight(1f)
-                                .height(44.dp)
+                                .height(48.dp)
+                                .semantics {
+                                    role = Role.RadioButton
+                                    selected = isSystemSelected
+                                    stateDescription = if (isSystemSelected) selectedStateText else unselectedStateText
+                                    contentDescription = systemLabel
+                                }
                                 .testTag("theme_system_button")
                         ) {
                             Row(
@@ -370,7 +408,7 @@ fun SettingsBottomSheet(
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
-                                    text = stringResource(R.string.settings_theme_system),
+                                    text = systemLabel,
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = if (isSystemSelected) FontWeight.Bold else FontWeight.Medium,
                                     maxLines = 1,
@@ -381,16 +419,27 @@ fun SettingsBottomSheet(
 
                         // Light Theme Option
                         val isLightSelected = (themeMode == false)
+                        val lightLabel = stringResource(R.string.settings_theme_light)
                         Surface(
                             selected = isLightSelected,
                             onClick = { onSelectThemeMode(false) },
                             shape = CircleShape,
                             color = if (isLightSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
                             contentColor = if (isLightSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
-                            border = if (isLightSelected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+                            border = if (isLightSelected) {
+                                if (assistActive) BorderStroke(2.dp, MaterialTheme.colorScheme.onPrimary) else null
+                            } else {
+                                BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                            },
                             modifier = Modifier
                                 .weight(1f)
-                                .height(44.dp)
+                                .height(48.dp)
+                                .semantics {
+                                    role = Role.RadioButton
+                                    selected = isLightSelected
+                                    stateDescription = if (isLightSelected) selectedStateText else unselectedStateText
+                                    contentDescription = lightLabel
+                                }
                                 .testTag("theme_light_button")
                         ) {
                             Row(
@@ -407,7 +456,7 @@ fun SettingsBottomSheet(
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
-                                    text = stringResource(R.string.settings_theme_light),
+                                    text = lightLabel,
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = if (isLightSelected) FontWeight.Bold else FontWeight.Medium,
                                     maxLines = 1,
@@ -418,16 +467,27 @@ fun SettingsBottomSheet(
 
                         // Dark Theme Option
                         val isDarkSelected = (themeMode == true)
+                        val darkLabel = stringResource(R.string.settings_theme_dark)
                         Surface(
                             selected = isDarkSelected,
                             onClick = { onSelectThemeMode(true) },
                             shape = CircleShape,
                             color = if (isDarkSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
                             contentColor = if (isDarkSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
-                            border = if (isDarkSelected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+                            border = if (isDarkSelected) {
+                                if (assistActive) BorderStroke(2.dp, MaterialTheme.colorScheme.onPrimary) else null
+                            } else {
+                                BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                            },
                             modifier = Modifier
                                 .weight(1f)
-                                .height(44.dp)
+                                .height(48.dp)
+                                .semantics {
+                                    role = Role.RadioButton
+                                    selected = isDarkSelected
+                                    stateDescription = if (isDarkSelected) selectedStateText else unselectedStateText
+                                    contentDescription = darkLabel
+                                }
                                 .testTag("theme_dark_button")
                                 .testTag("dark_mode_toggle")
                         ) {
@@ -445,7 +505,7 @@ fun SettingsBottomSheet(
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
-                                    text = stringResource(R.string.settings_theme_dark),
+                                    text = darkLabel,
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = if (isDarkSelected) FontWeight.Bold else FontWeight.Medium,
                                     maxLines = 1,
@@ -547,11 +607,16 @@ fun SettingsBottomSheet(
             Spacer(modifier = Modifier.height(8.dp))
 
             // Senior Mode Toggle Tile
+            val seniorTitle = stringResource(R.string.settings_senior_mode_title)
+            val seniorDesc = stringResource(R.string.settings_senior_mode_desc)
+            val switchOnText = stringResource(R.string.a11y_switch_on)
+            val switchOffText = stringResource(R.string.a11y_switch_off)
             SettingsTileCard(
                 icon = Icons.Default.Accessibility,
                 iconTint = MaterialTheme.colorScheme.primary,
-                title = stringResource(R.string.settings_senior_mode_title),
-                subtitle = stringResource(R.string.settings_senior_mode_desc),
+                title = seniorTitle,
+                subtitle = seniorDesc,
+                isToggleRow = true,
                 trailingContent = {
                     Switch(
                         checked = isSeniorMode,
@@ -560,7 +625,12 @@ fun SettingsBottomSheet(
                             checkedThumbColor = MaterialTheme.colorScheme.primary,
                             checkedTrackColor = MaterialTheme.colorScheme.primaryContainer
                         ),
-                        modifier = Modifier.testTag("settings_senior_mode_toggle")
+                        modifier = Modifier
+                            .semantics {
+                                contentDescription = "$seniorTitle, $seniorDesc"
+                                stateDescription = if (isSeniorMode) switchOnText else switchOffText
+                            }
+                            .testTag("settings_senior_mode_toggle")
                     )
                 },
                 onClick = onToggleSeniorMode
@@ -706,6 +776,14 @@ fun SettingsBottomSheet(
 
             Spacer(modifier = Modifier.height(10.dp))
 
+            // Color Vision Accessibility Palette Selector Card
+            ColorVisionSelectorCard(
+                activeMode = colorVisionMode,
+                onSelectMode = onSelectColorVisionMode
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
             // Feature Tour Re-launch Tile
             SettingsTileCard(
                 icon = Icons.AutoMirrored.Filled.HelpOutline,
@@ -738,6 +816,8 @@ fun SettingsBottomSheet(
             SettingsSectionHeader(title = stringResource(R.string.settings_section_debug))
             Spacer(modifier = Modifier.height(8.dp))
 
+            val forceRtlTitle = stringResource(R.string.settings_force_rtl_title)
+            val forceRtlDesc = stringResource(R.string.settings_force_rtl_desc)
             SettingsTileCard(
                 icon = Icons.AutoMirrored.Filled.FormatTextdirectionRToL,
                 iconTint = if (isForceRtl) {
@@ -745,8 +825,9 @@ fun SettingsBottomSheet(
                 } else {
                     MaterialTheme.colorScheme.onSurfaceVariant
                 },
-                title = stringResource(R.string.settings_force_rtl_title),
-                subtitle = stringResource(R.string.settings_force_rtl_desc),
+                title = forceRtlTitle,
+                subtitle = forceRtlDesc,
+                isToggleRow = true,
                 trailingContent = {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -793,7 +874,12 @@ fun SettingsBottomSheet(
                                 checkedThumbColor = MaterialTheme.colorScheme.tertiary,
                                 checkedTrackColor = MaterialTheme.colorScheme.tertiaryContainer
                             ),
-                            modifier = Modifier.testTag("settings_force_rtl_toggle")
+                            modifier = Modifier
+                                .semantics {
+                                    contentDescription = "$forceRtlTitle, $forceRtlDesc"
+                                    stateDescription = if (isForceRtl) switchOnText else switchOffText
+                                }
+                                .testTag("settings_force_rtl_toggle")
                         )
                     }
                 },
@@ -840,6 +926,166 @@ fun SettingsBottomSheet(
     }
 }
 
+@Composable
+private fun ColorVisionSelectorCard(
+    activeMode: ColorVisionMode,
+    onSelectMode: (ColorVisionMode) -> Unit
+) {
+    val selectedState = stringResource(R.string.a11y_tip_rate_selected)
+    val unselectedState = stringResource(R.string.a11y_tip_rate_unselected)
+
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("settings_color_vision_card"),
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+        ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(MaterialTheme.colorScheme.secondaryContainer),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Visibility,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.secondary,
+                        modifier = Modifier.size(22.dp)
+                    )
+                }
+                val textAlign = rememberAnimatedRtlHorizontalAlignment()
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .animateRtlDirectionSlide(),
+                    horizontalAlignment = textAlign
+                ) {
+                    Text(
+                        text = stringResource(R.string.color_vision_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = stringResource(activeMode.descRes),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            val rows = ColorVisionMode.entries.chunked(2)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .semantics { selectableGroup() },
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                rows.forEach { rowModes ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        rowModes.forEach { mode ->
+                            val isSelected = activeMode == mode
+                            val title = stringResource(mode.titleRes)
+                            val desc = stringResource(mode.descRes)
+                            val (swatchPrimary, swatchSecondary) = when (mode) {
+                                ColorVisionMode.STANDARD -> PrimaryLight to SecondaryLight
+                                ColorVisionMode.RED_GREEN_SAFE -> RedGreenPrimaryLight to RedGreenSecondaryLight
+                                ColorVisionMode.BLUE_YELLOW_SAFE -> BlueYellowPrimaryLight to BlueYellowSecondaryLight
+                                ColorVisionMode.MONOCHROME_HIGH_CONTRAST -> MonoPrimaryLight to MonoSecondaryLight
+                            }
+
+                            Surface(
+                                selected = isSelected,
+                                onClick = { onSelectMode(mode) },
+                                shape = RoundedCornerShape(14.dp),
+                                color = if (isSelected) {
+                                    MaterialTheme.colorScheme.primaryContainer
+                                } else {
+                                    MaterialTheme.colorScheme.surface
+                                },
+                                contentColor = if (isSelected) {
+                                    MaterialTheme.colorScheme.onPrimaryContainer
+                                } else {
+                                    MaterialTheme.colorScheme.onSurface
+                                },
+                                border = BorderStroke(
+                                    width = if (isSelected) 2.5.dp else 1.dp,
+                                    color = if (isSelected) {
+                                        MaterialTheme.colorScheme.primary
+                                    } else {
+                                        MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
+                                    }
+                                ),
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .heightIn(min = 52.dp)
+                                    .semantics {
+                                        role = Role.RadioButton
+                                        selected = isSelected
+                                        stateDescription = if (isSelected) selectedState else unselectedState
+                                        contentDescription = "$title, $desc"
+                                    }
+                                    .testTag("color_vision_${mode.tagSuffix}")
+                            ) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 10.dp, vertical = 10.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                                        Box(
+                                            modifier = Modifier
+                                                .size(10.dp)
+                                                .clip(CircleShape)
+                                                .background(swatchPrimary)
+                                        )
+                                        Box(
+                                            modifier = Modifier
+                                                .size(10.dp)
+                                                .clip(CircleShape)
+                                                .background(swatchSecondary)
+                                        )
+                                    }
+                                    Text(
+                                        text = title,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    if (isSelected) {
+                                        AccessibilitySelectionBadge(
+                                            tint = MaterialTheme.colorScheme.primary
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 /**
  * Reusable Section Header for grouping settings categories.
  */
@@ -852,7 +1098,9 @@ private fun SettingsSectionHeader(title: String) {
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary,
             letterSpacing = 1.sp,
-            modifier = Modifier.animateRtlDirectionSlide()
+            modifier = Modifier
+                .animateRtlDirectionSlide()
+                .semantics { heading() }
         )
     }
 }
@@ -869,13 +1117,20 @@ private fun SettingsTileCard(
     trailingContent: @Composable () -> Unit,
     testTag: String? = null,
     animateIconMirror: Boolean = false,
+    isToggleRow: Boolean = false,
     onClick: () -> Unit
 ) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
-            .clickable(role = Role.Button, onClick = onClick),
+            .then(
+                if (isToggleRow) {
+                    Modifier
+                } else {
+                    Modifier.clickable(role = Role.Button, onClick = onClick)
+                }
+            ),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)

@@ -54,6 +54,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
@@ -129,11 +132,13 @@ fun TipHistorySheet(
             LocalConfiguration provides localizedContext.resources.configuration,
             LocalLayoutDirection provides layoutDir
         ) {
+        val historyPaneTitle = stringResource(R.string.a11y_history_sheet_pane)
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .then(if (isTabletLayout) Modifier.fillMaxSize() else Modifier.fillMaxHeight(0.85f))
                 .padding(horizontal = 20.dp, vertical = if (isTabletLayout) 20.dp else 8.dp)
+                .semantics { paneTitle = historyPaneTitle }
         ) {
             // Header Row
             Row(
@@ -172,7 +177,8 @@ fun TipHistorySheet(
                             text = stringResource(R.string.history_title),
                             style = if (isSeniorMode) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Black,
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.semantics { heading() }
                         )
                         Text(
                             text = if (historyList.size == 1) stringResource(R.string.history_entry_single)

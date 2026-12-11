@@ -38,6 +38,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -102,12 +106,14 @@ fun SaveTipDialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
+        val saveDialogPaneTitle = stringResource(R.string.a11y_save_dialog_pane)
         Box(
             modifier = Modifier
                 .fillMaxWidth(if (isSeniorMode) 0.94f else 0.90f)
                 .clip(RoundedCornerShape(if (isSeniorMode) 32.dp else 28.dp))
                 .background(MaterialTheme.colorScheme.surface)
                 .padding(if (isSeniorMode) 24.dp else 20.dp)
+                .semantics { paneTitle = saveDialogPaneTitle }
                 .testTag("save_tip_mask_dialog")
         ) {
             Column(
@@ -144,7 +150,9 @@ fun SaveTipDialog(
                     fontWeight = FontWeight.Black,
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.testTag("save_tip_dialog_title")
+                    modifier = Modifier
+                        .semantics { heading() }
+                        .testTag("save_tip_dialog_title")
                 )
 
                 Spacer(modifier = Modifier.height(6.dp))
@@ -275,6 +283,11 @@ fun SaveTipDialog(
                         )
                     }
 
+                    val switchStateDesc = if (currentPromptMode == SavePromptMode.ALWAYS) {
+                        stringResource(R.string.a11y_switch_on)
+                    } else {
+                        stringResource(R.string.a11y_switch_off)
+                    }
                     Switch(
                         checked = currentPromptMode == SavePromptMode.ALWAYS,
                         onCheckedChange = { checked ->
@@ -284,7 +297,9 @@ fun SaveTipDialog(
                             checkedThumbColor = MaterialTheme.colorScheme.primary,
                             checkedTrackColor = MaterialTheme.colorScheme.primaryContainer
                         ),
-                        modifier = Modifier.testTag("save_prompt_mode_switch")
+                        modifier = Modifier
+                            .semantics { stateDescription = switchStateDesc }
+                            .testTag("save_prompt_mode_switch")
                     )
                 }
 

@@ -9,6 +9,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.example.ui.components.animateRtlDirectionSlide
@@ -2570,5 +2571,250 @@ class ExampleRobolectricTest {
     )
     composeTestRule.onNodeWithTag("country_view_back_arrow", useUnmergedTree = true).performClick()
     assertTrue(backClicked)
+  }
+
+  @Test
+  fun `verify FoldStateAdapter converts pixel hinge bounds to dp safely`() {
+    val mapped = com.example.adaptive.FoldStateAdapter.toFoldingFeatureInfo(
+      orientation = com.example.shared.FoldOrientation.HORIZONTAL,
+      isSeparating = true,
+      isHalfOpened = true,
+      boundsLeftPx = 0,
+      boundsTopPx = 1140,
+      boundsWidthPx = 2019,
+      boundsHeightPx = 96,
+      density = 3.0f
+    )
+    assertEquals(com.example.shared.FoldOrientation.HORIZONTAL, mapped.orientation)
+    assertTrue(mapped.isSeparating)
+    assertTrue(mapped.isHalfOpened)
+    assertEquals(380f, mapped.boundsTopDp, 0.01f)
+    assertEquals(673f, mapped.boundsWidthDp, 0.01f)
+    assertEquals(32f, mapped.boundsHeightDp, 0.01f)
+
+    // Non-positive density safely falls back to 1f and negative pixel dims clamp to 0
+    val safeFallback = com.example.adaptive.FoldStateAdapter.toFoldingFeatureInfo(
+      orientation = com.example.shared.FoldOrientation.VERTICAL,
+      isSeparating = false,
+      isHalfOpened = true,
+      boundsLeftPx = 500,
+      boundsTopPx = 0,
+      boundsWidthPx = -10,
+      boundsHeightPx = 1000,
+      density = 0f
+    )
+    assertEquals(500f, safeFallback.boundsLeftDp, 0.01f)
+    assertEquals(0f, safeFallback.boundsWidthDp, 0.01f)
+  }
+
+  @Test
+  @Config(qualifiers = "w673dp-h841dp", sdk = [36])
+  fun `verify foldable Tabletop posture places readout above hinge and controls below without overlap`() {
+    val viewModel = TippyViewModel()
+    val tabletopFeature = com.example.shared.FoldingFeatureInfo(
+      orientation = com.example.shared.FoldOrientation.HORIZONTAL,
+      isSeparating = true,
+      isHalfOpened = true,
+      boundsLeftDp = 0f,
+      boundsTopDp = 380f,
+      boundsWidthDp = 673f,
+      boundsHeightDp = 32f
+    )
+
+    composeTestRule.setContent {
+      val uiState by viewModel.uiState.collectAsState()
+      TippyTheme(darkTheme = false, isSeniorMode = false) {
+        TippyMainHost(
+          uiState = uiState,
+          viewModel = viewModel,
+          currentDarkTheme = false,
+          foldingFeatureOverride = tabletopFeature
+        )
+      }
+    }
+    composeTestRule.waitForIdle()
+
+    composeTestRule.onNodeWithTag("foldable_tabletop_layout").assertExists()
+    val topPaneBounds = composeTestRule.onNodeWithTag("foldable_pane_top").fetchSemanticsNode().boundsInRoot
+    val hingeBounds = composeTestRule.onNodeWithTag("foldable_hinge_gap").fetchSemanticsNode().boundsInRoot
+    val bottomPaneBounds = composeTestRule.onNodeWithTag("foldable_pane_bottom").fetchSemanticsNode().boundsInRoot
+    val heroBounds = composeTestRule.onNodeWithTag("hero_total_bill_text", useUnmergedTree = true)
+      .fetchSemanticsNode().boundsInRoot
+    val billFieldBounds = composeTestRule.onNodeWithTag("bill_input_field", useUnmergedTree = true)
+      .fetchSemanticsNode().boundsInRoot
+    composeTestRule.onNodeWithTag("tip_slider_control", useUnmergedTree = true).assertExists()
+
+    assertTrue("Top pane must end above hinge gap", topPaneBounds.bottom <= hingeBounds.top + 1f)
+    assertTrue("Bottom pane must start below hinge gap", hingeBounds.bottom <= bottomPaneBounds.top + 1f)
+    assertTrue("Hero readout must live inside top pane", heroBounds.bottom <= topPaneBounds.bottom + 1f)
+    assertTrue("Bill input must live inside bottom pane", billFieldBounds.top >= bottomPaneBounds.top - 1f)
+  }
+
+  @Test
+  @Config(qualifiers = "w720dp-h640dp", sdk = [36])
+  fun `verify foldable Book posture places start and end panes on opposite sides in LTR and RTL`() {
+    val viewModel = TippyViewModel()
+    val bookFeature = com.example.shared.FoldingFeatureInfo(
+      orientation = com.example.shared.FoldOrientation.VERTICAL,
+      isSeparating = true,
+      isHalfOpened = true,
+      boundsLeftDp = 340f,
+      boundsTopDp = 0f,
+      boundsWidthDp = 24f,
+      boundsHeightDp = 640f
+    )
+
+    composeTestRule.setContent {
+      val uiState by viewModel.uiState.collectAsState()
+      TippyTheme(darkTheme = false, isSeniorMode = false) {
+        TippyMainHost(
+          uiState = uiState,
+          viewModel = viewModel,
+          currentDarkTheme = false,
+          foldingFeatureOverride = bookFeature
+        )
+      }
+    }
+    composeTestRule.waitForIdle()
+
+    // LTR: Start (readout) on physical left, Hinge in middle, End (controls) on physical right
+    composeTestRule.onNodeWithTag("foldable_book_layout").assertExists()
+    val startLtr = composeTestRule.onNodeWithTag("foldable_pane_start").fetchSemanticsNode().boundsInRoot
+    val gapLtr = composeTestRule.onNodeWithTag("foldable_hinge_gap").fetchSemanticsNode().boundsInRoot
+    val endLtr = composeTestRule.onNodeWithTag("foldable_pane_end").fetchSemanticsNode().boundsInRoot
+    assertTrue("LTR Start pane right <= hinge left", startLtr.right <= gapLtr.left + 1f)
+    assertTrue("LTR Hinge right <= End pane left", gapLtr.right <= endLtr.left + 1f)
+
+    // Switch to Force RTL -> Start (readout) mirrors to physical right, End (controls) to physical left
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    composeTestRule.runOnIdle { viewModel.toggleForceRtl(context) }
+    composeTestRule.waitForIdle()
+    val startRtl = composeTestRule.onNodeWithTag("foldable_pane_start").fetchSemanticsNode().boundsInRoot
+    val gapRtl = composeTestRule.onNodeWithTag("foldable_hinge_gap").fetchSemanticsNode().boundsInRoot
+    val endRtl = composeTestRule.onNodeWithTag("foldable_pane_end").fetchSemanticsNode().boundsInRoot
+    assertTrue("RTL End pane right <= hinge left", endRtl.right <= gapRtl.left + 1f)
+    assertTrue("RTL Hinge right <= Start pane left", gapRtl.right <= startRtl.left + 1f)
+    com.example.i18n.LanguagePreferences(context).setForceRtlEnabled(false)
+  }
+
+  @Test
+  fun `verify ColorVisionMode persistence, Settings selector, and light-dark polarity`() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val prefs = com.example.preferences.ThemePreferences(context)
+    com.example.ui.theme.ColorVisionMode.entries.forEach { mode ->
+      prefs.setColorVisionMode(mode)
+      assertEquals(mode, prefs.getColorVisionMode())
+    }
+    prefs.setColorVisionMode(com.example.ui.theme.ColorVisionMode.STANDARD)
+
+    val viewModel = TippyViewModel()
+    viewModel.initTheme(context)
+    val observedLuminances = mutableMapOf<Pair<com.example.ui.theme.ColorVisionMode, Boolean>, Float>()
+    val darkOverride = androidx.compose.runtime.mutableStateOf(false)
+
+    composeTestRule.setContent {
+      val uiState by viewModel.uiState.collectAsState()
+      TippyTheme(
+        darkTheme = darkOverride.value,
+        isSeniorMode = uiState.isSeniorMode,
+        colorVisionMode = uiState.colorVisionMode
+      ) {
+        observedLuminances[uiState.colorVisionMode to darkOverride.value] =
+          androidx.compose.material3.MaterialTheme.colorScheme.background.luminance()
+        TippyMainHost(
+          uiState = uiState,
+          viewModel = viewModel,
+          currentDarkTheme = darkOverride.value
+        )
+      }
+    }
+    composeTestRule.waitForIdle()
+
+    // Open Settings sheet and select each ColorVisionMode chip
+    composeTestRule.onNodeWithTag("settings_button").performClick()
+    composeTestRule.waitForIdle()
+
+    val modesToTest = listOf(
+      com.example.ui.theme.ColorVisionMode.RED_GREEN_SAFE,
+      com.example.ui.theme.ColorVisionMode.BLUE_YELLOW_SAFE,
+      com.example.ui.theme.ColorVisionMode.MONOCHROME_HIGH_CONTRAST
+    )
+    modesToTest.forEach { mode ->
+      val tag = "color_vision_${mode.tagSuffix}"
+      composeTestRule.onNodeWithTag(tag).performScrollTo().performClick()
+      composeTestRule.waitForIdle()
+      assertEquals(mode, viewModel.uiState.value.colorVisionMode)
+      assertTrue(
+        "Light background luminance must stay >= 0.5f for $mode",
+        (observedLuminances[mode to false] ?: 0f) >= 0.5f
+      )
+      darkOverride.value = true
+      composeTestRule.waitForIdle()
+      assertTrue(
+        "Dark background luminance must stay < 0.5f for $mode",
+        (observedLuminances[mode to true] ?: 1f) < 0.5f
+      )
+      darkOverride.value = false
+      composeTestRule.waitForIdle()
+    }
+  }
+
+  @Test
+  fun `verify TalkBack semantics expose headings, polite live regions, states, and unmerged actions`() {
+    val viewModel = TippyViewModel()
+    viewModel.updateBillAmount("")
+
+    composeTestRule.setContent {
+      val uiState by viewModel.uiState.collectAsState()
+      TippyTheme(darkTheme = false, isSeniorMode = false) {
+        TippyMainHost(
+          uiState = uiState,
+          viewModel = viewModel,
+          currentDarkTheme = false
+        )
+      }
+    }
+    composeTestRule.waitForIdle()
+
+    val context = ApplicationProvider.getApplicationContext<Context>()
+
+    // App title exposes Heading semantics
+    val headerTitleNode = composeTestRule.onNodeWithText(context.getString(R.string.app_name))
+      .fetchSemanticsNode()
+    assertTrue(
+      "Header title must have SemanticsProperties.Heading",
+      headerTitleNode.config.contains(androidx.compose.ui.semantics.SemanticsProperties.Heading)
+    )
+
+    // Hero summary readout exposes Polite live region while action buttons stay independent
+    val heroSummaryNode = composeTestRule.onNodeWithTag("hero_summary_readout").fetchSemanticsNode()
+    assertEquals(
+      androidx.compose.ui.semantics.LiveRegionMode.Polite,
+      heroSummaryNode.config[androidx.compose.ui.semantics.SemanticsProperties.LiveRegion]
+    )
+    composeTestRule.onNodeWithTag("round_up_button").assertExists()
+    composeTestRule.onNodeWithTag("round_down_button").assertExists()
+    composeTestRule.onNodeWithTag("share_summary_button").assertExists()
+
+    // Round down exposes disabled state description when bill is empty
+    val roundDownNode = composeTestRule.onNodeWithTag("round_down_button").fetchSemanticsNode()
+    assertEquals(
+      context.getString(R.string.a11y_round_down_disabled),
+      roundDownNode.config[androidx.compose.ui.semantics.SemanticsProperties.StateDescription]
+    )
+
+    // Active percent pill exposes Polite live region and slider exposes percentage stateDescription
+    val percentPillNode = composeTestRule.onNodeWithTag("active_percent_pill", useUnmergedTree = true)
+      .fetchSemanticsNode()
+    assertEquals(
+      androidx.compose.ui.semantics.LiveRegionMode.Polite,
+      percentPillNode.config[androidx.compose.ui.semantics.SemanticsProperties.LiveRegion]
+    )
+
+    val sliderNode = composeTestRule.onNodeWithTag("tip_slider_control").fetchSemanticsNode()
+    assertTrue(
+      "Slider must expose StateDescription for TalkBack",
+      sliderNode.config.contains(androidx.compose.ui.semantics.SemanticsProperties.StateDescription)
+    )
   }
 }

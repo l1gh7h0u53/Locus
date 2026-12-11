@@ -44,8 +44,12 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.selectableGroup
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -153,11 +157,13 @@ fun LanguageSelectionDialog(
             LocalConfiguration provides localizedContext.resources.configuration,
             LocalLayoutDirection provides dialogLayoutDir
         ) {
+        val languagePaneTitle = stringResource(R.string.a11y_language_dialog_pane)
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 24.dp, vertical = 24.dp)
                 .widthIn(max = 520.dp)
+                .semantics { paneTitle = languagePaneTitle }
                 .testTag("language_selection_dialog"),
             shape = RoundedCornerShape(28.dp),
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -177,7 +183,9 @@ fun LanguageSelectionDialog(
                         text = stringResource(R.string.select_language_title),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
-                        modifier = Modifier.animateRtlDirectionSlide()
+                        modifier = Modifier
+                            .animateRtlDirectionSlide()
+                            .semantics { heading() }
                     )
                     Text(
                         text = stringResource(R.string.languages_count_label, sortedLanguages.size),
@@ -267,6 +275,7 @@ fun LanguageSelectionDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(300.dp)
+                            .semantics { selectableGroup() }
                             .testTag("language_list")
                     ) {
                         items(filteredEntries, key = { it.info.code }) { entry ->
@@ -283,6 +292,11 @@ fun LanguageSelectionDialog(
                             } else {
                                 isoDetails
                             }
+                            val langStateDesc = if (isSelected) {
+                                stringResource(R.string.a11y_tip_rate_selected)
+                            } else {
+                                stringResource(R.string.a11y_tip_rate_unselected)
+                            }
 
                             Card(
                                 modifier = Modifier
@@ -298,6 +312,7 @@ fun LanguageSelectionDialog(
                                     }
                                     .semantics {
                                         selected = isSelected
+                                        stateDescription = langStateDesc
                                     },
                                 colors = CardDefaults.cardColors(
                                     containerColor = if (isSelected) {

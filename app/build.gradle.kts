@@ -13,8 +13,8 @@ android {
     applicationId = "com.fohstudios.locus"
     minSdk = 24
     targetSdk = 36
-    versionCode = 3
-    versionName = "2.2.1"
+    versionCode = 4
+    versionName = "2.3.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -86,6 +86,7 @@ dependencies {
   implementation(libs.androidx.lifecycle.runtime.ktx)
   implementation(libs.androidx.lifecycle.viewmodel.compose)
   implementation(libs.androidx.navigation.compose)
+  implementation(libs.androidx.window)
   implementation(libs.kotlinx.coroutines.android)
   implementation(libs.kotlinx.coroutines.core)
 

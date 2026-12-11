@@ -90,4 +90,63 @@ class AdaptiveAndConverterTest {
             CurrencyConverter.resolveSecondaryCurrencyCode("USD", "USD", "A", homeCurrencyCode = "GBP")
         )
     }
+
+    @Test
+    fun `resolveWindowMetrics resolves TABLETOP, BOOK, and NONE foldable postures with safe hinge clearance`() {
+        val horizontalHalfOpened = FoldingFeatureInfo(
+            orientation = FoldOrientation.HORIZONTAL,
+            isSeparating = true,
+            isHalfOpened = true,
+            boundsLeftDp = 0f,
+            boundsTopDp = 380f,
+            boundsWidthDp = 673f,
+            boundsHeightDp = 0f
+        )
+        val tabletop = AdaptiveLayoutPolicy.resolveWindowMetrics(
+            windowWidthDp = 673f,
+            windowHeightDp = 841f,
+            foldingFeature = horizontalHalfOpened
+        )
+        assertEquals(FoldablePosture.TABLETOP, tabletop.foldablePosture)
+        assertEquals(380f, tabletop.hingeTopDp)
+        assertTrue(tabletop.hingeGapDp >= AdaptiveLayoutPolicy.MIN_HINGE_CLEARANCE_DP)
+        assertTrue(tabletop.primaryPaneWeight in 0.32f..0.68f)
+
+        val verticalHalfOpened = FoldingFeatureInfo(
+            orientation = FoldOrientation.VERTICAL,
+            isSeparating = true,
+            isHalfOpened = true,
+            boundsLeftDp = 330f,
+            boundsTopDp = 0f,
+            boundsWidthDp = 30f,
+            boundsHeightDp = 841f
+        )
+        val book = AdaptiveLayoutPolicy.resolveWindowMetrics(
+            windowWidthDp = 673f,
+            windowHeightDp = 841f,
+            foldingFeature = verticalHalfOpened
+        )
+        assertEquals(FoldablePosture.BOOK, book.foldablePosture)
+        assertEquals(WindowPaneMode.TWO_PANE, book.paneMode)
+        assertEquals(330f, book.hingeStartDp)
+        assertEquals(30f, book.hingeGapDp)
+        assertTrue(book.primaryPaneWeight in 0.34f..0.66f)
+
+        val flatCrease = FoldingFeatureInfo(
+            orientation = FoldOrientation.VERTICAL,
+            isSeparating = false,
+            isHalfOpened = false,
+            boundsLeftDp = 330f,
+            boundsTopDp = 0f,
+            boundsWidthDp = 0f,
+            boundsHeightDp = 841f
+        )
+        val flat = AdaptiveLayoutPolicy.resolveWindowMetrics(
+            windowWidthDp = 673f,
+            windowHeightDp = 841f,
+            foldingFeature = flatCrease
+        )
+        assertEquals(FoldablePosture.NONE, flat.foldablePosture)
+        assertEquals(WindowPaneMode.SINGLE_PANE, flat.paneMode)
+    }
 }
